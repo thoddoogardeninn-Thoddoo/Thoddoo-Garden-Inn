@@ -9,7 +9,7 @@ Fill these in, then run `python3 build.py` and push. Empty settings are simply h
 - [x] **Instagram URL** (`instagram`) and **Facebook URL** (`facebook`) — done
 - [ ] **Domain** (`domain`, optional, e.g. www.thoddoogardeninn.com). Then add DNS records (see below).
 - [ ] **Google Analytics 4 ID** (`ga4_id`, e.g. G-XXXXXXX, optional). Only loads after a visitor clicks Accept.
-- [ ] **Search Console / Bing / Yandex verification codes** (optional)
+- [ ] **Search Console / Bing / Yandex / Baidu verification codes**: step-by-step guide in SEARCH-ENGINES.md
 - [ ] **Direct-booking offer** for the popup (`direct_offer`, e.g. "a free welcome drink"). Leave empty for no offer line.
 
 ## 2. Facts to confirm (see `content/facts.md` for sources)

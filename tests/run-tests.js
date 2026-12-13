@@ -212,14 +212,14 @@ async function scrollAll(p) {
     await Promise.all([p.waitForURL('**/contact/**'), p.click('[data-bookbar] button[type=submit]')]);
     ok(await p.inputValue('#f-in') === ci && await p.inputValue('#f-out') === add(ci, 3), `${tz}: dates passed to contact form`);
     ok(await p.inputValue('#f-adults') === '3' && await p.inputValue('#f-children') === '1', `${tz}: guests passed to contact form`);
-    await p.fill('#f-name', 'Test Guest');
+    await p.fill('#f-name', 'Test Guest'); await p.selectOption('#f-country', 'Germany');
     await p.evaluate(() => { window.open = (u) => { window.__opened = u; return {}; }; });
     await p.click('[data-enquiry] button[type=submit]');
     const u = await p.evaluate(() => window.__opened);
     const msg = u ? decodeURIComponent(u.split('?text=')[1]) : '';
     ok(u && u.startsWith('https://wa.me/'), `${tz}: opens WhatsApp`);
     ok(msg.includes(pretty(ci)) && msg.includes(pretty(add(ci, 3))) && msg.includes('3 nights'), `${tz}: message dates correct (${pretty(ci)} -> ${pretty(add(ci, 3))}) got: ${msg.replace(/\n/g, ' | ')}`);
-    ok(msg.includes('3 adults, 1 child') && msg.includes('Test Guest'), `${tz}: message guests/name`);
+    ok(msg.includes('3 adults, 1 child') && msg.includes('Test Guest') && msg.includes('Country: Germany'), `${tz}: message guests/name`);
     await c.close();
   }
   { // room button pre-selects the room

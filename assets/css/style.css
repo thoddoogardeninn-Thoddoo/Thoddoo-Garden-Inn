@@ -987,3 +987,18 @@ img[src*="beach-sandbank-walk"]{object-position:50% 55%}
 .cta-bg::after{background:radial-gradient(ellipse 70% 62% at 50% 50%,rgba(16,30,24,.58),rgba(16,30,24,.22) 100%)}
 .cta-band h2,.cta-band p,.cta-band .kicker{text-shadow:0 1px 18px rgba(0,0,0,.35)}
 .cta-bg img{object-position:50% 50%}
+/* every big photo beside text keeps one calm shape on every device */
+.split-media .frame-arch img{aspect-ratio:4/3!important;height:100%!important;object-fit:cover}
+.split-media img[src*="beach-palm-walk"]{object-position:50% 62%}
+.split-media img[src*="beach-aerial-curve"]{object-position:50% 45%}
+.split-media img[src*="guests-evening-dinner"]{object-position:50% 40%}
+.split-media img[src*="guests-fruit-coconuts"]{object-position:50% 45%}
+/* long words (Russian) never push the page sideways */
+h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+@media (max-width:419px){.page-head h1{font-size:clamp(2.2rem,10.4vw,2.75rem)}}
+/* weather chart: twelve equal columns that may shrink on narrow phones */
+.weather{grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.weather li{min-width:0}
+@media (max-width:419px){.wchart{padding:20px 14px}.wm{font-size:.54rem;letter-spacing:0}}
+/* in-page links: swipe row on phones, neat wrapped rows from tablet up */
+@media (min-width:720px){.toc{flex-wrap:wrap;justify-content:center;overflow:visible}}

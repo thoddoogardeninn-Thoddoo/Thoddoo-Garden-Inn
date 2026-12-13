@@ -45,7 +45,8 @@ def head(lang, page, title, desc, crumbs):
     kw = KEYWORDS[lang].get(page, "")
     verif = ""
     for key, meta in (("google_site_verification", "google-site-verification"),
-                      ("bing_site_verification", "msvalidate.01"), ("yandex_verification", "yandex-verification")):
+                      ("bing_site_verification", "msvalidate.01"), ("yandex_verification", "yandex-verification"),
+                      ("baidu_site_verification", "baidu-site-verification"), ("naver_site_verification", "naver-site-verification")):
         if S[key].strip():
             verif += f'<meta name="{meta}" content="{escape(S[key].strip(), quote=True)}">'
     cfg = {"lang": lang, "wa": re.sub(r"\D", "", S["whatsapp"]), "ga": S["ga4_id"].strip(), "offer": S["direct_offer"].strip(),
@@ -71,7 +72,7 @@ def head(lang, page, title, desc, crumbs):
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/cormorant-garamond-{'cyrillic' if lang == 'ru' else 'latin'}-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-{'cyrillic' if lang == 'ru' else 'latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v={{{{v}}}}">
+<link rel="stylesheet" href="/assets/css/style.min.css?v={{{{v}}}}">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/js/main.js?v={{{{v}}}}" defer></script>
 <script type="application/json" id="site-config">{json.dumps(cfg, ensure_ascii=False).replace('</', '<\\/')}</script>
@@ -93,23 +94,19 @@ def hotel_ld(lang):
           "Bicycle rental", "Snorkelling", "Daily housekeeping", "Laundry"]
     same = [S[k] for k in ("instagram", "facebook", "tiktok", "youtube", "tripadvisor", "booking_url") if S.get(k, "").strip()]
     d = {"@context": "https://schema.org", "@type": "Hotel", "@id": BASE + "/#hotel", "name": S["name"],
-         "description": t(lang, "site.tagline"), "url": url(lang, "home", True), "inLanguage": lang,
+         "description": t(lang, "home.desc"), "url": url(lang, "home", True), "inLanguage": lang,
          "logo": BASE + "/assets/icons/icon-512.png", "image": [BASE + "/assets/img/og-default.jpg"] + [BASE + IMG_BIG(n)[0] for n in HOTEL_PHOTOS if IMG_BIG(n)],
-         "alternateName": ["Тоддоо Гарден Инн", "Thoddoo Garden Inn Maldives"], "priceRange": None,
+         "alternateName": ["Тоддоо Гарден Инн", "Thoddoo Garden Inn Maldives"], "priceRange": "$",
          "address": {"@type": "PostalAddress", "streetAddress": "Bageechaage, AA. Thoddoo", "addressLocality": "Thoddoo",
                      "addressRegion": "Alif Alif Atoll", "postalCode": "09010", "addressCountry": "MV"},
          "geo": {"@type": "GeoCoordinates", "latitude": S["latitude"], "longitude": S["longitude"]},
          "hasMap": f"https://www.google.com/maps/search/?api=1&query={S['latitude']},{S['longitude']}",
          "checkinTime": "09:00", "checkoutTime": "09:00", "petsAllowed": False, "paymentAccepted": "Cash",
-         "currenciesAccepted": "USD", "availableLanguage": ["English"],
-         "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": x, "value": True} for x in am],
-         "aggregateRating": {"@type": "AggregateRating", "ratingValue": S["review_score"], "bestRating": 10,
-                             "worstRating": 1, "ratingCount": S["review_count"]}}
-    if S["phone"].strip() or S["whatsapp"].strip(): d["telephone"] = (S["phone"] or S["whatsapp"]).strip()
+         "currenciesAccepted": "USD", "availableLanguage": ["English", "Russian"],
+         "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": x, "value": True} for x in am]}
+    if S["phone"].strip() or S["whatsapp"].strip(): d["telephone"] = "+" + "".join(ch for ch in (S["phone"] or S["whatsapp"]) if ch.isdigit())
     if S["email"].strip(): d["email"] = S["email"].strip()
     if same: d["sameAs"] = same
-    d.pop("priceRange", None)
-    # priceRange intentionally omitted until the owner confirms prices (see TODO.md)
     return d
 
 def jsonld(lang, page, crumbs):
@@ -123,7 +120,7 @@ def jsonld(lang, page, crumbs):
         blocks.append({"@context": "https://schema.org", "@type": "WebPage", "@id": url(lang, page, True) + "#webpage",
                        "url": url(lang, page, True), "inLanguage": lang, "isPartOf": {"@id": BASE + "/#website"},
                        "about": {"@id": BASE + "/#hotel"},
-                       **({"primaryImageOfPage": BASE + IMG_BIG(BANNER[page])[0]} if page in BANNER and IMG_BIG(BANNER[page]) else {})})
+                       **({"primaryImageOfPage": BASE + IMG_BIG(BANNER.get(page, "garden-entrance"))[0]} if IMG_BIG(BANNER.get(page, "garden-entrance")) else {})})
     if page == "home":
         blocks.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": t(lang, f"faq.{i}.q"),

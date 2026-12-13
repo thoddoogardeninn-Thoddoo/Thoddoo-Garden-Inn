@@ -1,5 +1,8 @@
 """Page bodies. Text comes from i18n/*.json, facts from content/*.json and site.json."""
 from html import escape
+import json as _json, os as _os
+_C = _json.load(open(_os.path.join(_os.path.dirname(__file__), '..', 'content', 'countries.json'), encoding='utf-8'))
+COUNTRY_OPTS = {L: ''.join(f'<option value="{escape(en, quote=True)}" data-c="{c}">{escape(nm)}</option>' for c, nm, en in _C[L]) for L in ('en', 'ru')}
 from lib import S, DATA, PHOTOS, IMG, t, a, url, icon, picture, wa_link, big, MISSING
 from components import (page_head, section_head, booking_bar, reviews, score_badge, faq, trip_card,
                         map_block, cta_band, date_fields, stepper, contact_lines, social_links)
@@ -99,8 +102,8 @@ def dining(lang, crumbs):
 <p class="kicker kicker-gap">{t(lang,'dining.d.k')}</p><h2>{t(lang,'dining.d.h')}</h2><p>{t(lang,'dining.d.p')}</p></div></div></section>
 <section class="sec sec-sand"><div class="wrap split split-rev">
 <div class="split-text reveal"><h2>{t(lang,'dining.l.h')}</h2><ul class="ticks">{dishes}</ul></div>
-<div class="split-media reveal"><div class="frame frame-arch">{picture('food-garden-dinner', lang, '(min-width:960px) 45vw, 100vw')}</div>
-<div class="frame frame-small">{picture('guests-evening-dinner', lang, '(min-width:960px) 18vw, 40vw')}</div></div></div></section>
+<div class="split-media reveal"><div class="frame frame-arch">{picture('guests-evening-dinner', lang, '(min-width:960px) 45vw, 100vw')}</div>
+<div class="frame frame-small">{picture('food-local-feast', lang, '(min-width:960px) 18vw, 40vw')}</div></div></div></section>
 <section class="sec"><div class="wrap two-col">
 <div class="card reveal"><span class="why-ic">{icon('heart')}</span><h2>{t(lang,'dining.diet.h')}</h2><p>{t(lang,'dining.diet.p')}</p>
 <a class="btn btn-outline btn-sm" href="{wa_link(t(lang,'dining.wa'))}" target="_blank" rel="noopener">{icon('whatsapp')}{t(lang,'dining.cta')}</a></div>
@@ -186,15 +189,14 @@ def contact(lang, crumbs):
 <form class="enquiry card" id="enquiry" novalidate data-enquiry>
 <p class="kicker">{t(lang,'form.k')}</p><h2>{t(lang,'form.h')}</h2>
 <div class="field"><label for="f-name">{t(lang,'form.name')}</label><input id="f-name" name="name" autocomplete="name"></div>
-<div class="field"><label for="f-country">{t(lang,'form.country')}</label><input id="f-country" name="country" autocomplete="country-name" list="f-countries" placeholder="{a(lang,'form.country.ph')}"><datalist id="f-countries" data-countries></datalist></div>
+<div class="field"><label for="f-country">{t(lang,'form.country')}</label><select id="f-country" name="country" autocomplete="country" data-country><option value="">{t(lang,'form.country.ph')}</option>{COUNTRY_OPTS[lang]}</select></div>
 {date_fields(lang, 'f', 'form.checkin', 'form.checkout')}
 <div class="row2">{stepper(lang,'f-adults', 'adults', t(lang,'form.adults'), 1, 15, 1)}{stepper(lang,'f-children', 'children', t(lang,'form.children'), 0, 8, 0)}</div>
 <div class="field"><label for="f-room">{t(lang,'form.room')}</label><select id="f-room" name="room">{rooms_opts}</select></div>
 <div class="field"><label for="f-msg">{t(lang,'form.message')}</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
 <p class="form-err" role="alert" hidden data-form-err>{t(lang,'form.error.dates')}</p>
 <button class="btn btn-primary btn-block" type="submit">{icon('whatsapp')}{t(lang,'form.submit')}</button>
-<div class="field field-preview"><label for="f-preview">{t(lang,'form.preview')}</label><textarea id="f-preview" rows="7" readonly data-preview></textarea></div>
-<p class="small">{t(lang,'form.hint')}</p>{soon}
+{soon}
 </form>
 <aside class="contact-side">
 <div class="card"><h2>{t(lang,'contact.direct.h')}</h2><ul class="ft-contact">{contact_lines(lang)}{booking}</ul>{social_links(lang, 'social social-dark')}

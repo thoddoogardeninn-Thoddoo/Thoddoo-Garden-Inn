@@ -51,6 +51,12 @@ h = hashlib.sha1()
 for f in ("assets/css/style.css", "assets/js/main.js"):
     h.update(open(os.path.join(ROOT, f), "rb").read())
 V = h.hexdigest()[:8]
+# minified stylesheet for the pages (the readable style.css stays the source)
+_css = open(os.path.join(ROOT, "assets/css/style.css"), encoding="utf-8").read()
+_css = re.sub(r"/\*.*?\*/", "", _css, flags=re.S)
+_css = re.sub(r"\s+", " ", _css)
+_css = re.sub(r"\s*([{};,])\s*", r"\1", _css).replace(";}", "}")
+open(os.path.join(ROOT, "assets/css/style.min.css"), "w", encoding="utf-8").write(_css.strip())
 
 built = []
 for lang in LANGS:
@@ -122,7 +128,8 @@ write("llms.txt", llms)
 for k, label in (("ga4_id", "Google Analytics 4 ID (site.json: ga4_id) - optional"),
                  ("google_site_verification", "Google Search Console tag (site.json) - optional"),
                  ("bing_site_verification", "Bing Webmaster tag (site.json) - optional"),
-                 ("yandex_verification", "Yandex Webmaster tag (site.json) - optional")):
+                 ("yandex_verification", "Yandex Webmaster tag (site.json) - optional"),
+                 ("baidu_site_verification", "Baidu Webmaster tag (site.json) - optional")):
     if not S[k].strip(): MISSING.add(label)
 placeholders = [f for f in sorted(os.listdir(os.path.join(ROOT, "assets", "photos")))]
 print(f"Built {len(built)} pages (v={V}) for {BASE}")
