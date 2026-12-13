@@ -1,4 +1,12 @@
 {
+ "beach-aerial-curve": {
+  "w": 1080,
+  "h": 1079
+ },
+ "beach-aerial-palms": {
+  "w": 1080,
+  "h": 1080
+ },
  "beach-aerial": {
   "w": 1080,
   "h": 608
@@ -11,13 +19,33 @@
   "w": 675,
   "h": 900
  },
+ "beach-dinner-sunset": {
+  "w": 1080,
+  "h": 810
+ },
  "beach-footprints": {
   "w": 720,
   "h": 720
  },
+ "beach-heart-setup": {
+  "w": 1080,
+  "h": 810
+ },
  "beach-hermit-crab": {
   "w": 660,
   "h": 495
+ },
+ "beach-palm-shadows": {
+  "w": 1080,
+  "h": 1079
+ },
+ "beach-palm-walk": {
+  "w": 720,
+  "h": 900
+ },
+ "beach-sandbank-walk": {
+  "w": 828,
+  "h": 828
  },
  "beach-speedboat": {
   "w": 1200,
@@ -27,9 +55,29 @@
   "w": 688,
   "h": 900
  },
+ "beach-two-palms-reef": {
+  "w": 1080,
+  "h": 1079
+ },
+ "beach-watersports": {
+  "w": 1074,
+  "h": 1211
+ },
+ "food-garden-dinner": {
+  "w": 721,
+  "h": 1600
+ },
  "food-local-feast": {
   "w": 1080,
   "h": 814
+ },
+ "food-maldivian-platter": {
+  "w": 1080,
+  "h": 810
+ },
+ "garden-entrance-night": {
+  "w": 1204,
+  "h": 1600
  },
  "garden-entrance-sign": {
   "w": 1200,
@@ -46,6 +94,10 @@
  "garden-sand-path": {
   "w": 1080,
   "h": 810
+ },
+ "garden-sign-flowers": {
+  "w": 924,
+  "h": 2048
  },
  "garden-terrace-umbrella": {
   "w": 1080,
@@ -75,6 +127,10 @@
   "w": 1200,
   "h": 900
  },
+ "guests-papaya": {
+  "w": 1080,
+  "h": 1440
+ },
  "guests-room-couple": {
   "w": 1200,
   "h": 900
@@ -95,6 +151,14 @@
   "w": 1200,
   "h": 900
  },
+ "island-farms-aerial": {
+  "w": 975,
+  "h": 1540
+ },
+ "island-farms-fields": {
+  "w": 1080,
+  "h": 1350
+ },
  "island-fish-school": {
   "w": 1280,
   "h": 719
@@ -107,9 +171,17 @@
   "w": 678,
   "h": 900
  },
+ "island-jetski-aerial": {
+  "w": 1080,
+  "h": 810
+ },
  "island-manta": {
   "w": 1280,
   "h": 731
+ },
+ "island-palm-avenue": {
+  "w": 958,
+  "h": 960
  },
  "island-palm-path": {
   "w": 391,
@@ -130,6 +202,10 @@
  "room-deluxe-wide": {
   "w": 1200,
   "h": 900
+ },
+ "room-double-swans-welcome": {
+  "w": 1200,
+  "h": 1600
  },
  "room-enjoy": {
   "w": 1280,
@@ -154,6 +230,14 @@
  "room-twin-swans": {
   "w": 1200,
   "h": 900
+ },
+ "room-twin-welcome-2": {
+  "w": 1200,
+  "h": 1600
+ },
+ "room-twin-welcome": {
+  "w": 1200,
+  "h": 1600
  },
  "room-twin-window": {
   "w": 1200,

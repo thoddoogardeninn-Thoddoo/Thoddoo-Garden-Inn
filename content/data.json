@@ -5,8 +5,9 @@
    "photos": [
     "room-garden-view",
     "room-deluxe-wide",
+    "room-double-swans-welcome",
     "room-hearts",
-    "room-petals",
+    "room-twin-welcome",
     "room-twin-window",
     "room-twin",
     "room-shower",
@@ -92,7 +93,7 @@
   },
   {
    "id": "sandbank",
-   "photo": "beach-aerial",
+   "photo": "beach-sandbank-walk",
    "icon": "sun"
   },
   {
@@ -107,12 +108,12 @@
   },
   {
    "id": "dinner",
-   "photo": "beach-dinner-night",
+   "photo": "beach-dinner-sunset",
    "icon": "utensils"
   },
   {
    "id": "farm",
-   "photo": "island-palm-path",
+   "photo": "island-farms-aerial",
    "icon": "sprout"
   }
  ],
@@ -249,7 +250,28 @@
   8
  ],
  "gallery_order": [
+  "garden-entrance-night",
+  "beach-aerial-curve",
+  "room-double-swans-welcome",
+  "beach-dinner-sunset",
+  "beach-two-palms-reef",
+  "food-garden-dinner",
+  "room-twin-welcome",
+  "beach-sandbank-walk",
+  "beach-aerial-palms",
+  "food-maldivian-platter",
+  "island-jetski-aerial",
+  "beach-palm-shadows",
+  "room-twin-welcome-2",
+  "beach-palm-walk",
+  "beach-watersports",
+  "island-farms-fields",
+  "island-palm-avenue",
   "garden-terrace-umbrella",
+  "beach-heart-setup",
+  "guests-papaya",
+  "garden-sign-flowers",
+  "island-farms-aerial",
   "room-garden-view",
   "food-local-feast",
   "beach-dinner-night",
@@ -287,8 +309,6 @@
   "guests-room-relax",
   "guests-room-welcome",
   "guests-room-couple",
-  "island-palm-path",
-  "beach-hermit-crab",
   "island-reef-sharks"
  ]
 }

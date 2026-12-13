@@ -78,7 +78,7 @@ def head(lang, page, title, desc, crumbs):
 {jsonld(lang, page, crumbs)}"""
 
 # ---------------------------------------------------------------- structured data
-HOTEL_PHOTOS = ["garden-terrace-umbrella", "garden-veranda", "room-garden-view", "room-deluxe-wide", "room-bathroom", "food-local-feast", "garden-entrance", "beach-aerial"]
+HOTEL_PHOTOS = ["garden-terrace-umbrella", "garden-veranda", "room-garden-view", "room-deluxe-wide", "room-bathroom", "food-local-feast", "garden-entrance", "beach-aerial-palms", "garden-entrance-night", "beach-aerial-curve"]
 def IMG_BIG(name):
     """(path, width, height) of the largest JPG made for a photo."""
     import os
@@ -241,8 +241,8 @@ def overlays(lang):
 <button class="lb-btn lb-close" type="button" data-lb-close>{icon('x')}<span class="sr-only">{t(lang,'lb.close')}</span></button></div>"""
 
 # ---------------------------------------------------------------- reusable blocks
-BANNER = {"rooms": "garden-veranda", "dining": "garden-terrace-umbrella", "experiences": "island-manta", "island": "beach-aerial",
-          "gallery": "beach-swing", "contact": "garden-entrance-sign"}
+BANNER = {"rooms": "garden-veranda", "dining": "garden-terrace-umbrella", "experiences": "island-jetski-aerial", "island": "island-palm-avenue",
+          "gallery": "beach-two-palms-reef", "contact": "garden-entrance-night"}
 
 def page_head(lang, page, lead_key, crumbs):
     trail = "".join(f'<li><a href="{u.replace(BASE, "")}">{n}</a></li>' for n, u in crumbs[:-1])

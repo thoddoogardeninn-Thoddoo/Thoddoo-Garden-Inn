@@ -3,7 +3,7 @@
   {
    "id": "garden-terrace-umbrella",
    "category": "garden",
-   "source": "Booking.com property photo 421941540",
+   "source": "Owner photo (sent Dec 2026)",
    "alt": {
     "en": "Garden courtyard with a red parasol, table and chairs among tropical plants",
     "ru": "Сад с красным зонтом, столиком и стульями среди тропических растений"
@@ -363,10 +363,10 @@
   {
    "id": "beach-aerial",
    "category": "beach",
-   "source": "Booking.com property photo 565224174",
+   "source": "Owner photo (sent Dec 2026), sharper copy of the Booking.com photo",
    "alt": {
-    "en": "Aerial view of a white beach and turquoise lagoon on Thoddoo",
-    "ru": "Вид сверху на белый пляж и бирюзовую лагуну Тоддоо"
+    "en": "Aerial view of the 'I love Thoddoo' sign in the lagoon beside a white sand beach",
+    "ru": "Вид сверху на надпись «I love Thoddoo» в лагуне у белого пляжа"
    }
   },
   {
@@ -376,6 +376,195 @@
    "alt": {
     "en": "A couple toasting at a candle-lit beach dinner under a flower-decked canopy on Thoddoo",
     "ru": "Пара за романтическим ужином на пляже Тоддоо под навесом с цветами и огоньками"
+   }
+  },
+  {
+   "id": "island-palm-avenue",
+   "category": "island",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "A sandy avenue under leaning coconut palms on Thoddoo island",
+    "ru": "Песчаная аллея под склонёнными кокосовыми пальмами на острове Тоддоо"
+   }
+  },
+  {
+   "id": "guests-papaya",
+   "category": "guests",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "A guest holding a ripe papaya picked in the guesthouse garden",
+    "ru": "Гостья держит спелую папайю из сада гостевого дома"
+   }
+  },
+  {
+   "id": "garden-sign-flowers",
+   "category": "garden",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "Pink flowers over the Thoddoo Garden Inn sign at the entrance",
+    "ru": "Розовые цветы над вывеской Thoddoo Garden Inn у входа"
+   }
+  },
+  {
+   "id": "beach-heart-setup",
+   "category": "beach",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "A private beach dinner set-up with a sand heart and red lanterns at sunset",
+    "ru": "Ужин на пляже: сердце из песка и красные фонарики на закате"
+   }
+  },
+  {
+   "id": "island-farms-aerial",
+   "category": "island",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "Thoddoo's farms and palm trees from above, with the turquoise lagoon behind",
+    "ru": "Фермы и пальмы Тоддоо с высоты, за ними бирюзовая лагуна"
+   }
+  },
+  {
+   "id": "room-twin-welcome",
+   "category": "rooms",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "Twin room with a welcome towel swan and flower petals",
+    "ru": "Двухместный номер с лебедем из полотенец и лепестками цветов"
+   }
+  },
+  {
+   "id": "room-twin-welcome-2",
+   "category": "rooms",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "Double and single bed decorated for arriving guests",
+    "ru": "Двуспальная и односпальная кровати, украшенные к приезду гостей"
+   }
+  },
+  {
+   "id": "room-double-swans-welcome",
+   "category": "rooms",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "Double bed with towel swans and a hand-made welcome",
+    "ru": "Двуспальная кровать с лебедями из полотенец и надписью Welcome"
+   }
+  },
+  {
+   "id": "garden-entrance-night",
+   "category": "garden",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "The Thoddoo Garden Inn entrance lit up with garden lights at night",
+    "ru": "Вход в Thoddoo Garden Inn вечером, в огнях сада"
+   }
+  },
+  {
+   "id": "food-garden-dinner",
+   "category": "food",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "Grilled reef fish, salad, pasta and fruit served in the garden at night",
+    "ru": "Рыба на гриле, салат, паста и фрукты — ужин в саду"
+   }
+  },
+  {
+   "id": "beach-sandbank-walk",
+   "category": "beach",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "A guest walking on a white sandbank in the turquoise lagoon",
+    "ru": "Гостья идёт по белой песчаной косе в бирюзовой лагуне"
+   }
+  },
+  {
+   "id": "island-jetski-aerial",
+   "category": "island",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "Jet ski and wakeboarder off a white beach of Thoddoo",
+    "ru": "Гидроцикл и вейкбордист у белого пляжа Тоддоо"
+   }
+  },
+  {
+   "id": "island-farms-fields",
+   "category": "island",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "Aerial view of Thoddoo's farm fields lined with coconut palms",
+    "ru": "Фермерские поля Тоддоо среди кокосовых пальм с высоты"
+   }
+  },
+  {
+   "id": "beach-dinner-sunset",
+   "category": "beach",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "Private beach dinner inside a lit heart in the sand at sunset",
+    "ru": "Ужин на пляже в светящемся сердце из песка на закате"
+   }
+  },
+  {
+   "id": "beach-palm-shadows",
+   "category": "beach",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "Palm shadows on white sand beside turquoise water, from above",
+    "ru": "Тени пальм на белом песке у бирюзовой воды, вид сверху"
+   }
+  },
+  {
+   "id": "beach-aerial-curve",
+   "category": "beach",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "Thoddoo's long white beach curving along a turquoise lagoon",
+    "ru": "Длинный белый пляж Тоддоо вдоль бирюзовой лагуны"
+   }
+  },
+  {
+   "id": "beach-aerial-palms",
+   "category": "beach",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "Leaning palms over a quiet white beach and coral reef",
+    "ru": "Наклонённые пальмы над тихим белым пляжем и рифом"
+   }
+  },
+  {
+   "id": "beach-two-palms-reef",
+   "category": "beach",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "Two palms on the beach with the coral reef beyond",
+    "ru": "Две пальмы на пляже и коралловый риф за ними"
+   }
+  },
+  {
+   "id": "food-maldivian-platter",
+   "category": "food",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "Traditional Maldivian platter with fresh vegetables, rice and local dishes",
+    "ru": "Традиционное мальдивское блюдо: свежие овощи, рис и местные закуски"
+   }
+  },
+  {
+   "id": "beach-palm-walk",
+   "category": "beach",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "A guest walking under a palm towards the sea",
+    "ru": "Гостья идёт под пальмой к морю"
+   }
+  },
+  {
+   "id": "beach-watersports",
+   "category": "beach",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "Paddle boarding and jet skis on Thoddoo's beach at sunset",
+    "ru": "Сап-борд и гидроциклы на пляже Тоддоо на закате"
    }
   }
  ]

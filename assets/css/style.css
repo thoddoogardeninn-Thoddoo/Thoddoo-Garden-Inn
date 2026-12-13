@@ -920,3 +920,17 @@ img[src*="island-reef-sharks"]{object-position:4% 45%}
   .burger{width:44px;height:44px}
   .lang{padding:0 4px}
 }
+.ph-bg img[src*="island-palm-avenue"]{object-position:50% 62%}
+@media (min-width:960px){.ph-bg img[src*="island-palm-avenue"]{object-position:50% 78%}}
+.ph-bg img[src*="garden-sign-flowers"]{object-position:50% 50%}
+@media (min-width:960px){.ph-bg img[src*="garden-sign-flowers"]{object-position:50% 52%}}
+img[src*="island-farms-aerial"]{object-position:50% 62%}
+img[src*="guests-papaya"]{object-position:55% 35%}
+/* new owner photos (Dec 2026): keep the subject in frame */
+img[src*="room-double-swans-welcome"]{object-position:50% 84%}
+img[src*="room-twin-welcome"]{object-position:50% 62%}
+.ph-bg img[src*="island-jetski-aerial"]{object-position:50% 78%}
+.ph-bg img[src*="garden-entrance-night"]{object-position:8% 92%}
+img[src*="beach-dinner-sunset"]{object-position:45% 70%}
+img[src*="food-garden-dinner"]{object-position:50% 55%}
+img[src*="beach-sandbank-walk"]{object-position:50% 55%}
