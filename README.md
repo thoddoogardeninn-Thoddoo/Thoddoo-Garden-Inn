@@ -58,3 +58,5 @@ broken links/images, alt text, one H1, header on one line, menu, cookie notice +
 WhatsApp message in 5 time zones, gallery and room lightbox (keys + swipe), reviews slider, FAQ, EN/RU switch, map on tap, SEO tags.
 
 Credits: fonts Cormorant Garamond and Inter (SIL Open Font License, self-hosted). Design: Vista Design.
+
+Live site: https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/
