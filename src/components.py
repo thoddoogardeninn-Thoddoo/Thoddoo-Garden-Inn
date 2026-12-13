@@ -11,23 +11,26 @@ LOCALE = {"en": "en_US", "ru": "ru_RU"}
 # ---------------------------------------------------------------- head
 KEYWORDS = {
  "en": {
-  "home": "Thoddoo Garden Inn, Thoddoo guesthouse, Thoddoo island hotel, guesthouse Maldives, local island Maldives, Alif Alif Atoll, budget Maldives, Thoddoo bikini beach, family guesthouse Maldives, book direct Thoddoo",
-  "rooms": "Thoddoo rooms, Deluxe Triple Room Thoddoo, garden view room Maldives, air-conditioned room Thoddoo, Thoddoo Garden Inn rooms",
-  "dining": "Thoddoo restaurant, Maldivian breakfast, home-cooked food Maldives, Thoddoo guesthouse meals, local food Thoddoo",
-  "experiences": "Thoddoo excursions, Thoddoo snorkelling, sandbank trip Maldives, dolphin trip Thoddoo, sunset fishing Maldives, beach dinner Thoddoo, Thoddoo farm visit",
-  "island": "Thoddoo island guide, how to get to Thoddoo, Male to Thoddoo speedboat, Thoddoo ferry, Thoddoo bikini beach rules, Thoddoo weather, Thoddoo farms",
-  "gallery": "Thoddoo photos, Thoddoo Garden Inn photos, Thoddoo island pictures, Maldives guesthouse gallery",
-  "contact": "book Thoddoo Garden Inn, Thoddoo guesthouse WhatsApp, Thoddoo booking enquiry, contact Thoddoo Garden Inn",
-  "privacy": "Thoddoo Garden Inn privacy policy"},
+  "home": "Thoddoo Garden Inn, budget guesthouse Thoddoo, affordable guesthouse Maldives, cheap stay Thoddoo, Thoddoo guesthouse, where to stay in Thoddoo, Thoddoo hotel, local island Maldives budget, Thoddoo bikini beach guesthouse, family guesthouse Maldives, Alif Alif Atoll guesthouse",
+  "rooms": "budget room Thoddoo, affordable room Maldives, Thoddoo guesthouse rooms, triple room Thoddoo, air-conditioned room Thoddoo, garden view room Maldives",
+  "dining": "Thoddoo food, Maldivian breakfast, home-cooked food Maldives, Thoddoo guesthouse meals, local food Thoddoo",
+  "experiences": "Thoddoo excursions, Thoddoo snorkelling, sandbank trip Thoddoo, dolphin trip Thoddoo, sunset fishing Maldives, beach dinner Thoddoo, Thoddoo farm visit, budget excursions Maldives",
+  "island": "Thoddoo island guide, how to get to Thoddoo, Male to Thoddoo speedboat, Thoddoo ferry, Thoddoo bikini beach, Thoddoo weather, budget Maldives local island",
+  "gallery": "Thoddoo photos, Thoddoo Garden Inn photos, Thoddoo guesthouse pictures",
+  "contact": "book Thoddoo Garden Inn, book direct Thoddoo guesthouse, Thoddoo guesthouse WhatsApp, Thoddoo booking",
+  "privacy": "Thoddoo Garden Inn privacy policy"
+ },
  "ru": {
-  "home": "Thoddoo Garden Inn, Тоддоо, гостевой дом Тоддоо, отель на Тоддоо, Мальдивы гестхаус, местный остров Мальдивы, атолл Ари, бикини-пляж Тоддоо, недорогие Мальдивы, бронирование напрямую",
-  "rooms": "номера Тоддоо, Делюкс трехместный номер, номер с видом на сад Мальдивы, Thoddoo Garden Inn номера",
-  "dining": "питание Тоддоо, мальдивский завтрак, домашняя кухня Мальдивы, ресторан Тоддоо",
-  "experiences": "экскурсии Тоддоо, снорклинг Тоддоо, сэндбэнк Мальдивы, дельфины Тоддоо, рыбалка на закате, ужин на пляже Мальдивы",
-  "island": "остров Тоддоо путеводитель, как добраться до Тоддоо, скоростной катер Мале Тоддоо, паром Тоддоо, бикини-пляж правила, погода Тоддоо, фермы Тоддоо",
-  "gallery": "фото Тоддоо, фото Thoddoo Garden Inn, остров Тоддоо фотографии",
-  "contact": "забронировать Thoddoo Garden Inn, WhatsApp Тоддоо, гостевой дом Тоддоо контакты",
-  "privacy": "Thoddoo Garden Inn политика конфиденциальности"}}
+  "home": "Thoddoo Garden Inn, недорогой гостевой дом Тоддоо, бюджетный отдых Мальдивы, гестхаус Тоддоо, где остановиться на Тоддоо, отель Тоддоо, местный остров Мальдивы недорого, бикини-пляж Тоддоо, семейный гостевой дом Мальдивы",
+  "rooms": "недорогой номер Тоддоо, номера Тоддоо, номер на троих Мальдивы, номер с кондиционером Тоддоо",
+  "dining": "питание Тоддоо, мальдивский завтрак, домашняя кухня Мальдивы",
+  "experiences": "экскурсии Тоддоо, снорклинг Тоддоо, песчаная коса Мальдивы, дельфины Тоддоо, рыбалка на закате, ужин на пляже Мальдивы",
+  "island": "остров Тоддоо, как добраться до Тоддоо, катер Мале Тоддоо, паром Тоддоо, бикини-пляж Тоддоо, погода Тоддоо, бюджетные Мальдивы",
+  "gallery": "фото Тоддоо, фото Thoddoo Garden Inn",
+  "contact": "забронировать Thoddoo Garden Inn, гостевой дом Тоддоо бронирование, WhatsApp Тоддоо",
+  "privacy": "Thoddoo Garden Inn политика конфиденциальности"
+ }
+}
 
 def head(lang, page, title, desc, crumbs):
     canon = url(lang, page, True) if page in PAGES else None

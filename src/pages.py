@@ -42,7 +42,7 @@ def home(lang, crumbs):
 <div class="split-text reveal">{section_head(lang,'rooms.kicker','rooms.h2')}<p>{t(lang,'rooms.teaser')}</p>
 <ul class="facts"><li>{icon('users')}<span>{t(lang,'room.guests.v')}</span></li><li>{icon('bed')}<span>{t(lang,'room.beds.v')}</span></li><li>{icon('leaf')}<span>{t(lang,'am.garden')}</span></li><li>{icon('snow')}<span>{t(lang,'am.ac')}</span></li></ul>
 <a class="btn btn-outline" href="{url(lang,'rooms')}">{t(lang,'rooms.all')}{icon('arrow')}</a></div></div></section>
-{strip(lang, ['garden-terrace-umbrella','room-enjoy','island-fish-school','island-heron','room-twin-swans','island-manta','island-reef-sharks','beach-hermit-crab'])}
+{strip(lang, ['garden-terrace-umbrella','room-enjoy','island-fish-school','island-heron','room-twin-swans','island-manta','guests-juice-terrace','beach-hermit-crab'])}
 <section class="sec sec-dark sec-reviews"><div class="wrap rev-grid"><div class="reveal">{score_badge(lang)}</div>
 <div class="reveal">{section_head(lang,'rev.kicker','rev.h2','rev.sub')}{reviews(lang)}</div></div></section>
 <section class="sec"><div class="wrap">{section_head(lang,'exp.kicker','exp.h2','exp.teaser',True)}

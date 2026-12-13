@@ -13,6 +13,9 @@ for f in sorted(glob.glob(SRC + "/*.jpg") + glob.glob(SRC + "/*.jpeg") + glob.gl
     manifest[name] = {"w": im.width, "h": im.height}
     for w in WIDTHS:
         if w > im.width and w != WIDTHS[0]:
+            for e in ("avif", "webp", "jpg"):          # drop sizes left over from an older, larger photo
+                stale = f"{OUT}/{name}-{w}.{e}"
+                if os.path.exists(stale): os.remove(stale)
             continue
         tw = min(w, im.width); th = round(im.height * tw / im.width)
         paths = {e: f"{OUT}/{name}-{w}.{e}" for e in ("avif", "webp", "jpg")}

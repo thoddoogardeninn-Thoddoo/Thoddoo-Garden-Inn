@@ -722,9 +722,7 @@ img[src*="island-manta"]{object-position:45% 45%}
 @media (prefers-reduced-motion:reduce){.ph-bg img{animation:none}}
 /* banner focal points */
 .ph-bg img[src*="garden-veranda"]{object-position:50% 55%}
-.ph-bg img[src*="isl-old-boat"]{object-position:50% 60%}
 .ph-bg img[src*="garden-entrance-sign"]{object-position:30% 45%}
-.ph-bg img[src*="isl-blue-boat"]{object-position:50% 55%}
 .ph-bg img[src*="island-manta"]{object-position:50% 45%}
 
 /* ===== "Why stay" cards with photos ===== */
@@ -739,7 +737,6 @@ img[src*="island-manta"]{object-position:45% 45%}
 @media (min-width:720px){.why{grid-template-columns:1fr 1fr}}
 @media (min-width:1080px){.why{grid-template-columns:repeat(3,1fr);gap:26px}}
 .why-ph img[src*="garden-hibiscus"]{object-position:30% 50%}
-.why-ph img[src*="isl-harbour"]{object-position:50% 55%}
 
 /* ===== Top bar: tidy layout ===== */
 .topbar-in{justify-content:center;gap:0}
@@ -883,3 +880,21 @@ html[lang="ru"] .hdr-book{letter-spacing:.08em}
 .date-ph .i{display:none}
 .date-ph{left:16px}
 .field input[type="date"],.stepper{height:56px;min-height:56px}
+/* focal points: keep the subject inside every frame */
+img[src*="beach-hermit-crab"]{object-position:50% 50%}
+img[src*="room-twin-"]{object-position:50% 80%}
+img[src*="room-enjoy"]{object-position:40% 60%}
+.wide-photo img[src*="beach-speedboat"]{object-position:50% 32%}
+.why-ph img[src*="beach-speedboat"]{object-position:45% 40%}
+.ph-bg img[src*="beach-aerial"]{object-position:50% 40%}
+.bt-top{margin-right:0;padding-left:.52em}
+.bt-sub{margin-right:0;padding-left:.38em}
+/* contact: both columns end on the same line on desktop */
+@media (min-width:1000px){
+  .contact-grid{align-items:stretch}
+  .contact-side{display:flex;flex-direction:column;gap:28px}
+  .contact-side>.card{margin:0}
+  .contact-side>.card:last-child{flex:1;display:flex;flex-direction:column}
+  .contact-side>.card:last-child .mapbox{flex:1;min-height:260px}
+}
+img[src*="island-reef-sharks"]{object-position:4% 45%}
