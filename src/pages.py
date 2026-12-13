@@ -16,7 +16,7 @@ def hero(lang):
  data-src-wide="/assets/video/hero-wide.mp4" data-src-tall="/assets/video/hero-tall.mp4"
  data-poster-wide="/assets/img/hero-poster-wide-1600.jpg" data-poster-tall="/assets/img/hero-poster-tall-960.jpg"></video>
 <div class="hero-shade"></div></div>
-<div class="wrap hero-in"><p class="kicker kicker-light">Thoddoo · Maldives</p>
+<div class="wrap hero-in"><p class="kicker kicker-light">{t(lang,'hero.kicker')}</p>
 <h1 id="hero-h">{t(lang,'home.h1')}</h1><p class="hero-sub">{t(lang,'home.sub')}</p>
 <div class="btn-row"><a class="btn btn-primary" href="{url(lang,'contact')}">{t(lang,'home.cta1')}</a>
 <a class="btn btn-light" href="{url(lang,'rooms')}">{t(lang,'home.cta2')}{icon('arrow')}</a></div></div>
