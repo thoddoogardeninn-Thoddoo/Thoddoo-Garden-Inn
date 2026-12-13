@@ -12,7 +12,8 @@ for f in sorted(glob.glob(SRC + "/*.jpg") + glob.glob(SRC + "/*.jpeg") + glob.gl
     im = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
     manifest[name] = {"w": im.width, "h": im.height}
     for w in WIDTHS:
-        if w > im.width and w != WIDTHS[0]:
+        prev = WIDTHS[WIDTHS.index(w) - 1] if w != WIDTHS[0] else 0
+        if w > im.width and prev >= im.width:   # keep one size at the photo's full width
             for e in ("avif", "webp", "jpg"):          # drop sizes left over from an older, larger photo
                 stale = f"{OUT}/{name}-{w}.{e}"
                 if os.path.exists(stale): os.remove(stale)

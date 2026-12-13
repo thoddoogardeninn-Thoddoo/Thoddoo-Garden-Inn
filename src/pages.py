@@ -93,8 +93,8 @@ def dining(lang, crumbs):
     dishes = "".join(f"<li>{icon('leaf')}<span>{t(lang,f'dining.l.{i}')}</span></li>" for i in (1, 2, 3, 4))
     return f"""{page_head(lang,'dining','dining.lead',crumbs)}
 <section class="sec"><div class="wrap split">
-<div class="split-media reveal"><div class="frame frame-arch">{picture('food-maldivian-platter', lang, '(min-width:960px) 45vw, 100vw')}</div>
-<div class="frame frame-small">{picture('guests-papaya', lang, '(min-width:960px) 18vw, 40vw')}</div></div>
+<div class="split-media reveal"><div class="frame frame-arch">{picture('guests-fruit-coconuts', lang, '(min-width:960px) 45vw, 100vw')}</div>
+<div class="frame frame-small">{picture('food-maldivian-platter', lang, '(min-width:960px) 18vw, 40vw')}</div></div>
 <div class="split-text reveal"><p class="kicker">{t(lang,'dining.b.k')}</p><h2>{t(lang,'dining.b.h')}</h2><p>{t(lang,'dining.b.p')}</p>
 <p class="kicker kicker-gap">{t(lang,'dining.d.k')}</p><h2>{t(lang,'dining.d.h')}</h2><p>{t(lang,'dining.d.p')}</p></div></div></section>
 <section class="sec sec-sand"><div class="wrap split split-rev">
