@@ -1,0 +1,31 @@
+# Thoddoo Garden Inn
+
+> A family guesthouse in a tropical garden, Thoddoo, Maldives. Small family-run guesthouse on Thoddoo, a local island in Alif Alif (North Ari) Atoll, Maldives.
+
+- Address: Bageechaage, AA. Thoddoo, 09010 Thoddoo, Maldives (approx. 4.438233, 72.959344)
+- Rating: 8.9/10 from 76 guest reviews on Booking.com
+- Room type: Deluxe Triple Room (1 queen + 1 single bed, up to 3 guests, private terrace, garden view, air-conditioning, private bathroom)
+- Check-in 09:00-17:30, check-out 06:30-09:00. Cash payment only. Children welcome. No pets.
+- Facilities: free WiFi, free private parking, restaurant, breakfast, shared kitchen, garden, terrace, 24-hour front desk, airport shuttle (extra charge), bicycle hire.
+- Bookings: direct via WhatsApp from https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/contact/ or on Booking.com (https://www.booking.com/hotel/mv/thoddoo-garden-inn.html)
+- Languages: English and Russian website
+
+## Pages
+- [Home](https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/): Stay in a green garden guesthouse on Thoddoo island, Maldives. Home-cooked meals, air-conditioned rooms, island trips and a short walk to the bikini beach. Book direct.
+- [Rooms](https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/rooms/): Our air-conditioned Deluxe Triple Room: terrace with garden view, private bathroom, safe, TV and free WiFi. Sleeps up to 3 on Thoddoo island.
+- [Dining](https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/dining/): Maldivian breakfast, fresh fruit and island dinners cooked by your hosts on Thoddoo. Special diets and kids' meals on request.
+- [Experiences](https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/experiences/): Snorkelling, sandbank trips, sunset fishing, dolphin trips, beach dinners and farm visits from Thoddoo Garden Inn, Maldives. Ask us for prices.
+- [Island guide](https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/island/): Plan your trip to Thoddoo, Maldives: speedboat and ferry from Malé, bikini beach rules, local customs, what to pack and the best months to visit.
+- [Gallery](https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/gallery/): Photos of the rooms, garden, food, beach and island at Thoddoo Garden Inn, Thoddoo, Maldives.
+- [Contact](https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/contact/): Send a booking enquiry for Thoddoo Garden Inn on Thoddoo, Maldives. Your dates and guests open a ready-made WhatsApp message.
+- [Privacy policy](https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/privacy/): How Thoddoo Garden Inn handles your data: the cookie notice, optional analytics, the map and enquiries, in plain language.
+
+## Russian
+- [Главная](https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/ru/)
+- [Номера](https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/ru/rooms/)
+- [Питание](https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/ru/dining/)
+- [Экскурсии](https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/ru/experiences/)
+- [Об острове](https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/ru/island/)
+- [Галерея](https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/ru/gallery/)
+- [Контакты](https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/ru/contact/)
+- [Политика конфиденциальности](https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/ru/privacy/)

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /Thoddoo-Garden-Inn/tools/
+Disallow: /Thoddoo-Garden-Inn/tests/
+Disallow: /Thoddoo-Garden-Inn/src/
+
+Sitemap: https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/sitemap.xml

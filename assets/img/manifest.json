@@ -1,0 +1,98 @@
+{
+ "beach-bikini": {
+  "w": 1600,
+  "h": 1067
+ },
+ "beach-sunset": {
+  "w": 1600,
+  "h": 1067
+ },
+ "exp-beach-dinner": {
+  "w": 1600,
+  "h": 1067
+ },
+ "exp-dolphin": {
+  "w": 1600,
+  "h": 1067
+ },
+ "exp-farm": {
+  "w": 1600,
+  "h": 1067
+ },
+ "exp-fishing": {
+  "w": 1600,
+  "h": 1067
+ },
+ "exp-sandbank": {
+  "w": 1600,
+  "h": 1067
+ },
+ "exp-snorkel": {
+  "w": 1600,
+  "h": 1067
+ },
+ "food-breakfast": {
+  "w": 1600,
+  "h": 1067
+ },
+ "food-dinner": {
+  "w": 1600,
+  "h": 1067
+ },
+ "food-fruit": {
+  "w": 1600,
+  "h": 1067
+ },
+ "garden-entrance": {
+  "w": 1600,
+  "h": 1067
+ },
+ "garden-evening": {
+  "w": 1600,
+  "h": 1067
+ },
+ "garden-terrace": {
+  "w": 1600,
+  "h": 1067
+ },
+ "hero-poster-tall": {
+  "w": 1080,
+  "h": 1920
+ },
+ "hero-poster-wide": {
+  "w": 1920,
+  "h": 1080
+ },
+ "island-bikes": {
+  "w": 1600,
+  "h": 1067
+ },
+ "island-farm": {
+  "w": 1600,
+  "h": 1067
+ },
+ "island-harbour": {
+  "w": 1600,
+  "h": 1067
+ },
+ "room-deluxe-bathroom": {
+  "w": 1600,
+  "h": 1067
+ },
+ "room-deluxe-bed": {
+  "w": 1600,
+  "h": 1067
+ },
+ "room-deluxe-seating": {
+  "w": 1600,
+  "h": 1067
+ },
+ "room-deluxe-terrace": {
+  "w": 1600,
+  "h": 1067
+ },
+ "team-hosts": {
+  "w": 1600,
+  "h": 1067
+ }
+}

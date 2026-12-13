@@ -1,0 +1,202 @@
+{
+ "photos": [
+  {
+   "id": "room-deluxe-bed",
+   "label": "Room - bed",
+   "category": "rooms",
+   "alt": {
+    "en": "Deluxe Triple Room with a queen bed and a single bed, air-conditioned, at Thoddoo Garden Inn",
+    "ru": "Номер «Делюкс» на троих с большой двуспальной и одной односпальной кроватью, Thoddoo Garden Inn"
+   }
+  },
+  {
+   "id": "room-deluxe-terrace",
+   "label": "Room - terrace",
+   "category": "rooms",
+   "alt": {
+    "en": "Private terrace with a table and chairs looking onto the green garden",
+    "ru": "Собственная терраса со столиком и видом на зелёный сад"
+   }
+  },
+  {
+   "id": "room-deluxe-bathroom",
+   "label": "Room - bathroom",
+   "category": "rooms",
+   "alt": {
+    "en": "Private bathroom with shower, bath and towels",
+    "ru": "Собственная ванная комната с душем, ванной и полотенцами"
+   }
+  },
+  {
+   "id": "room-deluxe-seating",
+   "label": "Room - seating area",
+   "category": "rooms",
+   "alt": {
+    "en": "Seating area and flat-screen TV in the Deluxe Triple Room",
+    "ru": "Зона отдыха и телевизор в номере «Делюкс» на троих"
+   }
+  },
+  {
+   "id": "garden-entrance",
+   "label": "Garden - entrance",
+   "category": "garden",
+   "alt": {
+    "en": "Entrance to the guesthouse through a tropical garden",
+    "ru": "Вход в гостевой дом через тропический сад"
+   }
+  },
+  {
+   "id": "garden-terrace",
+   "label": "Garden - terrace",
+   "category": "garden",
+   "alt": {
+    "en": "Shaded garden terrace with seating",
+    "ru": "Тенистая садовая терраса с местами для отдыха"
+   }
+  },
+  {
+   "id": "garden-evening",
+   "label": "Garden - evening",
+   "category": "garden",
+   "alt": {
+    "en": "The garden at Thoddoo Garden Inn in the evening light",
+    "ru": "Сад Thoddoo Garden Inn в вечернем свете"
+   }
+  },
+  {
+   "id": "food-breakfast",
+   "label": "Food - breakfast",
+   "category": "food",
+   "alt": {
+    "en": "Maldivian breakfast table with fresh fruit and flatbread",
+    "ru": "Стол с мальдивским завтраком, свежими фруктами и лепёшками"
+   }
+  },
+  {
+   "id": "food-dinner",
+   "label": "Food - dinner",
+   "category": "food",
+   "alt": {
+    "en": "Home-cooked island dinner with fresh fish",
+    "ru": "Домашний островной ужин со свежей рыбой"
+   }
+  },
+  {
+   "id": "food-fruit",
+   "label": "Food - fruit and juice",
+   "category": "food",
+   "alt": {
+    "en": "Fresh island fruit and juice",
+    "ru": "Свежие островные фрукты и сок"
+   }
+  },
+  {
+   "id": "beach-bikini",
+   "label": "Beach - bikini beach",
+   "category": "beach",
+   "alt": {
+    "en": "The bikini beach on Thoddoo with turquoise water",
+    "ru": "Бикини-пляж на Тоддоо с бирюзовой водой"
+   }
+  },
+  {
+   "id": "beach-sunset",
+   "label": "Beach - sunset",
+   "category": "beach",
+   "alt": {
+    "en": "Sunset over the lagoon at Thoddoo",
+    "ru": "Закат над лагуной на Тоддоо"
+   }
+  },
+  {
+   "id": "island-farm",
+   "label": "Island - farm",
+   "category": "island",
+   "alt": {
+    "en": "Farm fields on Thoddoo where papaya and watermelon grow",
+    "ru": "Фермерские поля на Тоддоо, где растут папайя и арбузы"
+   }
+  },
+  {
+   "id": "island-harbour",
+   "label": "Island - harbour",
+   "category": "island",
+   "alt": {
+    "en": "Boats at the harbour of Thoddoo island",
+    "ru": "Лодки в гавани острова Тоддоо"
+   }
+  },
+  {
+   "id": "island-bikes",
+   "label": "Island - bicycles",
+   "category": "island",
+   "alt": {
+    "en": "Bicycles on a sandy lane in Thoddoo village",
+    "ru": "Велосипеды на песчаной улочке деревни Тоддоо"
+   }
+  },
+  {
+   "id": "exp-snorkel",
+   "label": "Trip - snorkelling",
+   "category": "island",
+   "alt": {
+    "en": "Snorkelling over a coral reef near Thoddoo",
+    "ru": "Снорклинг над коралловым рифом возле Тоддоо"
+   }
+  },
+  {
+   "id": "exp-sandbank",
+   "label": "Trip - sandbank",
+   "category": "island",
+   "alt": {
+    "en": "A white sandbank in the middle of the ocean",
+    "ru": "Белая песчаная коса посреди океана"
+   }
+  },
+  {
+   "id": "exp-fishing",
+   "label": "Trip - sunset fishing",
+   "category": "island",
+   "alt": {
+    "en": "Traditional line fishing from a boat at sunset",
+    "ru": "Традиционная ловля рыбы с лодки на закате"
+   }
+  },
+  {
+   "id": "exp-dolphin",
+   "label": "Trip - dolphins",
+   "category": "island",
+   "alt": {
+    "en": "Dolphins swimming beside a boat",
+    "ru": "Дельфины рядом с лодкой"
+   }
+  },
+  {
+   "id": "exp-beach-dinner",
+   "label": "Trip - beach dinner",
+   "category": "island",
+   "alt": {
+    "en": "A candle-lit dinner table on the sand",
+    "ru": "Ужин при свечах на песке"
+   }
+  },
+  {
+   "id": "exp-farm",
+   "label": "Trip - farm visit",
+   "category": "island",
+   "alt": {
+    "en": "Visiting a papaya farm on Thoddoo",
+    "ru": "Посещение папайевой фермы на Тоддоо"
+   }
+  },
+  {
+   "id": "team-hosts",
+   "label": "Team - your hosts",
+   "category": "garden",
+   "alt": {
+    "en": "The host family of Thoddoo Garden Inn",
+    "ru": "Семья хозяев Thoddoo Garden Inn"
+   }
+  }
+ ]
+}

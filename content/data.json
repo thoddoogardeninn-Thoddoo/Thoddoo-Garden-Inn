@@ -1,0 +1,266 @@
+{
+ "rooms": [
+  {
+   "id": "deluxe",
+   "photos": [
+    "room-deluxe-bed",
+    "room-deluxe-terrace",
+    "room-deluxe-bathroom",
+    "room-deluxe-seating"
+   ],
+   "amenities": [
+    [
+     "snow",
+     "am.ac"
+    ],
+    [
+     "fan",
+     "am.fan"
+    ],
+    [
+     "door",
+     "am.entrance"
+    ],
+    [
+     "sound",
+     "am.sound"
+    ],
+    [
+     "lock",
+     "am.safe"
+    ],
+    [
+     "shower",
+     "am.bath"
+    ],
+    [
+     "wind",
+     "am.dryer"
+    ],
+    [
+     "tv",
+     "am.tv"
+    ],
+    [
+     "coffee",
+     "am.coffee"
+    ],
+    [
+     "fridge",
+     "am.minibar"
+    ],
+    [
+     "balcony",
+     "am.terrace"
+    ],
+    [
+     "leaf",
+     "am.garden"
+    ],
+    [
+     "sofa",
+     "am.sofa"
+    ],
+    [
+     "table",
+     "am.table"
+    ],
+    [
+     "hanger",
+     "am.hanger"
+    ],
+    [
+     "wifi",
+     "am.wifi"
+    ],
+    [
+     "floor",
+     "am.floor"
+    ]
+   ]
+  }
+ ],
+ "trips": [
+  {
+   "id": "snorkel",
+   "photo": "exp-snorkel",
+   "icon": "mask"
+  },
+  {
+   "id": "sandbank",
+   "photo": "exp-sandbank",
+   "icon": "sun"
+  },
+  {
+   "id": "fishing",
+   "photo": "exp-fishing",
+   "icon": "fish"
+  },
+  {
+   "id": "dolphin",
+   "photo": "exp-dolphin",
+   "icon": "wave"
+  },
+  {
+   "id": "dinner",
+   "photo": "exp-beach-dinner",
+   "icon": "utensils"
+  },
+  {
+   "id": "farm",
+   "photo": "exp-farm",
+   "icon": "sprout"
+  }
+ ],
+ "reviews": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "faq": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "weather": [
+  1,
+  1,
+  1,
+  2,
+  3,
+  3,
+  3,
+  3,
+  4,
+  4,
+  3,
+  2
+ ],
+ "why": [
+  [
+   "leaf",
+   1
+  ],
+  [
+   "heart",
+   2
+  ],
+  [
+   "utensils",
+   3
+  ],
+  [
+   "pin",
+   4
+  ],
+  [
+   "bed",
+   5
+  ],
+  [
+   "boat",
+   6
+  ]
+ ],
+ "facilities": [
+  [
+   "parking",
+   "fac.parking"
+  ],
+  [
+   "clock",
+   "fac.desk"
+  ],
+  [
+   "shield",
+   "fac.security"
+  ],
+  [
+   "coffee",
+   "fac.kitchen"
+  ],
+  [
+   "leaf",
+   "fac.garden"
+  ],
+  [
+   "bike",
+   "fac.bike"
+  ],
+  [
+   "shirt",
+   "fac.laundry"
+  ],
+  [
+   "map",
+   "fac.tour"
+  ]
+ ],
+ "scores": [
+  [
+   "staff",
+   8.9
+  ],
+  [
+   "facilities",
+   8.7
+  ],
+  [
+   "clean",
+   8.8
+  ],
+  [
+   "comfort",
+   8.7
+  ],
+  [
+   "value",
+   9.1
+  ],
+  [
+   "location",
+   9.5
+  ],
+  [
+   "wifi",
+   10.0
+  ]
+ ],
+ "pack": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "gallery_order": [
+  "room-deluxe-bed",
+  "garden-entrance",
+  "food-breakfast",
+  "beach-bikini",
+  "room-deluxe-terrace",
+  "island-farm",
+  "garden-terrace",
+  "food-dinner",
+  "beach-sunset",
+  "room-deluxe-bathroom",
+  "island-bikes",
+  "garden-evening",
+  "food-fruit",
+  "room-deluxe-seating",
+  "island-harbour",
+  "exp-snorkel",
+  "exp-sandbank",
+  "team-hosts"
+ ]
+}
