@@ -29,7 +29,7 @@ def strip(lang, names):
 
 
 def home(lang, crumbs):
-    why_ph = {1: "garden-hibiscus", 2: "room-twin-welcome", 3: "food-local-feast", 4: "garden-sand-path", 5: "room-deluxe-wide", 6: "beach-speedboat"}
+    why_ph = {1: "garden-hibiscus", 2: "room-twin-welcome", 3: "food-local-feast", 4: "beach-palm-walk", 5: "room-deluxe-wide", 6: "beach-speedboat"}
     why = "".join(f'<li class="why-item reveal"><div class="why-ph">{picture(why_ph[n], lang, "(min-width:1080px) 380px, (min-width:720px) 45vw, 100vw")}<span class="why-ic">{icon(ic)}</span></div>'
                   f'<div class="why-body"><h3>{t(lang,f"why.{n}.t")}</h3><p>{t(lang,f"why.{n}.d")}</p></div></li>'
                   for k, (ic, n) in enumerate(DATA["why"], 1))
