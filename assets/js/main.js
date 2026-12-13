@@ -141,10 +141,28 @@
     var isDate = function (v) { return !isNaN(parse(v)); };
     var inRange = function (lo, hi) { return function (v) { return /^\d+$/.test(v) && +v >= lo && +v <= hi; }; };
     setIf('in', q.get('in'), isDate); setIf('out', q.get('out'), isDate);
-    setIf('adults', q.get('adults'), inRange(1, 6)); setIf('children', q.get('children'), inRange(0, 4));
+    setIf('adults', q.get('adults'), inRange(1, 15)); setIf('children', q.get('children'), inRange(0, 8));
     setIf('room', q.get('room'), function (v) { return $$('option', form.elements.room).some(function (o) { return o.value === v; }); });
   }
   $$('[data-dates]').forEach(initDates);
+
+  /* guest counters: minus / plus buttons, or type a number; always kept between min and max */
+  $$('[data-stepper]').forEach(function (st) {
+    var inp = $('input', st), lo = +inp.min, hi = +inp.max;
+    var sync = function () { $$('[data-step]', st).forEach(function (b) { var d = +b.dataset.step, v = +inp.value; b.disabled = d < 0 ? v <= lo : v >= hi; }); };
+    var clamp = function () { var v = parseInt(inp.value, 10); if (isNaN(v)) v = lo; inp.value = Math.min(hi, Math.max(lo, v)); sync(); };
+    $$('[data-step]', st).forEach(function (b) { b.addEventListener('click', function () { inp.value = (parseInt(inp.value, 10) || lo) + (+b.dataset.step); clamp(); }); });
+    inp.addEventListener('change', clamp); inp.addEventListener('blur', clamp);
+    inp.addEventListener('input', function () { inp.value = inp.value.replace(/[^0-9]/g, '').slice(0, 2); });
+    clamp();
+  });
+  /* date boxes: show "Select date" until a date is chosen */
+  $$('.date-wrap input').forEach(function (inp) {
+    var w = inp.parentNode, set = function () { w.classList.toggle('has-v', !!inp.value); };
+    var all = function () { setTimeout(function () { $$('.date-wrap input').forEach(function (x) { x.parentNode.classList.toggle('has-v', !!x.value); }); }, 0); };
+    inp.addEventListener('input', all); inp.addEventListener('change', all); set();
+    inp.addEventListener('click', function () { try { inp.showPicker(); } catch (e) { /* older browsers */ } });
+  });
 
   function buildMessage() {
     var f = form.elements, lines = [T('form.hello'), T('form.wa.intro'), ''];
@@ -216,8 +234,36 @@
       var f = b.dataset.filter;
       $$('[data-filter]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       $$('.g-item', gal).forEach(function (it) { it.hidden = !(f === 'all' || it.dataset.cat === f); });
+      evenRows();
     });
   });
+  /* last row always fills the full width, so the grid ends in a straight line */
+  function evenRows() {
+    if (!gal) return;
+    var all = $$('.g-item', gal);
+    all.forEach(function (it) { it.style.gridColumn = ''; var im = it.querySelector('img'); if (im) { im.style.height = ''; im.style.aspectRatio = ''; } });
+    var vis = all.filter(function (it) { return !it.hidden; });
+    if (!vis.length) return;
+    var gw = gal.getBoundingClientRect().width, tw = vis[0].getBoundingClientRect().width;
+    var cols = Math.max(1, Math.round((gw + 12) / (tw + 12))), n = vis.length, rest = n % cols;
+    if (!rest) return;
+    var h = vis[0].getBoundingClientRect().height, gap = parseFloat(getComputedStyle(gal).columnGap) || 0;
+    var rows = [];                                     /* sizes of the re-flowed final rows */
+    if (rest === 1 && cols >= 3 && n > cols) { rows = [Math.ceil((cols + 1) / 2), Math.floor((cols + 1) / 2)]; }
+    else { rows = [rest]; }
+    var take = rows.reduce(function (x, y) { return x + y; }, 0), start = n - take, k = start;
+    rows.forEach(function (size) {
+      var span = 12 / size, w = (gw - gap * (size - 1)) / size, ht = Math.min(w * 0.66, h * 1.5);
+      for (var j = 0; j < size; j++, k++) {
+        var it = vis[k]; it.style.gridColumn = 'span ' + span;
+        var im = it.querySelector('img'); if (im) { im.style.aspectRatio = 'auto'; im.style.height = Math.round(ht) + 'px'; }
+      }
+    });
+  }
+  if (gal) {
+    evenRows();
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(evenRows, 120); });
+  }
 
   /* ---------- lightbox (click, keyboard arrows, swipe) */
   var lb = $('[data-lightbox]');

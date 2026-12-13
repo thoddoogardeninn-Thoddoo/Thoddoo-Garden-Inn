@@ -199,7 +199,7 @@ async function scrollAll(p) {
     ok(/1/.test(await p.textContent('[data-bookbar] [data-nights]')), `${tz}: shows 1 night`);
     await p.fill('#bb-out', add(ci, 3)); await p.dispatchEvent('#bb-out', 'change');
     ok(/3/.test(await p.textContent('[data-bookbar] [data-nights]')), `${tz}: shows 3 nights`);
-    await p.selectOption('#bb-adults', '3'); await p.selectOption('#bb-children', '1');
+    await p.click('#bb-adults ~ [data-step="1"]'); await p.click('#bb-adults ~ [data-step="1"]'); await p.fill('#bb-children', '1');
     await Promise.all([p.waitForURL('**/contact/**'), p.click('[data-bookbar] button[type=submit]')]);
     ok(await p.inputValue('#f-in') === ci && await p.inputValue('#f-out') === add(ci, 3), `${tz}: dates passed to contact form`);
     ok(await p.inputValue('#f-adults') === '3' && await p.inputValue('#f-children') === '1', `${tz}: guests passed to contact form`);
@@ -243,9 +243,9 @@ async function scrollAll(p) {
     await p.keyboard.press('Escape'); ok(await p.isHidden('[data-lightbox]'), `${view}: Escape closes lightbox`);
     await p.click('[data-filter=food]');
     const vis = await p.locator('.g-item:not([hidden])').count();
-    ok(vis === 1 && await p.getAttribute('[data-filter=food]', 'aria-pressed') === 'true', `${view}: food filter shows 1 (got ${vis})`);
+    ok(vis === 2 && await p.getAttribute('[data-filter=food]', 'aria-pressed') === 'true', `${view}: food filter shows 2 (got ${vis})`);
     await p.click('.g-item:not([hidden]) a >> nth=0');
-    ok((await p.textContent('[data-lb-count]')).includes('1 of 1'), `${view}: lightbox follows the filter`);
+    ok((await p.textContent('[data-lb-count]')).includes('1 of 2'), `${view}: lightbox follows the filter`);
     await p.click('[data-lb-close]');
     await c.close();
   }

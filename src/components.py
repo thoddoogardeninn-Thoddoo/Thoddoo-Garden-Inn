@@ -134,8 +134,8 @@ def jsonld(lang, page, crumbs):
 def topbar(lang):
     return f"""<div class="topbar"><div class="wrap topbar-in">
 <span class="tb-item">{icon('clock')}<span>{t(lang,'top.time')} <b class="mv-time" data-mvtime>--:--</b></span></span>
-<span class="tb-item">{icon('walk')}<span class="tb-full">{t(lang,'top.walk')}</span><span class="tb-short">{t(lang,'top.walk.short')}</span></span>
-<span class="tb-item tb-extra">{icon('parking')}<span>{t(lang,'top.parking')}</span></span>
+<span class="tb-right"><span class="tb-item">{icon('walk')}<span class="tb-full">{t(lang,'top.walk')}</span><span class="tb-short">{t(lang,'top.walk.short')}</span></span>
+<span class="tb-item tb-extra">{icon('parking')}<span>{t(lang,'top.parking')}</span></span></span>
 </div></div>"""
 
 def lang_switch(lang, page, cls="lang"):
@@ -147,7 +147,7 @@ def lang_switch(lang, page, cls="lang"):
 def brand(lang):
     return (f'<a class="brand" href="{url(lang,"home")}" aria-label="{a(lang,"nav.home.aria")}">'
             f'<img src="/assets/icons/logo-mark.svg" width="40" height="40" alt="">'
-            f'<span class="brand-text"><span class="bt-name">Thoddoo Garden Inn</span><span class="bt-sub">{t(lang,"site.country")}</span></span></a>')
+            f'<span class="brand-text"><span class="bt-top">Thoddoo</span><span class="bt-name"><em>Garden</em> Inn</span><span class="bt-sub">{t(lang,"site.country")}</span></span></a>')
 
 def nav_links(lang, page):
     return "".join(f'<li><a href="{url(lang,p)}"{" aria-current=\"page\"" if p == page else ""}>{t(lang,NAVKEY[p])}</a></li>' for p in NAV)
@@ -211,7 +211,7 @@ def footer(lang):
 </div>
 <div class="ft-bottom">
 <p class="ft-copy">© <span data-year>2026</span> Thoddoo Garden Inn. {t(lang,'footer.rights')}</p>
-<p class="ft-legal"><a href="{url(lang,'privacy')}">{t(lang,'footer.privacy')}</a><a href="{url(lang,'gallery')}#credits">{t(lang,'footer.credits')}</a><button type="button" class="linklike" data-cookie-settings>{t(lang,'footer.cookies')}</button></p>
+<p class="ft-legal"><a href="{url(lang,'privacy')}">{t(lang,'footer.privacy')}</a><button type="button" class="linklike" data-cookie-settings>{t(lang,'footer.cookies')}</button></p>
 <p class="credit">{t(lang,'footer.credit')} <a href="mailto:rashidmohmednk@gmail.com">{icon('mail')}Vista Design</a></p>
 </div></div></footer>"""
 
@@ -238,19 +238,19 @@ def overlays(lang):
 <button class="lb-btn lb-close" type="button" data-lb-close>{icon('x')}<span class="sr-only">{t(lang,'lb.close')}</span></button></div>"""
 
 # ---------------------------------------------------------------- reusable blocks
-BANNER = {"rooms": "garden-veranda", "dining": "garden-terrace-umbrella", "experiences": "island-manta", "island": "isl-old-boat",
-          "gallery": "isl-blue-boat", "contact": "garden-entrance"}
+BANNER = {"rooms": "garden-veranda", "dining": "garden-terrace-umbrella", "experiences": "island-manta", "island": "beach-aerial",
+          "gallery": "beach-swing", "contact": "garden-entrance-sign"}
 
 def page_head(lang, page, lead_key, crumbs):
     trail = "".join(f'<li><a href="{u.replace(BASE, "")}">{n}</a></li>' for n, u in crumbs[:-1])
     trail += f'<li aria-current="page">{crumbs[-1][0]}</li>'
     h1 = t(lang, {"rooms":"rooms.h1","dining":"dining.h1","experiences":"exps.h1","island":"isl.h1","gallery":"gal.h1","contact":"contact.h1","privacy":"priv.h1"}[page])
     ban = BANNER.get(page)
-    banner = f'<div class="wrap"><div class="ph-banner">{picture(ban, lang, "(min-width:1240px) 1180px, 100vw", eager=True)}</div></div>' if ban else ""
-    return f"""<section class="page-head{' has-banner' if ban else ''}"><div class="wrap ph-in">
-<nav class="crumbs" aria-label="{a(lang,'nav.breadcrumb')}"><ol>{trail}</ol></nav>
-<h1>{h1}</h1>
-<p class="lead">{t(lang, lead_key)}</p></div>{banner}</section>"""
+    nav = f'<nav class="crumbs" aria-label="{a(lang,"nav.breadcrumb")}"><ol>{trail}</ol></nav>'
+    if ban:   # photo banner with a green colour layer; title and breadcrumbs on top
+        return f"""<section class="page-head has-banner"><div class="ph-bg">{picture(ban, lang, "100vw", eager=True)}</div><div class="ph-veil" aria-hidden="true"></div>
+<div class="wrap ph-in">{nav}<h1>{h1}</h1><span class="ph-rule" aria-hidden="true"></span><p class="lead">{t(lang, lead_key)}</p></div></section>"""
+    return f"""<section class="page-head"><div class="wrap ph-in">{nav}<h1>{h1}</h1><span class="ph-rule" aria-hidden="true"></span><p class="lead">{t(lang, lead_key)}</p></div></section>"""
 
 def section_head(lang, kicker, h2, intro=None, center=False, num=None):
     p = f'<p class="intro">{t(lang,intro)}</p>' if intro else ""
@@ -259,19 +259,21 @@ def section_head(lang, kicker, h2, intro=None, center=False, num=None):
 
 def date_fields(lang, prefix, label_in, label_out, values=("", "")):
     return f"""<div class="dates" data-dates>
-<div class="field"><label for="{prefix}-in">{t(lang,label_in)}</label><input type="date" id="{prefix}-in" name="in" required value="{values[0]}" data-date-in></div>
-<div class="field"><label for="{prefix}-out">{t(lang,label_out)}</label><input type="date" id="{prefix}-out" name="out" required value="{values[1]}" data-date-out></div>
+<div class="field"><label for="{prefix}-in">{t(lang,label_in)}</label><div class="date-wrap"><input type="date" id="{prefix}-in" name="in" required value="{values[0]}" data-date-in><span class="date-ph" aria-hidden="true">{icon("calendar")}{t(lang,"bb.select")}</span></div></div>
+<div class="field"><label for="{prefix}-out">{t(lang,label_out)}</label><div class="date-wrap"><input type="date" id="{prefix}-out" name="out" required value="{values[1]}" data-date-out><span class="date-ph" aria-hidden="true">{icon("calendar")}{t(lang,"bb.select")}</span></div></div>
 <p class="nights" aria-live="polite" data-nights>{t(lang,'bb.pick')}</p></div>"""
 
-def select(id_, name, label, rng, default):
-    opts = "".join(f'<option{" selected" if i == default else ""}>{i}</option>' for i in rng)
-    return f'<div class="field field-sm"><label for="{id_}">{label}</label><select id="{id_}" name="{name}">{opts}</select></div>'
+def stepper(lang, id_, name, label, lo, hi, default):
+    return (f'<div class="field field-sm"><label for="{id_}">{label}</label><div class="stepper" data-stepper>'
+            f'<button type="button" class="st-btn" data-step="-1" aria-label="{a(lang,"step.less")} ({label})" aria-controls="{id_}">{icon("minus")}</button>'
+            f'<input type="number" id="{id_}" name="{name}" inputmode="numeric" pattern="[0-9]*" min="{lo}" max="{hi}" step="1" value="{default}" required>'
+            f'<button type="button" class="st-btn" data-step="1" aria-label="{a(lang,"step.more")} ({label})" aria-controls="{id_}">{icon("plus")}</button></div></div>')
 
 def booking_bar(lang):
     return f"""<form class="bookbar" action="{url(lang,'contact')}" method="get" data-bookbar aria-label="{a(lang,'bb.title')}">
 {date_fields(lang, 'bb', 'bb.checkin', 'bb.checkout')}
-{select('bb-adults', 'adults', t(lang,'bb.adults'), range(1, 7), 2)}
-{select('bb-children', 'children', t(lang,'bb.children'), range(0, 5), 0)}
+{stepper(lang,'bb-adults', 'adults', t(lang,'bb.adults'), 1, 15, 1)}
+{stepper(lang,'bb-children', 'children', t(lang,'bb.children'), 0, 8, 0)}
 <div class="bb-submit"><button class="btn btn-primary" type="submit">{icon('calendar')}{t(lang,'bb.submit')}</button><p class="bb-note">{t(lang,'bb.note')}</p></div>
 </form>"""
 
@@ -279,7 +281,7 @@ def reviews(lang):
     figs = "".join(f"""<figure class="review" id="rev-{i}" data-slide>
 <div class="stars" aria-hidden="true">{icon('star')*5}</div>
 <blockquote><p>{t(lang,f'rev.{i}.q')}</p></blockquote>
-<figcaption><b>{t(lang,f'rev.{i}.n')}</b>, {t(lang,f'rev.{i}.c')}<span>Booking.com</span></figcaption></figure>""" for i in DATA["reviews"])
+<figcaption><span class="rev-av" aria-hidden="true">{t(lang,f'rev.{i}.n')[:1]}</span><span class="rev-who"><b>{t(lang,f'rev.{i}.n')}</b>, {t(lang,f'rev.{i}.c')}<span class="rev-src">{icon('check')}Booking.com</span></span></figcaption></figure>""" for i in DATA["reviews"])
     dots = "".join(f'<button type="button" class="dot" aria-label="{i} / {len(DATA["reviews"])}" data-dot="{n}"></button>' for n, i in enumerate(DATA["reviews"], 1))
     tr = f'<p class="rev-tr">{t(lang,"rev.translated")}</p>' if t(lang, "rev.translated") else ""
     return f"""<div class="slider" data-slider>
@@ -292,8 +294,8 @@ def score_badge(lang):
     bars = "".join(f"""<li><span>{t(lang,'score.'+k)}</span><span class="sbar" aria-hidden="true"><i style="width:{v*10:.0f}%"></i></span><b>{v:.1f}</b></li>""" for k, v in DATA["scores"])
     return f"""<div class="score"><div class="score-main">
 <p class="score-label">{t(lang,'score.label')}</p>
-<p class="score-num"><span class="score-big">{S['review_score']}</span><span class="score-of">/10</span></p>
-<p class="score-word">{t(lang,'score.word')}</p><p class="score-count">{t(lang,'score.based')}</p>
+<div class="score-top"><div class="score-ring" style="--p:{S['review_score']*10:.0f}"><p class="score-num"><span class="score-big">{S['review_score']}</span><span class="score-of">/10</span></p></div>
+<div><p class="score-word">{t(lang,'score.word')}</p><p class="score-count">{t(lang,'score.based')}</p></div></div>
 <a class="textlink" href="{S['booking_url']}#tab-reviews" target="_blank" rel="noopener">{t(lang,'score.link')} {icon('ext')}</a></div>
 <ul class="score-bars">{bars}</ul><p class="score-note">{t(lang,'score.note')}</p></div>"""
 
@@ -305,8 +307,7 @@ def faq(lang):
 def trip_card(lang, trip, full=False):
     tid = trip["id"]; name = t(lang, f"trip.{tid}.t")
     msg = t(lang, "trip.wa", trip=name)
-    meta = (f'<dl class="trip-meta"><div><dt>{icon("clock")}{t(lang,"exp.duration")}</dt><dd>{t(lang,"exp.ask")}</dd></div>'
-            f'<div><dt>{icon("star")}{t(lang,"exp.price")}</dt><dd>{t(lang,"exp.ask")}</dd></div></dl>') if full else ""
+    meta = ""   # duration/price rows removed at the owner's request
     btn = (f'<a class="btn btn-wa btn-sm" href="{wa_link(msg)}" target="_blank" rel="noopener" data-wa-msg="{escape(msg, quote=True)}">{icon("whatsapp")}{t(lang,"exp.cta")}</a>') if full else ""
     hl = "h2" if full else "h3"
     return f"""<article class="trip reveal" id="{tid}"><div class="frame">{picture(trip['photo'], lang, '(min-width:1100px) 33vw, (min-width:640px) 50vw, 100vw')}</div>

@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const root = path.resolve(__dirname, '..');
 const svg = fs.readFileSync(root + '/assets/icons/logo-mark.svg', 'utf8');
-const svgFull = svg.replace('rx="16"', 'rx="0"');
+const svgFull = svg.replace('<circle cx="32" cy="32" r="32" fill="#1f3129"/>', '<rect width="64" height="64" fill="#1f3129"/>');
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage();
   async function shot(markup, w, h, out, transparent) {

@@ -2,7 +2,7 @@
 from html import escape
 from lib import S, DATA, PHOTOS, IMG, t, a, url, icon, picture, wa_link, big, MISSING
 from components import (page_head, section_head, booking_bar, reviews, score_badge, faq, trip_card,
-                        map_block, cta_band, date_fields, select, contact_lines, social_links)
+                        map_block, cta_band, date_fields, stepper, contact_lines, social_links)
 
 
 def hero(lang):
@@ -10,10 +10,10 @@ def hero(lang):
     if S.get("hero_video"):   # set to true in site.json once assets/video/hero-wide.mp4 and hero-tall.mp4 exist
         video = (f'<video class="hero-video" muted loop playsinline preload="none" aria-label="{a(lang,"hero.video.label")}" '
                  f'data-src-wide="/assets/video/hero-wide.mp4" data-src-tall="/assets/video/hero-tall.mp4" '
-                 f'data-poster-wide="{big("garden-terrace-umbrella")}" data-poster-tall="{big("garden-terrace-umbrella")}"></video>')
+                 f'data-poster-wide="{big("garden-entrance")}" data-poster-tall="{big("garden-entrance")}"></video>')
     return f"""<section class="hero" aria-labelledby="hero-h">
-<div class="hero-media" data-hero>{picture('garden-terrace-umbrella', lang, '(min-width:960px) 55vw, 100vw', cls='hero-poster', eager=True, mobile='beach-swing')}{video}<div class="hero-shade"></div></div>
-<div class="hero-inset" aria-hidden="true">{picture('beach-speedboat', lang, '(min-width:960px) 18vw, 40vw', alt='')}</div>
+<div class="hero-media" data-hero>{picture('garden-entrance', lang, '(min-width:960px) 55vw, 100vw', cls='hero-poster', eager=True)}{video}<div class="hero-slides" aria-hidden="true">{''.join(f'<div class="hero-slide">{picture(n, lang, "100vw", alt="")}</div>' for n in ('room-welcome','guests-at-sign'))}</div><div class="hero-shade"></div></div>
+<div class="hero-inset" aria-hidden="true">{picture('beach-footprints', lang, '(min-width:960px) 18vw, 40vw', alt='')}</div>
 <div class="hero-in"><p class="kicker">{t(lang,'hero.kicker')}</p>
 <h1 id="hero-h">{t(lang,'home.h1')}</h1><p class="hero-sub">{t(lang,'home.sub')}</p>
 <div class="btn-row"><a class="btn btn-primary" href="{url(lang,'contact')}">{t(lang,'home.cta1')}</a>
@@ -29,7 +29,9 @@ def strip(lang, names):
 
 
 def home(lang, crumbs):
-    why = "".join(f'<li class="why-item reveal"><span class="why-n">0{k}</span><span class="why-ic">{icon(ic)}</span><h3>{t(lang,f"why.{n}.t")}</h3><p>{t(lang,f"why.{n}.d")}</p></li>'
+    why_ph = {1: "garden-hibiscus", 2: "room-petals", 3: "food-local-feast", 4: "garden-sand-path", 5: "room-deluxe-wide", 6: "beach-speedboat"}
+    why = "".join(f'<li class="why-item reveal"><div class="why-ph">{picture(why_ph[n], lang, "(min-width:1080px) 380px, (min-width:720px) 45vw, 100vw")}<span class="why-ic">{icon(ic)}</span></div>'
+                  f'<div class="why-body"><h3>{t(lang,f"why.{n}.t")}</h3><p>{t(lang,f"why.{n}.d")}</p></div></li>'
                   for k, (ic, n) in enumerate(DATA["why"], 1))
     trips = "".join(trip_card(lang, tr) for tr in DATA["trips"][:3])
     return f"""{hero(lang)}
@@ -40,16 +42,16 @@ def home(lang, crumbs):
 <div class="split-text reveal">{section_head(lang,'rooms.kicker','rooms.h2')}<p>{t(lang,'rooms.teaser')}</p>
 <ul class="facts"><li>{icon('users')}<span>{t(lang,'room.guests.v')}</span></li><li>{icon('bed')}<span>{t(lang,'room.beds.v')}</span></li><li>{icon('leaf')}<span>{t(lang,'am.garden')}</span></li><li>{icon('snow')}<span>{t(lang,'am.ac')}</span></li></ul>
 <a class="btn btn-outline" href="{url(lang,'rooms')}">{t(lang,'rooms.all')}{icon('arrow')}</a></div></div></section>
-{strip(lang, ['garden-hibiscus','room-enjoy','food-local-feast','island-heron','garden-sand-path','island-manta','garden-entrance','beach-dinner-setup'])}
-<section class="sec sec-dark"><div class="wrap rev-grid"><div class="reveal">{score_badge(lang)}</div>
+{strip(lang, ['garden-terrace-umbrella','room-enjoy','island-fish-school','island-heron','room-twin-swans','island-manta','island-reef-sharks','beach-hermit-crab'])}
+<section class="sec sec-dark sec-reviews"><div class="wrap rev-grid"><div class="reveal">{score_badge(lang)}</div>
 <div class="reveal">{section_head(lang,'rev.kicker','rev.h2','rev.sub')}{reviews(lang)}</div></div></section>
 <section class="sec"><div class="wrap">{section_head(lang,'exp.kicker','exp.h2','exp.teaser',True)}
 <div class="trips">{trips}</div><p class="center"><a class="btn btn-outline" href="{url(lang,'experiences')}">{t(lang,'exp.all')}{icon('arrow')}</a></p></div></section>
 <section class="sec sec-sand"><div class="wrap split split-rev">
 <div class="split-text reveal">{section_head(lang,'isl.kicker','isl.h2')}<p>{t(lang,'isl.teaser')}</p>
 <a class="btn btn-outline" href="{url(lang,'island')}">{t(lang,'isl.more')}{icon('arrow')}</a></div>
-<div class="split-media reveal"><div class="frame frame-arch">{picture('isl-old-boat', lang, '(min-width:960px) 45vw, 100vw')}</div>
-<div class="frame frame-small">{picture('isl-farm-road', lang, '(min-width:960px) 18vw, 40vw')}</div></div></div></section>
+<div class="split-media reveal"><div class="frame frame-arch">{picture('beach-swing', lang, '(min-width:960px) 45vw, 100vw')}</div>
+<div class="frame frame-small">{picture('island-palm-path', lang, '(min-width:960px) 18vw, 40vw')}</div></div></div></section>
 <section class="sec"><div class="wrap narrow">{section_head(lang,'faq.kicker','faq.h2',None,True)}{faq(lang)}</div></section>
 {cta_band(lang)}"""
 
@@ -94,7 +96,7 @@ def dining(lang, crumbs):
 <p class="kicker kicker-gap">{t(lang,'dining.d.k')}</p><h2>{t(lang,'dining.d.h')}</h2><p>{t(lang,'dining.d.p')}</p></div></div></section>
 <section class="sec sec-sand"><div class="wrap split split-rev">
 <div class="split-text reveal"><h2>{t(lang,'dining.l.h')}</h2><ul class="ticks">{dishes}</ul></div>
-<div class="split-media reveal"><div class="frame frame-arch">{picture('beach-dinner-setup', lang, '(min-width:960px) 45vw, 100vw')}</div>
+<div class="split-media reveal"><div class="frame frame-arch">{picture('beach-dinner-night', lang, '(min-width:960px) 45vw, 100vw')}</div>
 <div class="frame frame-small">{picture('guests-evening-dinner', lang, '(min-width:960px) 18vw, 40vw')}</div></div></div></section>
 <section class="sec"><div class="wrap two-col">
 <div class="card reveal"><span class="why-ic">{icon('heart')}</span><h2>{t(lang,'dining.diet.h')}</h2><p>{t(lang,'dining.diet.p')}</p>
@@ -105,13 +107,13 @@ def dining(lang, crumbs):
 
 def experiences(lang, crumbs):
     cards = "".join(trip_card(lang, tr, True) for tr in DATA["trips"])
-    sea = "".join(f'<div class="frame">{picture(p, lang, "(min-width:960px) 25vw, 50vw")}</div>' for p in ("island-fish-school", "isl-reef-pufferfish", "island-heron", "isl-hermit-crab"))
+    sea = "".join(f'<div class="frame">{picture(p, lang, "(min-width:960px) 25vw, 50vw")}</div>' for p in ("island-fish-school", "island-reef-sharks", "island-heron", "beach-hermit-crab"))
     return f"""{page_head(lang,'experiences','exps.lead',crumbs)}
 <section class="sec sec-tight"><div class="wrap"><div class="trips trips-full">{cards}</div>
 <p class="note">{icon('sun')}<span>{t(lang,'exp.note')}</span></p></div></section>
 <section class="sec sec-dark"><div class="wrap">{section_head(lang,'sea.kicker','sea.h','sea.p',True)}<div class="quad reveal">{sea}</div></div></section>
 <section class="sec sec-sand"><div class="wrap split">
-<div class="split-media solo reveal"><div class="frame frame-arch">{picture('isl-farm-path-sunset', lang, '(min-width:960px) 45vw, 100vw')}</div></div>
+<div class="split-media solo reveal"><div class="frame frame-arch">{picture('beach-footprints', lang, '(min-width:960px) 45vw, 100vw')}</div></div>
 <div class="split-text reveal"><h2>{t(lang,'exps.bike.h')}</h2><p>{t(lang,'exps.bike.p')}</p>
 <a class="btn btn-primary" href="{wa_link(t(lang,'form.hello'))}" target="_blank" rel="noopener">{icon('whatsapp')}{t(lang,'cta.wa')}</a></div></div></section>
 {cta_band(lang)}"""
@@ -123,17 +125,17 @@ def island(lang, crumbs):
     lvl = {1: "isl.w.low", 2: "isl.w.low", 3: "isl.w.mid", 4: "isl.w.high"}
     bars = "".join(f'<li class="w{v}"><span class="wbar" aria-hidden="true"></span><span class="wm">{t(lang,f"month.{m}")}</span><span class="sr-only">: {t(lang,lvl[v])}</span></li>' for m, v in enumerate(DATA["weather"], 1))
     see = "".join(f"""<article class="card card-photo reveal"><div class="frame">{picture(ph, lang, '(min-width:960px) 33vw, 100vw')}</div><div class="card-body"><h3>{t(lang,f'isl.see.{k}.t')}</h3><p>{t(lang,f'isl.see.{k}.p')}</p></div></article>"""
-                  for k, ph in (("farm", "isl-farm-road"), ("snorkel", "isl-reef-pufferfish"), ("bike", "isl-village-street")))
+                  for k, ph in (("farm", "island-palm-path"), ("snorkel", "island-turtle"), ("bike", "beach-footprints")))
     return f"""{page_head(lang,'island','isl.lead',crumbs)}
 <nav class="toc wrap" aria-label="{a(lang,'isl.toc')}"><a href="#getting-here">{t(lang,'isl.get.h')}</a><a href="#customs">{t(lang,'isl.rules.h')}</a><a href="#see">{t(lang,'isl.see.h')}</a><a href="#pack">{t(lang,'isl.pack.h')}</a><a href="#weather">{t(lang,'isl.w.h')}</a><a href="#map">{t(lang,'isl.map.h')}</a></nav>
 <section class="sec sec-tight" id="getting-here"><div class="wrap"><div class="sec-head"><h2>{t(lang,'isl.get.h')}</h2><p class="intro">{t(lang,'isl.get.p')}</p></div>
 <div class="two-col"><div class="card reveal"><span class="why-ic">{icon('boat')}</span><h3>{t(lang,'isl.get.speed.t')}</h3><p>{t(lang,'isl.get.speed.p')}</p></div>
 <div class="card reveal"><span class="why-ic">{icon('wave')}</span><h3>{t(lang,'isl.get.ferry.t')}</h3><p>{t(lang,'isl.get.ferry.p')}</p></div></div>
-<figure class="frame wide-photo reveal">{picture('isl-harbour', lang, '(min-width:1200px) 1140px, 100vw')}<figcaption>{t(lang,'isl.harbour.cap')}</figcaption></figure>
+<figure class="frame wide-photo reveal">{picture('beach-speedboat', lang, '(min-width:1200px) 1140px, 100vw')}<figcaption>{t(lang,'isl.harbour.cap')}</figcaption></figure>
 <p class="note">{icon('clock')}<span>{t(lang,'isl.get.note')} <a class="textlink" href="{wa_link(t(lang,'form.hello'))}" target="_blank" rel="noopener">WhatsApp</a></span></p></div></section>
 <section class="sec sec-sand" id="customs"><div class="wrap split">
 <div class="split-text reveal"><h2>{t(lang,'isl.rules.h')}</h2><ul class="ticks">{rules}</ul></div>
-<div class="split-media solo reveal"><div class="frame frame-arch">{picture('isl-mosque', lang, '(min-width:960px) 45vw, 100vw')}</div></div></div></section>
+<div class="split-media solo reveal"><div class="frame frame-arch">{picture('beach-swing', lang, '(min-width:960px) 45vw, 100vw')}</div></div></div></section>
 <section class="sec" id="see"><div class="wrap"><div class="sec-head"><h2>{t(lang,'isl.see.h')}</h2></div><div class="cards3">{see}</div></div></section>
 <section class="sec sec-sand"><div class="wrap two-col">
 <div id="pack" class="reveal"><h2>{t(lang,'isl.pack.h')}</h2><ul class="ticks">{pack}</ul></div>
@@ -163,8 +165,7 @@ def gallery(lang, crumbs):
     items = "".join(f"""<li class="g-item" data-cat="{PHOTOS[p]['category']}"><a href="{big(p)}" data-lb="gallery" data-caption="{escape(PHOTOS[p]['alt'][lang], quote=True)}">{picture(p, lang, '(min-width:1100px) 25vw, (min-width:640px) 33vw, 50vw')}<span class="sr-only">{t(lang,'gal.open')}</span></a></li>""" for p in DATA["gallery_order"])
     return f"""{page_head(lang,'gallery','gal.lead',crumbs)}
 <section class="sec sec-tight"><div class="wrap"><div class="filters" role="group" aria-label="{a(lang,'gal.filter')}">{btns}</div>
-<ul class="gallery" data-gallery>{items}</ul></div></section>
-{credits(lang)}"""
+<ul class="gallery" data-gallery>{items}</ul></div></section>"""
 
 
 def contact(lang, crumbs):
@@ -178,7 +179,7 @@ def contact(lang, crumbs):
 <p class="kicker">{t(lang,'form.k')}</p><h2>{t(lang,'form.h')}</h2>
 <div class="field"><label for="f-name">{t(lang,'form.name')}</label><input id="f-name" name="name" autocomplete="name"></div>
 {date_fields(lang, 'f', 'form.checkin', 'form.checkout')}
-<div class="row2">{select('f-adults', 'adults', t(lang,'form.adults'), range(1, 7), 2)}{select('f-children', 'children', t(lang,'form.children'), range(0, 5), 0)}</div>
+<div class="row2">{stepper(lang,'f-adults', 'adults', t(lang,'form.adults'), 1, 15, 1)}{stepper(lang,'f-children', 'children', t(lang,'form.children'), 0, 8, 0)}</div>
 <div class="field"><label for="f-room">{t(lang,'form.room')}</label><select id="f-room" name="room">{rooms_opts}</select></div>
 <div class="field"><label for="f-msg">{t(lang,'form.message')}</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
 <p class="form-err" role="alert" hidden data-form-err>{t(lang,'form.error.dates')}</p>
@@ -197,12 +198,13 @@ def privacy(lang, crumbs):
     secs = "".join(f"<h2>{t(lang,f'priv.{i}.h')}</h2><p>{t(lang,f'priv.{i}.p')}</p>" for i in range(1, 9))
     return f"""{page_head(lang,'privacy','priv.updated',crumbs)}
 <section class="sec sec-tight"><div class="wrap narrow prose">{secs}
-<p><button type="button" class="btn btn-outline" data-cookie-settings>{t(lang,'footer.cookies')}</button></p></div></section>"""
+<p><button type="button" class="btn btn-outline" data-cookie-settings>{t(lang,'footer.cookies')}</button></p></div></section>
+"""
 
 
 def notfound(lang, crumbs):
     return f"""<section class="nf"><div class="wrap narrow center">
-<div class="nf-art frame frame-arch">{picture('isl-farm-road', lang, '240px', alt='')}</div>
+<div class="nf-art frame frame-arch">{picture('island-palm-path', lang, '240px', alt='')}</div>
 <p class="kicker">404</p><h1>{t(lang,'404.h1')}</h1><p class="lead">{t(lang,'404.p')}</p>
 <div class="btn-row center"><a class="btn btn-primary" href="{url(lang,'home')}">{t(lang,'404.home')}</a>
 <a class="btn btn-outline" href="{url(lang,'rooms')}">{t(lang,'404.rooms')}</a><a class="btn btn-outline" href="{url(lang,'contact')}">{t(lang,'404.contact')}</a></div>

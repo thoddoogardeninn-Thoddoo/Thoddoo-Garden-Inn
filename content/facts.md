@@ -66,8 +66,5 @@ BK confirms (all extra charge): snorkelling, fishing, diving, bike and walking t
 Silvia, Italy (10/10, Sep 2026); Radoslav, Slovakia; Natalia, Russia; Aigul, Russia; Teja, Slovenia; Maria, Greece (10/10, Aug 2026). Russian text on /ru/ pages is our translation of the English quote.
 
 
-## Island photos from Wikimedia Commons (added Dec 2026)
-16 photos of Thoddoo island, used under Creative Commons licences with credit on the Gallery page (#credits) and a "Photo credits" link in the footer.
-- `isl-old-boat`: Alessandro Caproni, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Lonely_old_boat_at_Thoddoo_island,_Maldives.jpg
-- The other 15 (`isl-*`): "Alx R", CC BY 3.0 (originally Panoramio), e.g. https://commons.wikimedia.org/wiki/File:Maldives,_Thoddoo_-_panoramio_(68).jpg. Each photo's own page is listed in `content/photos.json` (`source_url`).
-Photos where local people's faces are clearly visible were left out. The photographer's small watermark was left in place.
+## Island photos (Dec 2026)
+The Wikimedia Commons photos were removed at the owner's request (watermarks). All photos on the site are now the property's own Booking.com photos plus the owner's beach dinner photo.

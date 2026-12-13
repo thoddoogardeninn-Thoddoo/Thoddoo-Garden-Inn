@@ -107,12 +107,12 @@
   },
   {
    "id": "dinner",
-   "photo": "beach-dinner-setup",
+   "photo": "beach-dinner-night",
    "icon": "utensils"
   },
   {
    "id": "farm",
-   "photo": "isl-farm-field",
+   "photo": "island-palm-path",
    "icon": "sprout"
   }
  ],
@@ -251,6 +251,7 @@
   "garden-terrace-umbrella",
   "room-garden-view",
   "food-local-feast",
+  "beach-dinner-night",
   "beach-swing",
   "garden-entrance",
   "room-hearts",
@@ -258,7 +259,6 @@
   "garden-hibiscus",
   "beach-aerial",
   "room-deluxe-wide",
-  "beach-dinner-setup",
   "garden-veranda",
   "island-turtle",
   "room-enjoy",
@@ -277,22 +277,6 @@
   "island-heron",
   "room-shower",
   "room-bathroom",
-  "isl-old-boat",
-  "isl-farm-path-sunset",
-  "isl-farm-road",
-  "isl-sunset-clouds",
-  "isl-sunset-sea",
-  "isl-farm-palms",
-  "isl-farm-field",
-  "isl-blue-boat",
-  "isl-boat-beach",
-  "isl-village-street",
-  "isl-wooden-dhoni",
-  "isl-reef-pufferfish",
-  "isl-harbour",
-  "isl-mosque",
-  "isl-wild-beach",
-  "isl-hermit-crab",
   "guests-terrace-lunch",
   "guests-garden-drinks",
   "guests-evening-dinner",
@@ -301,6 +285,9 @@
   "guests-celebration-cake",
   "guests-room-relax",
   "guests-room-welcome",
-  "guests-room-couple"
+  "guests-room-couple",
+  "island-palm-path",
+  "beach-hermit-crab",
+  "island-reef-sharks"
  ]
 }

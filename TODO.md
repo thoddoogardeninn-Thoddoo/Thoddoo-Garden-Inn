@@ -34,7 +34,9 @@ The site now uses **41 of the 45 photos from the property's Booking.com gallery*
 - [ ] Larger originals (1600 px+) of any photo would make the site sharper on big screens. Booking.com only serves up to 1280 px.
 - [ ] Missing subjects: breakfast plate, the bikini beach, a sunset, the farms, your team (only if happy to show faces).
 
-- [ ] 16 island photos come from Wikimedia Commons (credited on the Gallery page). If you have your own photos of the farms, harbour or beaches, send them and I'll swap them in.
+- [ ] Island photos: the site now uses only your own photos (Booking.com). The free internet photos of Thoddoo were removed (they carried watermarks). Please send your own sharp photos of the palm avenue, the farms, the harbour and the bikini beach; the palm avenue photo we have is small (391 px wide).
+
+- [x] Beach dinner photo received and added. Please confirm the couple in it agreed to appear on the website.
 
 ## 4. Worth fixing (from recent Booking.com reviews)
 Two of the 10 newest reviews (Oct-Nov 2026, 4/10) mention cleaning frequency, bathroom limescale, stained linen/towels and a repetitive breakfast. Fixing these protects the 8.9 score that the site shows.

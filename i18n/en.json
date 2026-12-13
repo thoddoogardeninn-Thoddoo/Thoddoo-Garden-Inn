@@ -411,6 +411,9 @@
  "credits.h": "Photo credits",
  "credits.p": "Photos of the guesthouse are the property's own. Island photos marked below come from Wikimedia Commons and are used under Creative Commons licences; thank you to the photographers.",
  "credits.by": "photo by",
- "isl.harbour.cap": "Thoddoo harbour, where boats from Malé come in.",
- "footer.credits": "Photo credits"
+ "isl.harbour.cap": "Speedboats link Thoddoo with Malé.",
+ "footer.credits": "Photo credits",
+ "bb.select": "Select date",
+ "step.less": "Fewer",
+ "step.more": "More"
 }
