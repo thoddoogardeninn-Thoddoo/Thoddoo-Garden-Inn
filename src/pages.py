@@ -12,7 +12,7 @@ def hero(lang):
                  f'data-src-wide="/assets/video/hero-wide.mp4" data-src-tall="/assets/video/hero-tall.mp4" '
                  f'data-poster-wide="{big("garden-entrance")}" data-poster-tall="{big("garden-entrance")}"></video>')
     return f"""<section class="hero" aria-labelledby="hero-h">
-<div class="hero-media" data-hero>{picture('garden-entrance', lang, '(min-width:960px) 55vw, 100vw', cls='hero-poster', eager=True)}{video}<div class="hero-slides" aria-hidden="true">{''.join(f'<div class="hero-slide">{picture(n, lang, "100vw", alt="")}</div>' for n in ('garden-entrance-night','room-double-swans-welcome'))}</div><div class="hero-shade"></div></div>
+<div class="hero-media" data-hero>{picture('garden-entrance', lang, '(min-width:960px) 55vw, 100vw', cls='hero-poster', eager=True)}{video}<div class="hero-slides" aria-hidden="true">{''.join(f'<div class="hero-slide">{picture(n, lang, "100vw", alt="")}</div>' for n in ('garden-entrance-night','room-welcome'))}</div><div class="hero-shade"></div></div>
 <div class="hero-inset" aria-hidden="true">{picture('beach-footprints', lang, '(min-width:960px) 18vw, 40vw', alt='')}</div>
 <div class="hero-in"><p class="kicker">{t(lang,'hero.kicker')}</p>
 <h1 id="hero-h">{t(lang,'home.h1')}</h1><p class="hero-sub">{t(lang,'home.sub')}</p>
@@ -24,12 +24,12 @@ def hero(lang):
 
 
 def strip(lang, names):
-    items = "".join(f'<li>{picture(n, lang, "(min-width:960px) 20vw, 60vw")}</li>' for n in names)
+    items = "".join(f'<li><div class="frame">{picture(n, lang, "(min-width:960px) 25vw, 78vw")}</div></li>' for n in names)
     return f'<div class="strip"><ul>{items}</ul><p class="strip-link"><a class="btn btn-text" href="{url(lang,"gallery")}">{t(lang,"strip.more")}{icon("arrow")}</a></p></div>'
 
 
 def home(lang, crumbs):
-    why_ph = {1: "garden-hibiscus", 2: "room-twin-welcome", 3: "food-local-feast", 4: "beach-palm-walk", 5: "room-deluxe-wide", 6: "beach-speedboat"}
+    why_ph = {1: "garden-hibiscus", 2: "room-twin-welcome", 3: "food-local-feast", 4: "beach-palm-walk", 5: "room-double-swans-welcome", 6: "beach-speed-launch"}
     why = "".join(f'<li class="why-item reveal"><div class="why-ph">{picture(why_ph[n], lang, "(min-width:1080px) 380px, (min-width:720px) 45vw, 100vw")}<span class="why-ic">{icon(ic)}</span></div>'
                   f'<div class="why-body"><h3>{t(lang,f"why.{n}.t")}</h3><p>{t(lang,f"why.{n}.d")}</p></div></li>'
                   for k, (ic, n) in enumerate(DATA["why"], 1))
@@ -40,8 +40,8 @@ def home(lang, crumbs):
 <div class="split-media reveal"><div class="frame frame-arch">{picture('room-garden-view', lang, '(min-width:960px) 45vw, 100vw')}</div>
 <div class="frame frame-small">{picture('room-hearts', lang, '(min-width:960px) 18vw, 40vw')}</div></div>
 <div class="split-text reveal">{section_head(lang,'rooms.kicker','rooms.h2')}<p>{t(lang,'rooms.teaser')}</p>
-<ul class="facts"><li>{icon('users')}<span>{t(lang,'room.guests.v')}</span></li><li>{icon('bed')}<span>{t(lang,'room.beds.v')}</span></li><li>{icon('leaf')}<span>{t(lang,'am.garden')}</span></li><li>{icon('snow')}<span>{t(lang,'am.ac')}</span></li></ul>
-<a class="btn btn-outline" href="{url(lang,'rooms')}">{t(lang,'rooms.all')}{icon('arrow')}</a></div></div></section>
+<ul class="facts facts-tiles"><li><span class="ft-ic">{icon('users')}</span><span>{t(lang,'room.guests.v')}</span></li><li><span class="ft-ic">{icon('bed')}</span><span>{t(lang,'room.beds.v')}</span></li><li><span class="ft-ic">{icon('leaf')}</span><span>{t(lang,'am.garden')}</span></li><li><span class="ft-ic">{icon('snow')}</span><span>{t(lang,'am.ac')}</span></li></ul>
+<div class="btn-row"><a class="btn btn-primary" href="{url(lang,'contact')}?room=deluxe">{t(lang,'room.book')}{icon('arrow')}</a><a class="btn btn-outline" href="{url(lang,'rooms')}">{t(lang,'rooms.all')}</a></div></div></div></section>
 {strip(lang, ['garden-terrace-umbrella','room-enjoy','island-fish-school','beach-palm-shadows','room-twin-swans','island-jetski-aerial','guests-juice-terrace','beach-dinner-sunset'])}
 <section class="sec sec-dark sec-reviews"><div class="wrap rev-grid"><div class="reveal">{score_badge(lang)}</div>
 <div class="reveal">{section_head(lang,'rev.kicker','rev.h2','rev.sub')}{reviews(lang)}</div></div></section>
@@ -60,7 +60,7 @@ def rooms(lang, crumbs):
     cards = []
     for r in DATA["rooms"]:
         n = len(r["photos"])
-        slides = "".join(f"""<li class="rs-item"><a href="{big(p)}" data-lb="room-{r['id']}" data-caption="{escape(PHOTOS[p]['alt'][lang], quote=True)}" aria-label="{a(lang,'room.photo.open',n=i+1,total=n)}">{picture(p, lang, '(min-width:960px) 55vw, 92vw')}</a></li>""" for i, p in enumerate(r["photos"]))
+        slides = "".join(f"""<li class="rs-item"><a href="{big(p)}" data-lb="room-{r['id']}" data-caption="{escape(PHOTOS[p]['alt'][lang], quote=True)}" aria-label="{a(lang,'room.photo.open',n=i+1,total=n)}">{picture(p, lang, '120px', cls='fit-bg', alt='')}{picture(p, lang, '(min-width:960px) 55vw, 92vw', cls='fit-img')}</a></li>""" for i, p in enumerate(r["photos"]))
         am = "".join(f'<li>{icon(ic)}<span>{t(lang,k)}</span></li>' for ic, k in r["amenities"])
         size = t(lang, "room.size.v")
         if not size: MISSING.add("Room size in m2 (i18n: room.size.v)")
@@ -126,12 +126,17 @@ def island(lang, crumbs):
     bars = "".join(f'<li class="w{v}"><span class="wbar" aria-hidden="true"></span><span class="wm">{t(lang,f"month.{m}")}</span><span class="sr-only">: {t(lang,lvl[v])}</span></li>' for m, v in enumerate(DATA["weather"], 1))
     see = "".join(f"""<article class="card card-photo reveal"><div class="frame">{picture(ph, lang, '(min-width:960px) 33vw, 100vw')}</div><div class="card-body"><h3>{t(lang,f'isl.see.{k}.t')}</h3><p>{t(lang,f'isl.see.{k}.p')}</p></div></article>"""
                   for k, ph in (("farm", "island-farms-aerial"), ("snorkel", "island-turtle"), ("bike", "beach-aerial-palms")))
+    def _tr(k, ph, ic):
+        rows = "".join(f'<div><dt>{t(lang,"isl.get.k."+f)}</dt><dd>{t(lang,f"isl.get.{k}.{f}")}</dd></div>' for f in ("time","from","when","book"))
+        return (f'<article class="transfer reveal"><div class="frame tr-photo">{picture(ph, lang, "(min-width:960px) 560px, 100vw")}'
+                f'<span class="tr-tag">{icon(ic)}{t(lang,f"isl.get.{k}.tag")}</span></div>'
+                f'<div class="tr-body"><h3>{t(lang,f"isl.get.{k}.t")}</h3><p>{t(lang,f"isl.get.{k}.p")}</p><dl class="tr-facts">{rows}</dl>'
+                f'<a class="btn btn-outline" href="{wa_link(t(lang,"isl.get.ask")+": "+t(lang,f"isl.get.{k}.t"))}" target="_blank" rel="noopener">{icon("whatsapp")}{t(lang,"isl.get.ask")}</a></div></article>')
+    transfers = _tr("sea", "transfer-seaplane", "plane") + _tr("speed", "beach-speed-launch", "boat")
     return f"""{page_head(lang,'island','isl.lead',crumbs)}
 <nav class="toc wrap" aria-label="{a(lang,'isl.toc')}"><a href="#getting-here">{t(lang,'isl.get.h')}</a><a href="#customs">{t(lang,'isl.rules.h')}</a><a href="#see">{t(lang,'isl.see.h')}</a><a href="#pack">{t(lang,'isl.pack.h')}</a><a href="#weather">{t(lang,'isl.w.h')}</a><a href="#map">{t(lang,'isl.map.h')}</a></nav>
 <section class="sec sec-tight" id="getting-here"><div class="wrap"><div class="sec-head"><h2>{t(lang,'isl.get.h')}</h2><p class="intro">{t(lang,'isl.get.p')}</p></div>
-<div class="two-col"><div class="card reveal"><span class="why-ic">{icon('boat')}</span><h3>{t(lang,'isl.get.speed.t')}</h3><p>{t(lang,'isl.get.speed.p')}</p></div>
-<div class="card reveal"><span class="why-ic">{icon('wave')}</span><h3>{t(lang,'isl.get.ferry.t')}</h3><p>{t(lang,'isl.get.ferry.p')}</p></div></div>
-<figure class="frame wide-photo reveal">{picture('beach-speedboat', lang, '(min-width:1200px) 1140px, 100vw')}<figcaption>{t(lang,'isl.harbour.cap')}</figcaption></figure>
+<div class="transfers">{transfers}</div>
 <p class="note">{icon('clock')}<span>{t(lang,'isl.get.note')} <a class="textlink" href="{wa_link(t(lang,'form.hello'))}" target="_blank" rel="noopener">WhatsApp</a></span></p></div></section>
 <section class="sec sec-sand" id="customs"><div class="wrap split">
 <div class="split-text reveal"><h2>{t(lang,'isl.rules.h')}</h2><ul class="ticks">{rules}</ul></div>
@@ -162,7 +167,7 @@ def gallery(lang, crumbs):
     cats = [c for c in ["rooms", "garden", "food", "beach", "island", "guests"] if any(PHOTOS[p]["category"] == c for p in DATA["gallery_order"])]
     btns = f'<button type="button" class="chip-btn" aria-pressed="true" data-filter="all">{t(lang,"gal.all")}</button>' + "".join(
         f'<button type="button" class="chip-btn" aria-pressed="false" data-filter="{c}">{t(lang,"gal."+c)}</button>' for c in cats)
-    items = "".join(f"""<li class="g-item" data-cat="{PHOTOS[p]['category']}"><a href="{big(p)}" data-lb="gallery" data-caption="{escape(PHOTOS[p]['alt'][lang], quote=True)}">{picture(p, lang, '(min-width:1100px) 25vw, (min-width:640px) 33vw, 50vw')}<span class="sr-only">{t(lang,'gal.open')}</span></a></li>""" for p in DATA["gallery_order"])
+    items = "".join(f"""<li class="g-item" data-cat="{PHOTOS[p]['category']}"><a href="{big(p)}" data-lb="gallery" data-caption="{escape(PHOTOS[p]['alt'][lang], quote=True)}">{picture(p, lang, '120px', cls='fit-bg', alt='')}{picture(p, lang, '(min-width:1100px) 25vw, (min-width:640px) 33vw, 50vw', cls='fit-img')}<span class="sr-only">{t(lang,'gal.open')}</span></a></li>""" for p in DATA["gallery_order"])
     return f"""{page_head(lang,'gallery','gal.lead',crumbs)}
 <section class="sec sec-tight"><div class="wrap"><div class="filters" role="group" aria-label="{a(lang,'gal.filter')}">{btns}</div>
 <ul class="gallery" data-gallery>{items}</ul></div></section>"""
@@ -178,6 +183,7 @@ def contact(lang, crumbs):
 <form class="enquiry card" id="enquiry" novalidate data-enquiry>
 <p class="kicker">{t(lang,'form.k')}</p><h2>{t(lang,'form.h')}</h2>
 <div class="field"><label for="f-name">{t(lang,'form.name')}</label><input id="f-name" name="name" autocomplete="name"></div>
+<div class="field"><label for="f-country">{t(lang,'form.country')}</label><input id="f-country" name="country" autocomplete="country-name" list="f-countries" placeholder="{a(lang,'form.country.ph')}"><datalist id="f-countries" data-countries></datalist></div>
 {date_fields(lang, 'f', 'form.checkin', 'form.checkout')}
 <div class="row2">{stepper(lang,'f-adults', 'adults', t(lang,'form.adults'), 1, 15, 1)}{stepper(lang,'f-children', 'children', t(lang,'form.children'), 0, 8, 0)}</div>
 <div class="field"><label for="f-room">{t(lang,'form.room')}</label><select id="f-room" name="room">{rooms_opts}</select></div>

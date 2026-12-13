@@ -164,10 +164,21 @@
     inp.addEventListener('click', function () { try { inp.showPicker(); } catch (e) { /* older browsers */ } });
   });
 
+  // country suggestions in the page language (browser's own country names)
+  var dl = $('[data-countries]');
+  if (dl && window.Intl && Intl.DisplayNames) {
+    try {
+      var dn = new Intl.DisplayNames([CFG.lang === 'ru' ? 'ru' : 'en'], { type: 'region' });
+      var names = 'AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI KH CM CA CV CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PS PA PG PY PE PH PL PT QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA KR SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW'.split(' ').map(function (c) { return dn.of(c); }).filter(Boolean);
+      names.sort(function (x, y) { return x.localeCompare(y, CFG.lang); });
+      dl.innerHTML = names.map(function (nm) { return '<option value="' + nm.replace(/"/g, '&quot;') + '">'; }).join('');
+    } catch (e) { /* plain text field still works */ }
+  }
   function buildMessage() {
     var f = form.elements, lines = [T('form.hello'), T('form.wa.intro'), ''];
     var n = nightsBetween(f['in'].value, f.out.value);
     if (f.name.value.trim()) lines.push(T('form.wa.name') + ': ' + f.name.value.trim());
+    if (f.country && f.country.value.trim()) lines.push(T('form.wa.country') + ': ' + f.country.value.trim());
     if (n >= 1) lines.push(T('form.wa.dates') + ': ' + pretty(f['in'].value) + ' → ' + pretty(f.out.value) + ' (' + (n === 1 ? T('form.wa.nights.one') : T('form.wa.nights.n', n)) + ')');
     var ad = +f.adults.value, ch = +f.children.value;
     var g = (ad === 1 ? T('form.wa.adults.one') : T('form.wa.adults.n', ad));
@@ -241,7 +252,7 @@
   function evenRows() {
     if (!gal) return;
     var all = $$('.g-item', gal);
-    all.forEach(function (it) { it.style.gridColumn = ''; var im = it.querySelector('img'); if (im) { im.style.height = ''; im.style.aspectRatio = ''; } });
+    all.forEach(function (it) { it.style.gridColumn = ''; var im = (it.querySelector('img.fit-img') || it.querySelector('img')); if (im) { im.style.height = ''; im.style.aspectRatio = ''; } });
     var vis = all.filter(function (it) { return !it.hidden; });
     if (!vis.length) return;
     var gw = gal.getBoundingClientRect().width, tw = vis[0].getBoundingClientRect().width;
@@ -256,7 +267,7 @@
       var span = 12 / size, w = (gw - gap * (size - 1)) / size, ht = Math.min(w * 0.66, h * 1.5);
       for (var j = 0; j < size; j++, k++) {
         var it = vis[k]; it.style.gridColumn = 'span ' + span;
-        var im = it.querySelector('img'); if (im) { im.style.aspectRatio = 'auto'; im.style.height = Math.round(ht) + 'px'; }
+        var im = (it.querySelector('img.fit-img') || it.querySelector('img')); if (im) { im.style.aspectRatio = 'auto'; im.style.height = Math.round(ht) + 'px'; }
       }
     });
   }
@@ -345,7 +356,7 @@
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date()); window.gtag('config', CFG.ga);
   }
-  var popTimer = null, lastFocus = null;
+  var popTimer = null, lastFocus = null, T0 = Date.now();
   function showPopup(delay) {
     if (!popup || store.get(SEEN)) return;
     clearTimeout(popTimer);
@@ -366,12 +377,13 @@
   function choose(v) {
     store.set(KEY, v); cookie.hidden = true;
     if (v === 'accepted') loadGA();
-    showPopup(window.__popupDelay !== undefined ? window.__popupDelay : 2500);
+    showPopup(window.__popupDelay !== undefined ? window.__popupDelay : Math.max(1500, 10000 - (Date.now() - T0)));
   }
   if (cookie) {
     $$('[data-consent]', cookie).forEach(function (b) { b.addEventListener('click', function () { choose(b.dataset.consent); }); });
     var c = store.get(KEY);
-    if (c === 'accepted' || c === 'declined') { if (c === 'accepted') loadGA(); showPopup(window.__popupDelay !== undefined ? window.__popupDelay : 6000); }
+    if (!CFG.ga) { showPopup(window.__popupDelay !== undefined ? window.__popupDelay : 10000); } // no analytics: no cookie notice needed
+    else if (c === 'accepted' || c === 'declined') { if (c === 'accepted') loadGA(); showPopup(window.__popupDelay !== undefined ? window.__popupDelay : 10000); }
     else cookie.hidden = false;
     $$('[data-cookie-settings]').forEach(function (b) {
       b.addEventListener('click', function () { cookie.hidden = false; $('[data-consent="accepted"]', cookie).focus(); });

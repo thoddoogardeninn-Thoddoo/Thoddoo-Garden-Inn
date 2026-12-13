@@ -176,7 +176,16 @@ async function scrollAll(p) {
     ok(await p.isHidden('[data-popup]'), `popup closes with Escape (${choice})`);
     await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(900);
     ok(await p.isHidden('[data-cookie]') && await p.isHidden('[data-popup]'), `no notice/popup on return visit (${choice})`);
-    await p.click('[data-cookie-settings]'); ok(await p.isVisible('[data-cookie]'), 'cookie settings reopen the notice');
+    await c.close();
+  }
+  { // no GA id configured: no cookie notice at all, popup still appears on its own
+    const c = await ctx(browser, 'iphone-13', { consent: false });
+    await c.addInitScript(() => { window.__popupDelay = 400; });
+    const p = await open(c, '/');
+    ok(await p.isHidden('[data-cookie]'), 'no cookie notice when analytics is not configured');
+    await p.waitForSelector('[data-popup]:not([hidden])', { timeout: 3000 }).catch(() => {});
+    ok(await p.isVisible('[data-popup]'), 'direct-booking popup appears without a cookie notice');
+    ok(!(c._external || []).some(u => /googletagmanager/.test(u)), 'no analytics requests without a GA id');
     await c.close();
   }
 
@@ -239,7 +248,7 @@ async function scrollAll(p) {
     const box = await p.locator('[data-lightbox]').boundingBox();
     await p.mouse.move(box.width * 0.7, box.height / 2); await p.mouse.down(); await p.mouse.move(box.width * 0.2, box.height / 2, { steps: 5 }); await p.mouse.up();
     ok((await p.textContent('[data-lb-count]')).includes(`1 of ${total}`), `${view}: swipe left goes next`);
-    ok(await p.evaluate(() => { const i = document.querySelector('[data-lb-img]'); return i.complete && i.naturalWidth > 0; }), `${view}: lightbox image loads`);
+    ok(await p.waitForFunction(() => { const i = document.querySelector('[data-lb-img]'); return i.complete && i.naturalWidth > 0; }, null, { timeout: 4000 }).then(() => true, () => false), `${view}: lightbox image loads`);
     await p.keyboard.press('Escape'); ok(await p.isHidden('[data-lightbox]'), `${view}: Escape closes lightbox`);
     await p.click('[data-filter=food]');
     const vis = await p.locator('.g-item:not([hidden])').count();

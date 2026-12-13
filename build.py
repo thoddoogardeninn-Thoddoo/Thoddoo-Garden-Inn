@@ -24,9 +24,22 @@ def prefix(html):
     html = re.sub(r'(srcset="[^"]*)', lambda m: re.sub(r",\s*/(?!/)", ", " + bp + "/", m.group(1)), html)
     return html
 
+def fitframes(html):
+    """Show each framed photo whole: the sharp photo (contain) over a blurred copy (cover)."""
+    def one(m):
+        div, pic = m.group(1), m.group(2)
+        if 'fitbox' in div: return m.group(0)
+        bg = re.sub(r'sizes="[^"]*"', 'sizes="120px"', pic)
+        bg = re.sub(r'alt="[^"]*"', 'alt=""', bg)
+        bg = bg.replace('<img class="', '<img class="fit-bg ', 1) if '<img class="' in bg else bg.replace('<img ', '<img class="fit-bg" ', 1)
+        fg = pic.replace('<img class="', '<img class="fit-img ', 1) if '<img class="' in pic else pic.replace('<img ', '<img class="fit-img" ', 1)
+        div = div.replace('class="', 'class="fitbox ', 1)
+        return div + bg + fg
+    return re.sub(r'(<div class="(?:frame(?: [^"]*)?|why-ph)">)(<picture>.*?</picture>)', one, html)
+
 def write(rel, text):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
-    open(p, "w", encoding="utf-8").write(text)
+    open(p, "w", encoding="utf-8").write(fitframes(text) if rel.endswith(".html") else text)
 
 # check translations are complete
 en, ru = TR["en"], TR["ru"]

@@ -566,6 +566,24 @@
     "en": "Paddle boarding and jet skis on Thoddoo's beach at sunset",
     "ru": "Сап-борд и гидроциклы на пляже Тоддоо на закате"
    }
+  },
+  {
+   "id": "beach-speed-launch",
+   "category": "island",
+   "source": "Owner photo (sent Dec 2026)",
+   "alt": {
+    "en": "Speed launch arriving at Thoddoo across the lagoon",
+    "ru": "Скоростной катер прибывает на Тоддоо через лагуну"
+   }
+  },
+  {
+   "id": "transfer-seaplane",
+   "category": "island",
+   "source": "Owner-supplied photo (sent Dec 2026)",
+   "alt": {
+    "en": "Seaplanes moored at a white beach in a turquoise Maldives lagoon",
+    "ru": "Гидросамолёты у белого пляжа в бирюзовой лагуне Мальдив"
+   }
   }
  ]
 }

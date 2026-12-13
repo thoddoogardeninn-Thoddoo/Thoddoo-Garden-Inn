@@ -3,10 +3,10 @@
 Fill these in, then run `python3 build.py` and push. Empty settings are simply hidden on the site.
 
 ## 1. Settings in `site.json`
-- [ ] **WhatsApp number** (`whatsapp`, international format, e.g. +960 7xx xxxx). Until then WhatsApp buttons open WhatsApp without a recipient.
+- [x] **WhatsApp number** (`whatsapp`, international format, e.g. +960 7xx xxxx). Until then WhatsApp buttons open WhatsApp without a recipient. — done: +960 722 4888
 - [ ] **Phone** (`phone`)
 - [ ] **Email** (`email`)
-- [ ] **Instagram URL** (`instagram`) and **Facebook URL** (`facebook`)
+- [x] **Instagram URL** (`instagram`) and **Facebook URL** (`facebook`) — done
 - [ ] **Domain** (`domain`, optional, e.g. www.thoddoogardeninn.com). Then add DNS records (see below).
 - [ ] **Google Analytics 4 ID** (`ga4_id`, e.g. G-XXXXXXX, optional). Only loads after a visitor clicks Accept.
 - [ ] **Search Console / Bing / Yandex verification codes** (optional)

@@ -179,11 +179,10 @@ def viber_link():
     return f"viber://chat?number=%2B{num}" if num else ""
 
 def social_links(lang, cls="social"):
-    items = []
+    items = [(wa_link(t(lang, "form.hello")), "whatsapp", "WhatsApp", True)]
     for key, name in (("instagram", "Instagram"), ("facebook", "Facebook"), ("tiktok", "TikTok"), ("youtube", "YouTube"), ("tripadvisor", "Tripadvisor")):
         if S.get(key, "").strip(): items.append((S[key].strip(), key, name, True))
         else: MISSING.add(f"{name} link (site.json: {key})")
-    items.append((wa_link(t(lang, "form.hello")), "whatsapp", "WhatsApp", True))
     if viber_link(): items.append((viber_link(), "viber", "Viber", False))
     else: MISSING.add("Viber number (site.json: viber)")
     return f'<ul class="{cls}">' + "".join(
@@ -214,7 +213,7 @@ def footer(lang):
 </div>
 <div class="ft-bottom">
 <p class="ft-copy">© <span data-year>2026</span> Thoddoo Garden Inn. {t(lang,'footer.rights')}</p>
-<p class="ft-legal"><a href="{url(lang,'privacy')}">{t(lang,'footer.privacy')}</a><button type="button" class="linklike" data-cookie-settings>{t(lang,'footer.cookies')}</button></p>
+{f'<p class="ft-legal"><button type="button" class="linklike" data-cookie-settings>{t(lang,"footer.cookies")}</button></p>' if S["ga4_id"].strip() else ''}
 <p class="credit">{t(lang,'footer.credit')} <a href="mailto:rashidmohmednk@gmail.com">{icon('mail')}Vista Design</a></p>
 </div></div></footer>"""
 
@@ -231,8 +230,9 @@ def overlays(lang):
 <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-h" hidden data-popup>
 <div class="popup-card"><button class="popup-x" type="button" data-popup-close>{icon('x')}<span class="sr-only">{t(lang,'popup.close')}</span></button>
 <img class="popup-mark" src="/assets/icons/logo-emblem.png" width="180" height="152" alt="">
-<h2 id="popup-h">{t(lang,'popup.title')}</h2><p>{t(lang,'popup.text')}</p>{offer}
-<div class="popup-btns"><a class="btn btn-wa" href="{wa_link(t(lang,'form.hello'))}" target="_blank" rel="noopener" data-popup-cta>{icon('whatsapp')}{t(lang,'popup.cta')}</a>
+<p class="popup-kicker">{t(lang,'popup.kicker')}</p><h2 id="popup-h">{t(lang,'popup.title')}</h2><p>{t(lang,'popup.text')}</p>
+<ul class="popup-perks">{''.join(f'<li>{icon("check")}<span>{t(lang,"popup.b"+str(i))}</span></li>' for i in (1,2,3))}</ul>{offer}
+<div class="popup-btns"><a class="btn btn-wa" href="{wa_link(t(lang,'form.hello')+' '+t('en','popup.wa'))}" target="_blank" rel="noopener" data-popup-cta>{icon('whatsapp')}{t(lang,'popup.cta')}</a>
 <button type="button" class="btn btn-ghost" data-popup-close>{t(lang,'popup.close')}</button></div></div></div>
 <div class="lb" role="dialog" aria-modal="true" aria-label="{a(lang,'lb.label')}" hidden data-lightbox>
 <figure class="lb-fig"><img class="lb-img" alt="" data-lb-img><figcaption class="lb-cap"><span data-lb-cap></span> <span class="lb-count" data-lb-count></span></figcaption></figure>

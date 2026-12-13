@@ -47,6 +47,10 @@
   "w": 828,
   "h": 828
  },
+ "beach-speed-launch": {
+  "w": 640,
+  "h": 410
+ },
  "beach-speedboat": {
   "w": 1200,
   "h": 900
@@ -250,5 +254,9 @@
  "room-welcome": {
   "w": 1200,
   "h": 900
+ },
+ "transfer-seaplane": {
+  "w": 1035,
+  "h": 700
  }
 }

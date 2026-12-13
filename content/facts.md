@@ -68,3 +68,11 @@ Silvia, Italy (10/10, Sep 2026); Radoslav, Slovakia; Natalia, Russia; Aigul, Rus
 
 ## Island photos (Dec 2026)
 The Wikimedia Commons photos were removed at the owner's request (watermarks). All photos on the site are now the property's own Booking.com photos plus the owner's beach dinner photo.
+
+## Transfers (updated Dec 2026)
+- Seaplane: Maldivian began scheduled seaplane flights to Thoddoo on 12 Feb 2026, from the Maldivian Seaplane Terminal (Hulhulé, next to Velana airport), Thursdays and Saturdays, flight time about 20 minutes; booking through a Thoddoo guesthouse or agent. Source: https://mmmaldives.com/thoddoo/ — [TODO: owner to confirm current days and price]
+- Seaplanes fly in daylight only. Source: https://velithoddooinn.com/index.php?page=Blog&id=How%20to%20get%20to%20Thoddoo%20from%20airport.
+- Speedboat: about 60–90 minutes from Malé. Source: https://mmmaldives.com/thoddoo/ — [TODO: owner to confirm departure times and the "we meet you on arrival" promise]
+- Public ferry card removed from the site at the owner's request.
+- WhatsApp: +960 722 4888 (from owner, Dec 2026). Instagram https://www.instagram.com/thoddoo.gardeninn/ and Facebook https://www.facebook.com/share/1AT1u4rjz4/ (from owner).
+- Direct-booking pop-up says booking direct costs less than booking sites (owner's statement).
