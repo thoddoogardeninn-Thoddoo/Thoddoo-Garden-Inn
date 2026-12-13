@@ -183,8 +183,8 @@ def overlays(lang):
 <button class="lb-btn lb-close" type="button" data-lb-close>{icon('x')}<span class="sr-only">{t(lang,'lb.close')}</span></button></div>"""
 
 # ---------------------------------------------------------------- reusable blocks
-BANNER = {"rooms": "garden-veranda", "dining": "food-local-feast", "experiences": "beach-speedboat", "island": "beach-aerial",
-          "gallery": "garden-terrace-umbrella", "contact": "garden-entrance"}
+BANNER = {"rooms": "garden-veranda", "dining": "garden-terrace-umbrella", "experiences": "island-manta", "island": "beach-aerial",
+          "gallery": "garden-sand-path", "contact": "garden-entrance"}
 
 def page_head(lang, page, lead_key, crumbs):
     trail = "".join(f'<li><a href="{u.replace(BASE, "")}">{n}</a></li>' for n, u in crumbs[:-1])
@@ -267,8 +267,8 @@ def map_block(lang):
 <template data-map-tpl><iframe title="{a(lang,'map.title')}" src="https://www.openstreetmap.org/export/embed.html?bbox={lon-0.006}%2C{lat-0.004}%2C{lon+0.006}%2C{lat+0.004}&amp;layer=mapnik&amp;marker={lat}%2C{lon}" loading="lazy" referrerpolicy="no-referrer"></iframe></template>
 </div><p class="map-links"><a class="textlink" href="{gm}" target="_blank" rel="noopener">{icon('pin')}{t(lang,'map.open')} {icon('ext')}</a></p>"""
 
-def cta_band(lang):
-    return f"""<section class="cta-band"><div class="cta-bg">{picture('garden-terrace-umbrella', lang, '100vw', alt='')}</div>
+def cta_band(lang, photo='garden-veranda'):
+    return f"""<section class="cta-band"><div class="cta-bg">{picture(photo, lang, '100vw', alt='')}</div>
 <div class="wrap cta-in reveal"><p class="kicker kicker-light">{t(lang,'cta.kicker')}</p>
 <h2>{t(lang,'cta.h2')}</h2><p>{t(lang,'cta.p')}</p>
 <div class="btn-row"><a class="btn btn-light" href="{wa_link(t(lang,'form.hello'))}" target="_blank" rel="noopener">{icon('whatsapp')}{t(lang,'cta.wa')}</a>

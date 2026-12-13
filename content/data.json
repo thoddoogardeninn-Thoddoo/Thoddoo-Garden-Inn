@@ -6,12 +6,9 @@
     "room-garden-view",
     "room-deluxe-wide",
     "room-hearts",
-    "room-welcome",
     "room-petals",
     "room-twin-window",
     "room-twin",
-    "room-twin-swans",
-    "room-enjoy",
     "room-shower",
     "room-bathroom"
    ],
@@ -90,7 +87,7 @@
  "trips": [
   {
    "id": "snorkel",
-   "photo": "island-manta",
+   "photo": "island-turtle",
    "icon": "mask"
   },
   {

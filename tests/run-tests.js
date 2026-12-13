@@ -254,7 +254,7 @@ async function scrollAll(p) {
     const strip = p.locator('[data-strip]');
     ok(await strip.evaluate(e => e.scrollWidth > e.clientWidth), 'room photos swipe sideways on phones');
     await p.click('.rs-item a >> nth=0');
-    ok((await p.textContent('[data-lb-count]')).includes('1 of 11'), 'room gallery opens in lightbox (11 photos)');
+    ok((await p.textContent('[data-lb-count]')).includes('1 of 8'), 'room gallery opens in lightbox (8 photos)');
     await c.close();
   }
 

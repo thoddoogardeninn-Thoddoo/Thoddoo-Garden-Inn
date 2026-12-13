@@ -42,15 +42,19 @@ def wa_link(text=""):
     if not num: MISSING.add("WhatsApp number (site.json: whatsapp)")
     from urllib.parse import quote
     return (f"https://wa.me/{num}" if num else "https://wa.me/") + (("?text=" + quote(text)) if text else "")
-def picture(name, lang, sizes="(min-width:900px) 33vw, 100vw", cls="", eager=False, alt=None, media_tall=None):
+def picture(name, lang, sizes="(min-width:900px) 33vw, 100vw", cls="", eager=False, alt=None, media_tall=None, mobile=None, mobile_sizes="100vw", bp=959):
     """Responsive <picture>: AVIF + WebP + JPG, lazy unless eager."""
     m = IMG[name]; widths = [w for w in (480, 960, 1280) if os.path.exists(f"{ROOT}/assets/img/{name}-{w}.jpg")]
-    def ss(ext): return ", ".join(f"/assets/img/{name}-{w}.{ext} {w}w" for w in widths)
+    def ss(ext, n=name, ws=None): return ", ".join(f"/assets/img/{n}-{w}.{ext} {w}w" for w in (ws or widths))
     alt_t = escape(alt if alt is not None else PHOTOS[name]["alt"][lang], quote=True)
     mid = widths[min(1, len(widths) - 1)]
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     c = f' class="{cls}"' if cls else ""
-    return (f'<picture><source type="image/avif" srcset="{ss("avif")}" sizes="{sizes}">'
+    art = ""
+    if mobile:   # art direction: a different photo that suits a phone screen better
+        mw = [w for w in (480, 960, 1280) if os.path.exists(f"{ROOT}/assets/img/{mobile}-{w}.jpg")]
+        art = "".join(f'<source media="(max-width:{bp}px)" type="image/{e}" srcset="{ss(x, mobile, mw)}" sizes="{mobile_sizes}">' for e, x in (("avif", "avif"), ("webp", "webp"), ("jpeg", "jpg")))
+    return (f'<picture>{art}<source type="image/avif" srcset="{ss("avif")}" sizes="{sizes}">'
             f'<source type="image/webp" srcset="{ss("webp")}" sizes="{sizes}">'
             f'<img{c} src="/assets/img/{name}-{mid}.jpg" srcset="{ss("jpg")}" sizes="{sizes}" alt="{alt_t}" width="{m["w"]}" height="{m["h"]}" {load}></picture>')
 def big(name):
