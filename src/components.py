@@ -149,7 +149,7 @@ def lang_switch(lang, page, cls="lang"):
 
 def brand(lang):
     return (f'<a class="brand" href="{url(lang,"home")}" aria-label="{a(lang,"nav.home.aria")}">'
-            f'<img src="/assets/icons/logo-mark.svg" width="40" height="40" alt="">'
+            f'<picture class="brand-mark"><source srcset="/assets/icons/logo-emblem.webp" type="image/webp"><img src="/assets/icons/logo-emblem.png" width="180" height="152" alt=""></picture>'
             f'<span class="brand-text"><span class="bt-top">Thoddoo</span><span class="bt-name"><em>Garden</em> Inn</span><span class="bt-sub">{t(lang,"site.country")}</span></span></a>')
 
 def nav_links(lang, page):
@@ -230,7 +230,7 @@ def overlays(lang):
 <button type="button" class="btn btn-primary" data-consent="accepted">{t(lang,'cookie.accept')}</button></div></div></section>
 <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-h" hidden data-popup>
 <div class="popup-card"><button class="popup-x" type="button" data-popup-close>{icon('x')}<span class="sr-only">{t(lang,'popup.close')}</span></button>
-<img class="popup-mark" src="/assets/icons/logo-mark.svg" width="56" height="56" alt="">
+<img class="popup-mark" src="/assets/icons/logo-emblem.png" width="180" height="152" alt="">
 <h2 id="popup-h">{t(lang,'popup.title')}</h2><p>{t(lang,'popup.text')}</p>{offer}
 <div class="popup-btns"><a class="btn btn-wa" href="{wa_link(t(lang,'form.hello'))}" target="_blank" rel="noopener" data-popup-cta>{icon('whatsapp')}{t(lang,'popup.cta')}</a>
 <button type="button" class="btn btn-ghost" data-popup-close>{t(lang,'popup.close')}</button></div></div></div>

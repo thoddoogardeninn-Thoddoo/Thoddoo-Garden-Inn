@@ -898,3 +898,25 @@ img[src*="room-enjoy"]{object-position:40% 60%}
   .contact-side>.card:last-child .mapbox{flex:1;min-height:260px}
 }
 img[src*="island-reef-sharks"]{object-position:4% 45%}
+/* real logo emblem (palms, house and sun) + wordmark */
+.brand{gap:12px}
+.brand-mark{display:block;flex:none;line-height:0}
+.brand .brand-mark img,.brand img{width:auto;height:52px;border-radius:0;background:none}
+.brand-text{padding-left:12px;border-left:1px solid var(--line)}
+.menu .brand-mark,.site-footer .brand-mark{background:#fffdf8;border-radius:16px;padding:6px 8px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.menu .brand img,.site-footer .brand img{height:44px}
+.menu .brand-text,.site-footer .brand-text{border-left-color:rgba(255,255,255,.18)}
+.popup-mark{width:auto!important;height:78px!important;border-radius:0!important;background:none!important}
+@media (max-width:379px){.brand .brand-mark img,.brand img{height:42px}.brand-text{padding-left:9px}.brand{gap:9px}}
+@media (max-width:379px){
+  .hdr{gap:8px}
+  .brand .brand-mark img,.brand img{height:36px}
+  .brand{gap:8px}
+  .brand-text{padding-left:8px}
+  .bt-name{font-size:1.22rem}
+  .bt-top{font-size:.5rem;letter-spacing:.42em;padding-left:.42em}
+  .bt-sub{font-size:.46rem;letter-spacing:.3em;padding-left:.3em}
+  .bt-sub::before,.bt-sub::after{width:9px}
+  .burger{width:44px;height:44px}
+  .lang{padding:0 4px}
+}
