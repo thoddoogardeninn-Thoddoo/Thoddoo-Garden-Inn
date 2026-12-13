@@ -271,7 +271,7 @@
     var upd = function () {
       var w = st.firstElementChild.getBoundingClientRect().width + 10;
       var i = Math.round(st.scrollLeft / w);
-      dots.forEach(function (d, j) { d.style.background = j === i ? 'var(--terra)' : ''; });
+      dots.forEach(function (d, j) { d.classList.toggle('on', j === i); });
     };
     st.addEventListener('scroll', upd, { passive: true }); upd();
   });

@@ -44,7 +44,7 @@ def wa_link(text=""):
     return (f"https://wa.me/{num}" if num else "https://wa.me/") + (("?text=" + quote(text)) if text else "")
 def picture(name, lang, sizes="(min-width:900px) 33vw, 100vw", cls="", eager=False, alt=None, media_tall=None):
     """Responsive <picture>: AVIF + WebP + JPG, lazy unless eager."""
-    m = IMG[name]; widths = [w for w in (480, 960, 1600) if os.path.exists(f"{ROOT}/assets/img/{name}-{w}.jpg")]
+    m = IMG[name]; widths = [w for w in (480, 960, 1280) if os.path.exists(f"{ROOT}/assets/img/{name}-{w}.jpg")]
     def ss(ext): return ", ".join(f"/assets/img/{name}-{w}.{ext} {w}w" for w in widths)
     alt_t = escape(alt if alt is not None else PHOTOS[name]["alt"][lang], quote=True)
     mid = widths[min(1, len(widths) - 1)]
@@ -53,6 +53,10 @@ def picture(name, lang, sizes="(min-width:900px) 33vw, 100vw", cls="", eager=Fal
     return (f'<picture><source type="image/avif" srcset="{ss("avif")}" sizes="{sizes}">'
             f'<source type="image/webp" srcset="{ss("webp")}" sizes="{sizes}">'
             f'<img{c} src="/assets/img/{name}-{mid}.jpg" srcset="{ss("jpg")}" sizes="{sizes}" alt="{alt_t}" width="{m["w"]}" height="{m["h"]}" {load}></picture>')
+def big(name):
+    """Largest JPG made for a photo (for lightbox links)."""
+    for w in (1280, 960, 480):
+        if os.path.exists(f"{ROOT}/assets/img/{name}-{w}.jpg"): return f"/assets/img/{name}-{w}.jpg"
 def sub(s, lang):
     """{{key}} -> translation (raw), {{a:key}} -> attribute-safe translation."""
     return re.sub(r"\{\{(a:)?([\w.\-]+)\}\}", lambda m: (a if m.group(1) else t)(lang, m.group(2)), s)

@@ -13,18 +13,19 @@ const svgFull = svg.replace('rx="16"', 'rx="0"');
   for (const s of [16, 32, 48, 192, 512]) await shot(svg, s, s, `${root}/assets/icons/icon-${s}.png`, true);
   await shot(svgFull, 180, 180, `${root}/assets/icons/apple-touch-icon.png`, false);
   fs.copyFileSync(`${root}/assets/icons/icon-48.png`, `${root}/assets/icons/favicon-48.png`);
-  // OG image (placeholder look until real photos exist)
-  const fontB = fs.readFileSync(root + '/assets/fonts/cormorant-garamond-latin-600-normal.woff2').toString('base64');
-  const fontI = fs.readFileSync(root + '/assets/fonts/inter-latin-wght-normal.woff2').toString('base64');
+  // OG / Twitter preview image: real garden photo + name
+  const fontB = fs.readFileSync(root + '/assets/fonts/cormorant-garamond-latin-400-normal.woff2').toString('base64');
+  const fontI = fs.readFileSync(root + '/assets/fonts/manrope-latin-wght-normal.woff2').toString('base64');
+  const photo = fs.readFileSync(root + '/assets/photos/garden-terrace-umbrella.jpg').toString('base64');
   await p.setViewportSize({ width: 1200, height: 630 });
-  await p.setContent(`<style>@font-face{font-family:C;src:url(data:font/woff2;base64,${fontB})}@font-face{font-family:I;src:url(data:font/woff2;base64,${fontI})}
-  body{margin:0;width:1200px;height:630px;background:linear-gradient(135deg,#123326,#1f4d3a 55%,#2f6b4f);color:#f6efe0;font-family:I;position:relative;overflow:hidden}
-  .l{position:absolute;border-radius:60% 0 60% 0;background:rgba(246,239,224,.07)}
-  .c{position:absolute;left:80px;top:150px}.c svg{width:120px;height:120px}
-  h1{font:600 88px/1 C;margin:0 0 18px}p{font-size:30px;margin:0;opacity:.9}.t{color:#e8946d;letter-spacing:.18em;text-transform:uppercase;font-size:22px;margin-bottom:22px}</style>
-  <div class="l" style="width:420px;height:420px;right:-60px;top:-80px;transform:rotate(20deg)"></div><div class="l" style="width:300px;height:300px;right:160px;bottom:-110px;transform:rotate(-30deg)"></div>
-  <div class="c">${svg}<div style="margin-top:36px"><div class="t">Thoddoo · Maldives</div><h1>Thoddoo Garden Inn</h1><p>A family guesthouse in a tropical garden</p></div></div>`);
-  await p.waitForTimeout(300);
+  await p.setContent(`<style>@font-face{font-family:C;src:url(data:font/woff2;base64,${fontB})}@font-face{font-family:M;src:url(data:font/woff2;base64,${fontI})}
+  body{margin:0;width:1200px;height:630px;background:#f8f5ef;display:grid;grid-template-columns:560px 1fr;font-family:M;color:#1c2620;overflow:hidden}
+  .t{padding:0 50px 0 70px;display:flex;flex-direction:column;justify-content:center}.t svg{width:76px;height:76px;margin-bottom:40px}
+  .k{font-weight:600;font-size:17px;letter-spacing:.26em;text-transform:uppercase;color:#7d5f2f;margin-bottom:20px}
+  h1{font:400 76px/1 C;margin:0 0 22px;letter-spacing:-.01em}p{font-size:24px;margin:0;color:#3b453f;line-height:1.45}
+  .ph{margin:40px 40px 0 0;border-radius:400px 400px 0 0;background:url(data:image/jpeg;base64,${photo}) center/cover}</style>
+  <div class="t">${svg}<div class="k">Thoddoo · Maldives</div><h1>Thoddoo Garden Inn</h1><p>A family guesthouse in a tropical garden</p></div><div class="ph"></div>`);
+  await p.waitForTimeout(400);
   await p.screenshot({ path: root + '/assets/img/og-default.png' });
   await b.close();
 })();

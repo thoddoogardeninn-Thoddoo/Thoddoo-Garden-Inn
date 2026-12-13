@@ -1,10 +1,10 @@
-"""assets/photos/*.jpg|png  ->  assets/img/<name>-<w>.{avif,webp,jpg}  (480/960/1600 wide).
+"""assets/photos/*.jpg|png  ->  assets/img/<name>-<w>.{avif,webp,jpg}  (480/960/1280 wide).
 Also writes assets/img/manifest.json (name -> {w,h}) used by build.py. Skips up-to-date files."""
 import json, os, glob
 from PIL import Image, ImageOps
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, OUT = os.path.join(ROOT, "assets", "photos"), os.path.join(ROOT, "assets", "img")
-WIDTHS = (480, 960, 1600)
+WIDTHS = (480, 960, 1280)
 os.makedirs(OUT, exist_ok=True)
 manifest = {}
 for f in sorted(glob.glob(SRC + "/*.jpg") + glob.glob(SRC + "/*.jpeg") + glob.glob(SRC + "/*.png")):

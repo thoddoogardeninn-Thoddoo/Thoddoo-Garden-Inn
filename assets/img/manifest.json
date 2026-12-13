@@ -1,98 +1,166 @@
 {
- "beach-bikini": {
-  "w": 1600,
-  "h": 1067
+ "beach-aerial": {
+  "w": 1080,
+  "h": 608
  },
- "beach-sunset": {
-  "w": 1600,
-  "h": 1067
+ "beach-dinner-setup": {
+  "w": 675,
+  "h": 900
  },
- "exp-beach-dinner": {
-  "w": 1600,
-  "h": 1067
+ "beach-footprints": {
+  "w": 720,
+  "h": 720
  },
- "exp-dolphin": {
-  "w": 1600,
-  "h": 1067
+ "beach-hermit-crab": {
+  "w": 1200,
+  "h": 900
  },
- "exp-farm": {
-  "w": 1600,
-  "h": 1067
+ "beach-speedboat": {
+  "w": 1200,
+  "h": 900
  },
- "exp-fishing": {
-  "w": 1600,
-  "h": 1067
+ "beach-swing": {
+  "w": 688,
+  "h": 900
  },
- "exp-sandbank": {
-  "w": 1600,
-  "h": 1067
+ "food-local-feast": {
+  "w": 1080,
+  "h": 814
  },
- "exp-snorkel": {
-  "w": 1600,
-  "h": 1067
- },
- "food-breakfast": {
-  "w": 1600,
-  "h": 1067
- },
- "food-dinner": {
-  "w": 1600,
-  "h": 1067
- },
- "food-fruit": {
-  "w": 1600,
-  "h": 1067
+ "garden-entrance-sign": {
+  "w": 1200,
+  "h": 900
  },
  "garden-entrance": {
-  "w": 1600,
-  "h": 1067
+  "w": 1200,
+  "h": 900
  },
- "garden-evening": {
-  "w": 1600,
-  "h": 1067
+ "garden-hibiscus": {
+  "w": 1200,
+  "h": 900
  },
- "garden-terrace": {
-  "w": 1600,
-  "h": 1067
- },
- "hero-poster-tall": {
+ "garden-sand-path": {
   "w": 1080,
-  "h": 1920
+  "h": 810
  },
- "hero-poster-wide": {
-  "w": 1920,
-  "h": 1080
+ "garden-terrace-umbrella": {
+  "w": 1080,
+  "h": 810
  },
- "island-bikes": {
-  "w": 1600,
-  "h": 1067
+ "garden-veranda": {
+  "w": 1200,
+  "h": 900
  },
- "island-farm": {
-  "w": 1600,
-  "h": 1067
+ "guests-at-sign": {
+  "w": 1200,
+  "h": 900
  },
- "island-harbour": {
-  "w": 1600,
-  "h": 1067
+ "guests-celebration-cake": {
+  "w": 1200,
+  "h": 900
  },
- "room-deluxe-bathroom": {
-  "w": 1600,
-  "h": 1067
+ "guests-evening-dinner": {
+  "w": 1200,
+  "h": 900
  },
- "room-deluxe-bed": {
-  "w": 1600,
-  "h": 1067
+ "guests-garden-drinks": {
+  "w": 1200,
+  "h": 900
  },
- "room-deluxe-seating": {
-  "w": 1600,
-  "h": 1067
+ "guests-juice-terrace": {
+  "w": 1200,
+  "h": 900
  },
- "room-deluxe-terrace": {
-  "w": 1600,
-  "h": 1067
+ "guests-room-couple": {
+  "w": 1200,
+  "h": 900
  },
- "team-hosts": {
-  "w": 1600,
-  "h": 1067
+ "guests-room-relax": {
+  "w": 1200,
+  "h": 900
+ },
+ "guests-room-welcome": {
+  "w": 1200,
+  "h": 900
+ },
+ "guests-terrace-lunch": {
+  "w": 1200,
+  "h": 900
+ },
+ "inn-night-lights": {
+  "w": 1200,
+  "h": 900
+ },
+ "island-fish-school": {
+  "w": 1280,
+  "h": 719
+ },
+ "island-fishing-catch": {
+  "w": 1200,
+  "h": 900
+ },
+ "island-heron": {
+  "w": 678,
+  "h": 900
+ },
+ "island-manta": {
+  "w": 1280,
+  "h": 731
+ },
+ "island-palm-path": {
+  "w": 391,
+  "h": 900
+ },
+ "island-reef-sharks": {
+  "w": 1280,
+  "h": 720
+ },
+ "island-turtle": {
+  "w": 1051,
+  "h": 900
+ },
+ "room-bathroom": {
+  "w": 675,
+  "h": 900
+ },
+ "room-deluxe-wide": {
+  "w": 1200,
+  "h": 900
+ },
+ "room-enjoy": {
+  "w": 1280,
+  "h": 720
+ },
+ "room-garden-view": {
+  "w": 1200,
+  "h": 900
+ },
+ "room-hearts": {
+  "w": 1200,
+  "h": 900
+ },
+ "room-petals": {
+  "w": 1080,
+  "h": 487
+ },
+ "room-shower": {
+  "w": 1200,
+  "h": 900
+ },
+ "room-twin-swans": {
+  "w": 1200,
+  "h": 900
+ },
+ "room-twin-window": {
+  "w": 1200,
+  "h": 900
+ },
+ "room-twin": {
+  "w": 1200,
+  "h": 900
+ },
+ "room-welcome": {
+  "w": 1200,
+  "h": 900
  }
 }

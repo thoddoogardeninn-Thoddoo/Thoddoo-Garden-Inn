@@ -24,19 +24,15 @@ Fill these in, then run `python3 build.py` and push. Empty settings are simply h
 - [ ] **Price range** for Google (e.g. "$$" or "US$60-90"), to add to the structured data.
 - [ ] **Languages spoken.** Booking says English. Do you also speak Russian or another language? It's a selling point.
 
-## 3. Photos and video needed (replace the placeholders in `assets/photos/`, same file names)
-- [ ] Hero video wide 16:9 (`assets/video/hero-wide.mp4`) + tall 9:16 for phones (`assets/video/hero-tall.mp4`), 10-20 s, no audio
-- [ ] Hero posters: `hero-poster-wide.jpg`, `hero-poster-tall.jpg` (a still from each video)
-- [ ] Room: `room-deluxe-bed`, `room-deluxe-terrace`, `room-deluxe-bathroom`, `room-deluxe-seating`
-- [ ] Garden: `garden-entrance`, `garden-terrace`, `garden-evening`
-- [ ] Food: `food-breakfast`, `food-dinner`, `food-fruit`
-- [ ] Beach: `beach-bikini`, `beach-sunset`
-- [ ] Island: `island-farm`, `island-harbour`, `island-bikes`
-- [ ] Trips: `exp-snorkel`, `exp-sandbank`, `exp-fishing`, `exp-dolphin`, `exp-beach-dinner`, `exp-farm`
-- [ ] Team: `team-hosts` (the family; only if you are happy to show faces)
-- [ ] Social preview image `assets/img/og-default.jpg` (1200×630). A good garden or room photo.
-
-Use only your own photos (not Booking.com's or other guesthouses'), landscape 1600 px or wider (except tall hero).
+## 3. Photos and video
+The site now uses **41 of the 45 photos from the property's Booking.com gallery** (list with source IDs in `content/photos.json`).
+- [ ] **Confirm you own these photos** and may use them on your own site (they were uploaded to Booking.com by the property).
+- [ ] **Guest photos** (`guests-*`, 9 photos, shown last in the gallery and on the dining page): confirm the guests agreed to appear online, or tell me which to remove.
+- [ ] 4 Booking.com photos showing **children's faces** were left out on purpose. Send them only with the parents' permission.
+- [ ] `island-palm-path` is small on Booking.com (391×900). Send a sharper copy if you have one.
+- [ ] **Hero video (optional, recommended):** wide 16:9 `assets/video/hero-wide.mp4` + tall 9:16 `assets/video/hero-tall.mp4`, 10-20 s, no audio, plus posters `hero-poster-wide.jpg` / `hero-poster-tall.jpg` in `assets/photos/`. Then set `"hero_video": true` in `site.json`. Until then the home page opens with the garden-terrace photo.
+- [ ] Larger originals (1600 px+) of any photo would make the site sharper on big screens. Booking.com only serves up to 1280 px.
+- [ ] Missing subjects: breakfast plate, the bikini beach, a sunset, the farms, your team (only if happy to show faces).
 
 ## 4. Worth fixing (from recent Booking.com reviews)
 Two of the 10 newest reviews (Oct-Nov 2026, 4/10) mention cleaning frequency, bathroom limescale, stained linen/towels and a repetitive breakfast. Fixing these protects the 8.9 score that the site shows.

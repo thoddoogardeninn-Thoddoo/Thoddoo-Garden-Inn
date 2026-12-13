@@ -42,7 +42,7 @@ Free WiFi (rated 10.0), free private parking (no reservation needed), restaurant
 - Host Q&A (BK, 2023): Thoddoo is a local island with 55+ guesthouses and "two bikini beaches dedicated for guests".
 
 ## Photos
-44 photos exist on BK/TMH but they belong to the owner/Booking and were **not copied**. The site uses labelled placeholders in `assets/photos/` (see TODO list).
+Source: Booking.com photo gallery, https://www.booking.com/hotel/mv/thoddoo-garden-inn.en-gb.html?activeTab=photosGallery (45 photos, Dec 2026). At the owner's request, 41 were downloaded (cf.bstatic.com, max 1280×900) and used; each photo's Booking.com ID is in `content/photos.json`. 4 photos showing children's faces were left out. Owner to confirm rights and guest consent (TODO.md §3).
 
 ## Contact
 WhatsApp, phone, email, Instagram, Facebook: **not found publicly. TODO (owner).** Google Maps listing: not found by search. **TODO: confirm/claim Google Business Profile.**

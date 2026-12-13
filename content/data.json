@@ -3,10 +3,17 @@
   {
    "id": "deluxe",
    "photos": [
-    "room-deluxe-bed",
-    "room-deluxe-terrace",
-    "room-deluxe-bathroom",
-    "room-deluxe-seating"
+    "room-garden-view",
+    "room-deluxe-wide",
+    "room-hearts",
+    "room-welcome",
+    "room-petals",
+    "room-twin-window",
+    "room-twin",
+    "room-twin-swans",
+    "room-enjoy",
+    "room-shower",
+    "room-bathroom"
    ],
    "amenities": [
     [
@@ -83,32 +90,32 @@
  "trips": [
   {
    "id": "snorkel",
-   "photo": "exp-snorkel",
+   "photo": "island-manta",
    "icon": "mask"
   },
   {
    "id": "sandbank",
-   "photo": "exp-sandbank",
+   "photo": "beach-aerial",
    "icon": "sun"
   },
   {
    "id": "fishing",
-   "photo": "exp-fishing",
+   "photo": "island-fishing-catch",
    "icon": "fish"
   },
   {
    "id": "dolphin",
-   "photo": "exp-dolphin",
+   "photo": "beach-speedboat",
    "icon": "wave"
   },
   {
    "id": "dinner",
-   "photo": "exp-beach-dinner",
+   "photo": "beach-dinner-setup",
    "icon": "utensils"
   },
   {
    "id": "farm",
-   "photo": "exp-farm",
+   "photo": "island-palm-path",
    "icon": "sprout"
   }
  ],
@@ -244,23 +251,46 @@
   8
  ],
  "gallery_order": [
-  "room-deluxe-bed",
+  "garden-terrace-umbrella",
+  "room-garden-view",
+  "food-local-feast",
+  "beach-swing",
   "garden-entrance",
-  "food-breakfast",
-  "beach-bikini",
-  "room-deluxe-terrace",
-  "island-farm",
-  "garden-terrace",
-  "food-dinner",
-  "beach-sunset",
-  "room-deluxe-bathroom",
-  "island-bikes",
-  "garden-evening",
-  "food-fruit",
-  "room-deluxe-seating",
-  "island-harbour",
-  "exp-snorkel",
-  "exp-sandbank",
-  "team-hosts"
+  "room-hearts",
+  "island-manta",
+  "garden-hibiscus",
+  "beach-aerial",
+  "room-deluxe-wide",
+  "beach-dinner-setup",
+  "garden-veranda",
+  "island-turtle",
+  "room-enjoy",
+  "beach-speedboat",
+  "garden-sand-path",
+  "room-welcome",
+  "island-fish-school",
+  "beach-footprints",
+  "inn-night-lights",
+  "room-twin-window",
+  "island-palm-path",
+  "garden-entrance-sign",
+  "room-petals",
+  "island-reef-sharks",
+  "beach-hermit-crab",
+  "room-twin",
+  "island-fishing-catch",
+  "room-twin-swans",
+  "island-heron",
+  "room-shower",
+  "room-bathroom",
+  "guests-terrace-lunch",
+  "guests-garden-drinks",
+  "guests-evening-dinner",
+  "guests-juice-terrace",
+  "guests-at-sign",
+  "guests-celebration-cake",
+  "guests-room-relax",
+  "guests-room-welcome",
+  "guests-room-couple"
  ]
 }

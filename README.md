@@ -27,7 +27,8 @@ python3 build.py          # converts photos (AVIF/WebP/JPG) and regenerates ever
 The build prints the settings that are still empty. Commit the result and push to `main`: GitHub Pages publishes it.
 
 ### Add real photos
-Put the photo in `assets/photos/` with **the same file name** as the placeholder (for example `room-deluxe-bed.jpg`), at least 1600 px wide, then run `python3 build.py`.
+Put the photo in `assets/photos/` (JPG, 1600 px+ wide). To replace one, use **the same file name** (for example `room-twin.jpg`). To add a new one, also add it to `content/photos.json` (category + EN/RU alt text) and `gallery_order` in `content/data.json`. Then run `python3 build.py`.
+Hero video: once the files below exist, set `"hero_video": true` in `site.json`.
 Hero video: replace `assets/video/hero-wide.mp4` (16:9) and `assets/video/hero-tall.mp4` (9:16) and the posters `assets/photos/hero-poster-wide.jpg` / `hero-poster-tall.jpg`. Compress with:
 
 ```bash
@@ -58,5 +59,3 @@ broken links/images, alt text, one H1, header on one line, menu, cookie notice +
 WhatsApp message in 5 time zones, gallery and room lightbox (keys + swipe), reviews slider, FAQ, EN/RU switch, map on tap, SEO tags.
 
 Credits: fonts Cormorant Garamond and Inter (SIL Open Font License, self-hosted). Design: Vista Design.
-
-Live site: https://thoddoogardeninn-thoddoo.github.io/Thoddoo-Garden-Inn/

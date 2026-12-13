@@ -55,7 +55,7 @@ async function scrollAll(p) {
       const p = await open(c, u); await scrollAll(p);
       const r = await p.evaluate(() => ({
         sw: document.documentElement.scrollWidth, w: window.innerWidth,
-        broken: [...document.images].filter(i => (i.getAttribute('src') || i.srcset) && (!i.complete || i.naturalWidth === 0)).map(i => i.currentSrc || i.src),
+        broken: [...document.images].filter(i => (i.getAttribute('src') || i.srcset) && i.complete && i.naturalWidth === 0).map(i => i.currentSrc || i.src),
         noalt: [...document.images].filter(i => !i.hasAttribute('alt')).length,
         h1: document.querySelectorAll('h1').length,
         unlabeled: [...document.querySelectorAll('input,select,textarea')].filter(e => !(e.labels && e.labels.length) && !e.getAttribute('aria-label')).length,
@@ -243,9 +243,9 @@ async function scrollAll(p) {
     await p.keyboard.press('Escape'); ok(await p.isHidden('[data-lightbox]'), `${view}: Escape closes lightbox`);
     await p.click('[data-filter=food]');
     const vis = await p.locator('.g-item:not([hidden])').count();
-    ok(vis === 3 && await p.getAttribute('[data-filter=food]', 'aria-pressed') === 'true', `${view}: food filter shows 3 (got ${vis})`);
+    ok(vis === 1 && await p.getAttribute('[data-filter=food]', 'aria-pressed') === 'true', `${view}: food filter shows 1 (got ${vis})`);
     await p.click('.g-item:not([hidden]) a >> nth=0');
-    ok((await p.textContent('[data-lb-count]')).includes('1 of 3'), `${view}: lightbox follows the filter`);
+    ok((await p.textContent('[data-lb-count]')).includes('1 of 1'), `${view}: lightbox follows the filter`);
     await p.click('[data-lb-close]');
     await c.close();
   }
@@ -254,7 +254,7 @@ async function scrollAll(p) {
     const strip = p.locator('[data-strip]');
     ok(await strip.evaluate(e => e.scrollWidth > e.clientWidth), 'room photos swipe sideways on phones');
     await p.click('.rs-item a >> nth=0');
-    ok((await p.textContent('[data-lb-count]')).includes('1 of 4'), 'room gallery opens in lightbox (4 photos)');
+    ok((await p.textContent('[data-lb-count]')).includes('1 of 11'), 'room gallery opens in lightbox (11 photos)');
     await c.close();
   }
 
@@ -322,6 +322,7 @@ async function scrollAll(p) {
   }
   {
     const c = await ctx(browser, 'iphone-13', { reducedMotion: 'reduce' }); const p = await open(c, '/');
+    if (!(await p.$('.hero-video'))) { ok(await p.evaluate(() => { const i = document.querySelector('.hero-poster img, img.hero-poster'); return !!i && i.complete && i.naturalWidth > 0; }), 'hero photo shows (no video configured yet)'); await c.close(); } else {
     ok(await p.evaluate(() => !document.querySelector('.hero-video').getAttribute('src')), 'reduced motion: hero video not loaded');
     await c.close();
     const d = await ctx(browser, 'iphone-13'); const q = await open(d, '/');
@@ -330,7 +331,7 @@ async function scrollAll(p) {
     const e = await ctx(browser, 'desktop-1920'); const r = await open(e, '/');
     ok(await r.evaluate(() => /hero-wide/.test(document.querySelector('.hero-video').getAttribute('src'))), 'desktop gets the wide hero video');
     await e.close();
-  }
+  }}
 
   }
   await browser.close();

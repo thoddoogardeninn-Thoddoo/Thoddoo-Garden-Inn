@@ -30,7 +30,7 @@ def head(lang, page, title, desc, crumbs):
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc, quote=True)}">
 {robots}{f'<link rel="canonical" href="{canon}">' if canon else ''}{alt}
-<meta name="theme-color" content="#1f4d3a">
+<meta name="theme-color" content="#1f3129">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Thoddoo Garden Inn">
 <meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(desc, quote=True)}">
 {f'<meta property="og:url" content="{canon}">' if canon else ''}<meta property="og:image" content="{og_img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Thoddoo Garden Inn, Thoddoo, Maldives">
@@ -39,8 +39,8 @@ def head(lang, page, title, desc, crumbs):
 {verif}
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/{'cormorant-garamond-cyrillic-600-normal' if lang == 'ru' else 'cormorant-garamond-latin-600-normal'}.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/{'inter-cyrillic-wght-normal' if lang == 'ru' else 'inter-latin-wght-normal'}.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-garamond-{'cyrillic' if lang == 'ru' else 'latin'}-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-{'cyrillic' if lang == 'ru' else 'latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v={{{{v}}}}">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/js/main.js?v={{{{v}}}}" defer></script>
@@ -99,8 +99,8 @@ def lang_switch(lang, page, cls="lang"):
 
 def brand(lang):
     return (f'<a class="brand" href="{url(lang,"home")}" aria-label="{a(lang,"nav.home.aria")}">'
-            f'<img src="/assets/icons/logo-mark.svg" width="44" height="44" alt="">'
-            f'<span class="brand-text">Thoddoo <em>Garden</em> Inn</span></a>')
+            f'<img src="/assets/icons/logo-mark.svg" width="40" height="40" alt="">'
+            f'<span class="brand-text"><span class="bt-name">Thoddoo Garden Inn</span><span class="bt-sub">{t(lang,"site.country")}</span></span></a>')
 
 def nav_links(lang, page):
     return "".join(f'<li><a href="{url(lang,p)}"{" aria-current=\"page\"" if p == page else ""}>{t(lang,NAVKEY[p])}</a></li>' for p in NAV)
@@ -172,7 +172,7 @@ def overlays(lang):
 <button type="button" class="btn btn-primary" data-consent="accepted">{t(lang,'cookie.accept')}</button></div></div></section>
 <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-h" hidden data-popup>
 <div class="popup-card"><button class="popup-x" type="button" data-popup-close>{icon('x')}<span class="sr-only">{t(lang,'popup.close')}</span></button>
-<div class="popup-leaf" aria-hidden="true">{icon('leaf')}</div>
+<img class="popup-mark" src="/assets/icons/logo-mark.svg" width="56" height="56" alt="">
 <h2 id="popup-h">{t(lang,'popup.title')}</h2><p>{t(lang,'popup.text')}</p>{offer}
 <div class="popup-btns"><a class="btn btn-wa" href="{wa_link(t(lang,'form.hello'))}" target="_blank" rel="noopener" data-popup-cta>{icon('whatsapp')}{t(lang,'popup.cta')}</a>
 <button type="button" class="btn btn-ghost" data-popup-close>{t(lang,'popup.close')}</button></div></div></div>
@@ -183,17 +183,24 @@ def overlays(lang):
 <button class="lb-btn lb-close" type="button" data-lb-close>{icon('x')}<span class="sr-only">{t(lang,'lb.close')}</span></button></div>"""
 
 # ---------------------------------------------------------------- reusable blocks
+BANNER = {"rooms": "garden-veranda", "dining": "food-local-feast", "experiences": "beach-speedboat", "island": "beach-aerial",
+          "gallery": "garden-terrace-umbrella", "contact": "garden-entrance"}
+
 def page_head(lang, page, lead_key, crumbs):
     trail = "".join(f'<li><a href="{u.replace(BASE, "")}">{n}</a></li>' for n, u in crumbs[:-1])
     trail += f'<li aria-current="page">{crumbs[-1][0]}</li>'
-    return f"""<section class="page-head"><div class="wrap">
+    h1 = t(lang, {"rooms":"rooms.h1","dining":"dining.h1","experiences":"exps.h1","island":"isl.h1","gallery":"gal.h1","contact":"contact.h1","privacy":"priv.h1"}[page])
+    ban = BANNER.get(page)
+    banner = f'<div class="wrap"><div class="ph-banner">{picture(ban, lang, "(min-width:1240px) 1180px, 100vw", eager=True)}</div></div>' if ban else ""
+    return f"""<section class="page-head{' has-banner' if ban else ''}"><div class="wrap ph-in">
 <nav class="crumbs" aria-label="{a(lang,'nav.breadcrumb')}"><ol>{trail}</ol></nav>
-<h1>{t(lang, {"rooms":"rooms.h1","dining":"dining.h1","experiences":"exps.h1","island":"isl.h1","gallery":"gal.h1","contact":"contact.h1","privacy":"priv.h1"}[page])}</h1>
-<p class="lead">{t(lang, lead_key)}</p></div><div class="vine" aria-hidden="true"></div></section>"""
+<h1>{h1}</h1>
+<p class="lead">{t(lang, lead_key)}</p></div>{banner}</section>"""
 
-def section_head(lang, kicker, h2, intro=None, center=False):
+def section_head(lang, kicker, h2, intro=None, center=False, num=None):
     p = f'<p class="intro">{t(lang,intro)}</p>' if intro else ""
-    return f'<div class="sec-head{" center" if center else ""}"><p class="kicker">{t(lang,kicker)}</p><h2>{t(lang,h2)}</h2>{p}</div>'
+    n = f'<span class="k-num">{num}</span>' if num else ""
+    return f'<div class="sec-head{" center" if center else ""}"><p class="kicker">{n}{t(lang,kicker)}</p><h2>{t(lang,h2)}</h2>{p}</div>'
 
 def date_fields(lang, prefix, label_in, label_out, values=("", "")):
     return f"""<div class="dates" data-dates>
@@ -261,10 +268,11 @@ def map_block(lang):
 </div><p class="map-links"><a class="textlink" href="{gm}" target="_blank" rel="noopener">{icon('pin')}{t(lang,'map.open')} {icon('ext')}</a></p>"""
 
 def cta_band(lang):
-    return f"""<section class="cta-band"><div class="wrap cta-in reveal"><div class="cta-leaf" aria-hidden="true"></div>
+    return f"""<section class="cta-band"><div class="cta-bg">{picture('garden-terrace-umbrella', lang, '100vw', alt='')}</div>
+<div class="wrap cta-in reveal"><p class="kicker kicker-light">{t(lang,'cta.kicker')}</p>
 <h2>{t(lang,'cta.h2')}</h2><p>{t(lang,'cta.p')}</p>
-<div class="btn-row"><a class="btn btn-wa" href="{wa_link(t(lang,'form.hello'))}" target="_blank" rel="noopener">{icon('whatsapp')}{t(lang,'cta.wa')}</a>
-<a class="btn btn-light" href="{url(lang,'contact')}">{t(lang,'cta.book')}{icon('arrow')}</a></div></div></section>"""
+<div class="btn-row"><a class="btn btn-light" href="{wa_link(t(lang,'form.hello'))}" target="_blank" rel="noopener">{icon('whatsapp')}{t(lang,'cta.wa')}</a>
+<a class="btn btn-line-light" href="{url(lang,'contact')}">{t(lang,'cta.book')}{icon('arrow')}</a></div></div></section>"""
 
 # ---------------------------------------------------------------- full page shell
 def layout(lang, page, title, desc, body, crumbs, v):

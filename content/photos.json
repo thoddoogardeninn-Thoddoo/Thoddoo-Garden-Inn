@@ -1,201 +1,372 @@
 {
  "photos": [
   {
-   "id": "room-deluxe-bed",
-   "label": "Room - bed",
-   "category": "rooms",
+   "id": "garden-terrace-umbrella",
+   "category": "garden",
+   "source": "Booking.com property photo 421941540",
    "alt": {
-    "en": "Deluxe Triple Room with a queen bed and a single bed, air-conditioned, at Thoddoo Garden Inn",
-    "ru": "Номер «Делюкс» на троих с большой двуспальной и одной односпальной кроватью, Thoddoo Garden Inn"
+    "en": "Garden courtyard with a red parasol, table and chairs among tropical plants",
+    "ru": "Сад с красным зонтом, столиком и стульями среди тропических растений"
    }
   },
   {
-   "id": "room-deluxe-terrace",
-   "label": "Room - terrace",
-   "category": "rooms",
+   "id": "garden-hibiscus",
+   "category": "garden",
+   "source": "Booking.com property photo 421942623",
    "alt": {
-    "en": "Private terrace with a table and chairs looking onto the green garden",
-    "ru": "Собственная терраса со столиком и видом на зелёный сад"
+    "en": "Pink hibiscus flowers by the white walls of the guesthouse",
+    "ru": "Розовые цветы гибискуса у белых стен гостевого дома"
    }
   },
   {
-   "id": "room-deluxe-bathroom",
-   "label": "Room - bathroom",
-   "category": "rooms",
+   "id": "garden-sand-path",
+   "category": "garden",
+   "source": "Booking.com property photo 421942632",
    "alt": {
-    "en": "Private bathroom with shower, bath and towels",
-    "ru": "Собственная ванная комната с душем, ванной и полотенцами"
+    "en": "Sandy garden path between palms and flowering shrubs",
+    "ru": "Песчаная дорожка в саду между пальмами и цветущими кустами"
    }
   },
   {
-   "id": "room-deluxe-seating",
-   "label": "Room - seating area",
-   "category": "rooms",
+   "id": "garden-veranda",
+   "category": "garden",
+   "source": "Booking.com property photo 421981637",
    "alt": {
-    "en": "Seating area and flat-screen TV in the Deluxe Triple Room",
-    "ru": "Зона отдыха и телевизор в номере «Делюкс» на троих"
+    "en": "Shaded veranda outside the rooms with seating and bougainvillea",
+    "ru": "Тенистая веранда у номеров с местами для отдыха и бугенвиллеей"
+   }
+  },
+  {
+   "id": "room-bathroom",
+   "category": "rooms",
+   "source": "Booking.com property photo 422028265",
+   "alt": {
+    "en": "Bright private bathroom with washbasin, mirror and toilet",
+    "ru": "Светлая собственная ванная с раковиной, зеркалом и туалетом"
+   }
+  },
+  {
+   "id": "guests-terrace-lunch",
+   "category": "guests",
+   "source": "Booking.com property photo 422028271",
+   "alt": {
+    "en": "Guests enjoying lunch at a table on the garden terrace",
+    "ru": "Гости обедают за столиком на садовой террасе"
+   }
+  },
+  {
+   "id": "garden-entrance-sign",
+   "category": "garden",
+   "source": "Booking.com property photo 422028272",
+   "alt": {
+    "en": "The Thoddoo Garden Inn sign framed by tropical plants",
+    "ru": "Вывеска Thoddoo Garden Inn в обрамлении тропических растений"
+   }
+  },
+  {
+   "id": "guests-evening-dinner",
+   "category": "guests",
+   "source": "Booking.com property photo 422028333",
+   "alt": {
+    "en": "Guests sharing an evening meal in the garden",
+    "ru": "Гости ужинают вечером в саду"
+   }
+  },
+  {
+   "id": "beach-dinner-setup",
+   "category": "beach",
+   "source": "Booking.com property photo 422028334",
+   "alt": {
+    "en": "Private beach dinner with a flower arch and a heart drawn in the sand",
+    "ru": "Ужин на пляже с цветочной аркой и сердцем на песке"
+   }
+  },
+  {
+   "id": "beach-hermit-crab",
+   "category": "beach",
+   "source": "Booking.com property photo 422028405",
+   "alt": {
+    "en": "A small hermit crab on the soft white sand at the water's edge",
+    "ru": "Маленький рак-отшельник на белом песке у кромки воды"
+   }
+  },
+  {
+   "id": "inn-night-lights",
+   "category": "garden",
+   "source": "Booking.com property photo 422028406",
+   "alt": {
+    "en": "The guesthouse lit up in colour at night",
+    "ru": "Гостевой дом в цветной вечерней подсветке"
+   }
+  },
+  {
+   "id": "guests-at-sign",
+   "category": "guests",
+   "source": "Booking.com property photo 422028408",
+   "alt": {
+    "en": "Two guests smiling beside the Thoddoo Garden Inn sign",
+    "ru": "Двое гостей улыбаются у вывески Thoddoo Garden Inn"
+   }
+  },
+  {
+   "id": "beach-footprints",
+   "category": "beach",
+   "source": "Booking.com property photo 422028593",
+   "alt": {
+    "en": "Footprints along an empty white beach with turquoise water",
+    "ru": "Следы на пустом белом пляже у бирюзовой воды"
+   }
+  },
+  {
+   "id": "room-shower",
+   "category": "rooms",
+   "source": "Booking.com property photo 422028598",
+   "alt": {
+    "en": "Rain shower and fresh towels in the private bathroom",
+    "ru": "Тропический душ и свежие полотенца в ванной"
+   }
+  },
+  {
+   "id": "room-garden-view",
+   "category": "rooms",
+   "source": "Booking.com property photo 424815755",
+   "alt": {
+    "en": "Deluxe room with a double bed and doors opening to the garden",
+    "ru": "Номер «Делюкс» с двуспальной кроватью и дверями в сад"
+   }
+  },
+  {
+   "id": "room-twin",
+   "category": "rooms",
+   "source": "Booking.com property photo 424815819",
+   "alt": {
+    "en": "Room set up with two single beds and towel swans",
+    "ru": "Номер с двумя односпальными кроватями и лебедями из полотенец"
+   }
+  },
+  {
+   "id": "room-welcome",
+   "category": "rooms",
+   "source": "Booking.com property photo 424815855",
+   "alt": {
+    "en": "Double bed decorated with flowers and a towel-art welcome",
+    "ru": "Двуспальная кровать, украшенная цветами и приветствием из полотенец"
+   }
+  },
+  {
+   "id": "room-enjoy",
+   "category": "rooms",
+   "source": "Booking.com property photo 424815874",
+   "alt": {
+    "en": "Bed decorated with towel swans and \"Enjoy your holiday\" in petals",
+    "ru": "Кровать с лебедями из полотенец и надписью из лепестков"
+   }
+  },
+  {
+   "id": "room-deluxe-wide",
+   "category": "rooms",
+   "source": "Booking.com property photo 424815908",
+   "alt": {
+    "en": "Spacious air-conditioned room with flat-screen TV and dressing table",
+    "ru": "Просторный номер с кондиционером, телевизором и туалетным столиком"
+   }
+  },
+  {
+   "id": "room-twin-window",
+   "category": "rooms",
+   "source": "Booking.com property photo 424815928",
+   "alt": {
+    "en": "Twin room with garden windows, TV and wardrobe",
+    "ru": "Номер с двумя кроватями, окнами в сад, телевизором и шкафом"
+   }
+  },
+  {
+   "id": "room-hearts",
+   "category": "rooms",
+   "source": "Booking.com property photo 424815940",
+   "alt": {
+    "en": "Double bed with a petal \"Welcome\" and hearts for arriving guests",
+    "ru": "Двуспальная кровать с надписью «Welcome» и сердцами из лепестков"
+   }
+  },
+  {
+   "id": "room-twin-swans",
+   "category": "rooms",
+   "source": "Booking.com property photo 424815972",
+   "alt": {
+    "en": "Two single beds with towel swans beside the garden window",
+    "ru": "Две односпальные кровати с лебедями из полотенец у окна в сад"
+   }
+  },
+  {
+   "id": "guests-room-relax",
+   "category": "guests",
+   "source": "Booking.com property photo 424816450",
+   "alt": {
+    "en": "A guest relaxing in a freshly decorated double room",
+    "ru": "Гостья отдыхает в украшенном двухместном номере"
+   }
+  },
+  {
+   "id": "guests-room-welcome",
+   "category": "guests",
+   "source": "Booking.com property photo 424816461",
+   "alt": {
+    "en": "Guests on a welcome-decorated bed in their room",
+    "ru": "Гости на кровати с приветственным украшением"
+   }
+  },
+  {
+   "id": "guests-garden-drinks",
+   "category": "guests",
+   "source": "Booking.com property photo 424816697",
+   "alt": {
+    "en": "Guests raising fresh juices in the garden",
+    "ru": "Гости с свежими соками в саду"
    }
   },
   {
    "id": "garden-entrance",
-   "label": "Garden - entrance",
    "category": "garden",
+   "source": "Booking.com property photo 424816845",
    "alt": {
-    "en": "Entrance to the guesthouse through a tropical garden",
-    "ru": "Вход в гостевой дом через тропический сад"
+    "en": "The white entrance gate of Thoddoo Garden Inn with palms and plants",
+    "ru": "Белый вход в Thoddoo Garden Inn с пальмами и растениями"
    }
   },
   {
-   "id": "garden-terrace",
-   "label": "Garden - terrace",
-   "category": "garden",
-   "alt": {
-    "en": "Shaded garden terrace with seating",
-    "ru": "Тенистая садовая терраса с местами для отдыха"
-   }
-  },
-  {
-   "id": "garden-evening",
-   "label": "Garden - evening",
-   "category": "garden",
-   "alt": {
-    "en": "The garden at Thoddoo Garden Inn in the evening light",
-    "ru": "Сад Thoddoo Garden Inn в вечернем свете"
-   }
-  },
-  {
-   "id": "food-breakfast",
-   "label": "Food - breakfast",
-   "category": "food",
-   "alt": {
-    "en": "Maldivian breakfast table with fresh fruit and flatbread",
-    "ru": "Стол с мальдивским завтраком, свежими фруктами и лепёшками"
-   }
-  },
-  {
-   "id": "food-dinner",
-   "label": "Food - dinner",
-   "category": "food",
-   "alt": {
-    "en": "Home-cooked island dinner with fresh fish",
-    "ru": "Домашний островной ужин со свежей рыбой"
-   }
-  },
-  {
-   "id": "food-fruit",
-   "label": "Food - fruit and juice",
-   "category": "food",
-   "alt": {
-    "en": "Fresh island fruit and juice",
-    "ru": "Свежие островные фрукты и сок"
-   }
-  },
-  {
-   "id": "beach-bikini",
-   "label": "Beach - bikini beach",
+   "id": "beach-speedboat",
    "category": "beach",
+   "source": "Booking.com property photo 424846151",
    "alt": {
-    "en": "The bikini beach on Thoddoo with turquoise water",
-    "ru": "Бикини-пляж на Тоддоо с бирюзовой водой"
+    "en": "A speedboat waiting off a white beach in clear turquoise water",
+    "ru": "Скоростной катер у белого пляжа в прозрачной бирюзовой воде"
    }
   },
   {
-   "id": "beach-sunset",
-   "label": "Beach - sunset",
+   "id": "island-fishing-catch",
+   "category": "island",
+   "source": "Booking.com property photo 424846719",
+   "alt": {
+    "en": "A fisherman with a fresh catch on the beach",
+    "ru": "Рыбак со свежим уловом на пляже"
+   }
+  },
+  {
+   "id": "guests-celebration-cake",
+   "category": "guests",
+   "source": "Booking.com property photo 431286887",
+   "alt": {
+    "en": "Guests celebrating with a cake on the terrace",
+    "ru": "Гости празднуют с тортом на террасе"
+   }
+  },
+  {
+   "id": "guests-juice-terrace",
+   "category": "guests",
+   "source": "Booking.com property photo 431286940",
+   "alt": {
+    "en": "Friends enjoying fresh juices on the terrace",
+    "ru": "Друзья пьют свежие соки на террасе"
+   }
+  },
+  {
+   "id": "guests-room-couple",
+   "category": "guests",
+   "source": "Booking.com property photo 431287108",
+   "alt": {
+    "en": "A couple relaxing in their decorated room",
+    "ru": "Пара отдыхает в украшенном номере"
+   }
+  },
+  {
+   "id": "island-manta",
+   "category": "island",
+   "source": "Booking.com property photo 431288132",
+   "alt": {
+    "en": "A manta ray gliding past snorkellers",
+    "ru": "Скат-манта проплывает мимо снорклеров"
+   }
+  },
+  {
+   "id": "island-reef-sharks",
+   "category": "island",
+   "source": "Booking.com property photo 431288437",
+   "alt": {
+    "en": "Reef sharks in clear blue water",
+    "ru": "Рифовые акулы в прозрачной синей воде"
+   }
+  },
+  {
+   "id": "island-turtle",
+   "category": "island",
+   "source": "Booking.com property photo 431288639",
+   "alt": {
+    "en": "A diver face to face with a sea turtle on the reef",
+    "ru": "Дайвер рядом с морской черепахой на рифе"
+   }
+  },
+  {
+   "id": "island-fish-school",
+   "category": "island",
+   "source": "Booking.com property photo 431288705",
+   "alt": {
+    "en": "A school of yellow snapper on the reef",
+    "ru": "Стая жёлтых луцианов на рифе"
+   }
+  },
+  {
+   "id": "food-local-feast",
+   "category": "food",
+   "source": "Booking.com property photo 565208350",
+   "alt": {
+    "en": "Grilled reef fish, salads, papaya and local dishes laid out for dinner",
+    "ru": "Рыба на гриле, салаты, папайя и местные блюда на ужин"
+   }
+  },
+  {
+   "id": "room-petals",
+   "category": "rooms",
+   "source": "Booking.com property photo 565208807",
+   "alt": {
+    "en": "Fresh white bed decorated with petals and towel art",
+    "ru": "Свежая белая кровать, украшенная лепестками и полотенцами"
+   }
+  },
+  {
+   "id": "beach-swing",
    "category": "beach",
+   "source": "Booking.com property photo 565209189",
    "alt": {
-    "en": "Sunset over the lagoon at Thoddoo",
-    "ru": "Закат над лагуной на Тоддоо"
+    "en": "A wooden swing over the white sand with a coconut and turquoise sea",
+    "ru": "Деревянные качели над белым песком с кокосом и бирюзовым морем"
    }
   },
   {
-   "id": "island-farm",
-   "label": "Island - farm",
+   "id": "island-heron",
    "category": "island",
+   "source": "Booking.com property photo 565223150",
    "alt": {
-    "en": "Farm fields on Thoddoo where papaya and watermelon grow",
-    "ru": "Фермерские поля на Тоддоо, где растут папайя и арбузы"
+    "en": "A grey heron standing on the rocks in the lagoon",
+    "ru": "Серая цапля на камнях в лагуне"
    }
   },
   {
-   "id": "island-harbour",
-   "label": "Island - harbour",
+   "id": "island-palm-path",
    "category": "island",
+   "source": "Booking.com property photo 565223451",
    "alt": {
-    "en": "Boats at the harbour of Thoddoo island",
-    "ru": "Лодки в гавани острова Тоддоо"
+    "en": "A sandy path through tall coconut palms on Thoddoo",
+    "ru": "Песчаная дорожка среди высоких кокосовых пальм на Тоддоо"
    }
   },
   {
-   "id": "island-bikes",
-   "label": "Island - bicycles",
-   "category": "island",
+   "id": "beach-aerial",
+   "category": "beach",
+   "source": "Booking.com property photo 565224174",
    "alt": {
-    "en": "Bicycles on a sandy lane in Thoddoo village",
-    "ru": "Велосипеды на песчаной улочке деревни Тоддоо"
-   }
-  },
-  {
-   "id": "exp-snorkel",
-   "label": "Trip - snorkelling",
-   "category": "island",
-   "alt": {
-    "en": "Snorkelling over a coral reef near Thoddoo",
-    "ru": "Снорклинг над коралловым рифом возле Тоддоо"
-   }
-  },
-  {
-   "id": "exp-sandbank",
-   "label": "Trip - sandbank",
-   "category": "island",
-   "alt": {
-    "en": "A white sandbank in the middle of the ocean",
-    "ru": "Белая песчаная коса посреди океана"
-   }
-  },
-  {
-   "id": "exp-fishing",
-   "label": "Trip - sunset fishing",
-   "category": "island",
-   "alt": {
-    "en": "Traditional line fishing from a boat at sunset",
-    "ru": "Традиционная ловля рыбы с лодки на закате"
-   }
-  },
-  {
-   "id": "exp-dolphin",
-   "label": "Trip - dolphins",
-   "category": "island",
-   "alt": {
-    "en": "Dolphins swimming beside a boat",
-    "ru": "Дельфины рядом с лодкой"
-   }
-  },
-  {
-   "id": "exp-beach-dinner",
-   "label": "Trip - beach dinner",
-   "category": "island",
-   "alt": {
-    "en": "A candle-lit dinner table on the sand",
-    "ru": "Ужин при свечах на песке"
-   }
-  },
-  {
-   "id": "exp-farm",
-   "label": "Trip - farm visit",
-   "category": "island",
-   "alt": {
-    "en": "Visiting a papaya farm on Thoddoo",
-    "ru": "Посещение папайевой фермы на Тоддоо"
-   }
-  },
-  {
-   "id": "team-hosts",
-   "label": "Team - your hosts",
-   "category": "garden",
-   "alt": {
-    "en": "The host family of Thoddoo Garden Inn",
-    "ru": "Семья хозяев Thoddoo Garden Inn"
+    "en": "Aerial view of a white beach and turquoise lagoon on Thoddoo",
+    "ru": "Вид сверху на белый пляж и бирюзовую лагуну Тоддоо"
    }
   }
  ]
