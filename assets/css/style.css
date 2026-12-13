@@ -986,3 +986,10 @@ img.fit-img{position:relative;z-index:1;object-fit:contain!important;background:
 @media (min-width:960px){.strip ul{grid-template-columns:repeat(4,1fr);gap:16px;max-width:1280px;margin:0 auto}.strip li{max-width:none}}
 .tr-tag{z-index:2}
 .transfer .tr-photo{aspect-ratio:1035/700}
+/* find-us map section + map links */
+#find-us .addr{display:flex;gap:10px;align-items:flex-start;margin-top:18px;color:var(--ink);font-size:.95rem}
+#find-us .addr svg{flex:none;width:20px;height:20px;color:var(--brass,#9a7a3c);margin-top:2px}
+.map-links{display:flex;flex-wrap:wrap;gap:10px 24px}
+.score-hi{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px}
+.hi-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(214,190,140,.45);color:#f3ead8;font-size:.82rem;letter-spacing:.02em}
+.hi-chip svg{width:16px;height:16px;color:#d8bd85}

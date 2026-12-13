@@ -15,7 +15,7 @@ KEYWORDS = {
   "rooms": "budget room Thoddoo, affordable room Maldives, Thoddoo guesthouse rooms, triple room Thoddoo, air-conditioned room Thoddoo, garden view room Maldives",
   "dining": "Thoddoo food, Maldivian breakfast, home-cooked food Maldives, Thoddoo guesthouse meals, local food Thoddoo",
   "experiences": "Thoddoo excursions, Thoddoo snorkelling, sandbank trip Thoddoo, dolphin trip Thoddoo, sunset fishing Maldives, beach dinner Thoddoo, Thoddoo farm visit, budget excursions Maldives",
-  "island": "Thoddoo island guide, how to get to Thoddoo, Male to Thoddoo speedboat, Thoddoo ferry, Thoddoo bikini beach, Thoddoo weather, budget Maldives local island",
+  "island": "Thoddoo island guide, how to get to Thoddoo, Male to Thoddoo speedboat, Thoddoo seaplane, Thoddoo bikini beach, Thoddoo weather, budget Maldives local island",
   "gallery": "Thoddoo photos, Thoddoo Garden Inn photos, Thoddoo guesthouse pictures",
   "contact": "book Thoddoo Garden Inn, book direct Thoddoo guesthouse, Thoddoo guesthouse WhatsApp, Thoddoo booking",
   "privacy": "Thoddoo Garden Inn privacy policy"
@@ -25,7 +25,7 @@ KEYWORDS = {
   "rooms": "недорогой номер Тоддоо, номера Тоддоо, номер на троих Мальдивы, номер с кондиционером Тоддоо",
   "dining": "питание Тоддоо, мальдивский завтрак, домашняя кухня Мальдивы",
   "experiences": "экскурсии Тоддоо, снорклинг Тоддоо, песчаная коса Мальдивы, дельфины Тоддоо, рыбалка на закате, ужин на пляже Мальдивы",
-  "island": "остров Тоддоо, как добраться до Тоддоо, катер Мале Тоддоо, паром Тоддоо, бикини-пляж Тоддоо, погода Тоддоо, бюджетные Мальдивы",
+  "island": "остров Тоддоо, как добраться до Тоддоо, катер Мале Тоддоо, гидросамолёт Тоддоо, бикини-пляж Тоддоо, погода Тоддоо, бюджетные Мальдивы",
   "gallery": "фото Тоддоо, фото Thoddoo Garden Inn",
   "contact": "забронировать Thoddoo Garden Inn, гостевой дом Тоддоо бронирование, WhatsApp Тоддоо",
   "privacy": "Thoddoo Garden Inn политика конфиденциальности"
@@ -206,7 +206,7 @@ def footer(lang):
     return f"""<footer class="site-footer"><div class="wrap">
 <div class="ft-grid">
 <div class="ft-brand">{brand(lang)}<p>{t(lang,'footer.about')}</p>
-<a class="ft-booking" href="{S['booking_url']}" target="_blank" rel="noopener">{icon('star')}{t(lang,'footer.booking')} · {S['review_score']}/10</a></div>
+</div>
 <div><h2 class="ft-h">{t(lang,'footer.links')}</h2><ul class="ft-links">{links}</ul></div>
 <div><h2 class="ft-h">{t(lang,'footer.contact')}</h2><ul class="ft-contact">{contact_lines(lang)}</ul></div>
 <div><h2 class="ft-h">{t(lang,'footer.follow')}</h2>{social_links(lang)}</div>
@@ -293,12 +293,19 @@ def reviews(lang):
 <div class="dots" role="group" aria-label="{a(lang,'rev.dots')}">{dots}</div>
 <button type="button" class="round" data-next>{icon('chev-r')}<span class="sr-only">{t(lang,'rev.next')}</span></button></div>{tr}</div>"""
 
+def _hi_chips(lang):
+    sc = dict(DATA["scores"])
+    fmt = lambda v: f"{v:.1f}".removesuffix(".0")
+    return "".join(f'<span class="hi-chip">{icon(ic)}{t(lang, key, x=fmt(sc[k]))}</span>'
+                   for k, key, ic in (("location", "score.loc", "pin"), ("wifi", "score.wifi", "wifi")))
+
 def score_badge(lang):
-    bars = "".join(f"""<li><span>{t(lang,'score.'+k)}</span><span class="sbar" aria-hidden="true"><i style="width:{v*10:.0f}%"></i></span><b>{v:.1f}</b></li>""" for k, v in DATA["scores"])
+    bars = "".join(f"""<li><span>{t(lang,'score.wifi.l' if k=='wifi' else 'score.'+k)}</span><span class="sbar" aria-hidden="true"><i style="width:{v*10:.0f}%"></i></span><b>{f"{v:.1f}".removesuffix(".0")}</b></li>""" for k, v in sorted((x for x in DATA["scores"] if x[1] >= 9), key=lambda x: -x[1]))
     return f"""<div class="score"><div class="score-main">
 <p class="score-label">{t(lang,'score.label')}</p>
 <div class="score-top"><div class="score-ring" style="--p:{S['review_score']*10:.0f}"><p class="score-num"><span class="score-big">{S['review_score']}</span><span class="score-of">/10</span></p></div>
 <div><p class="score-word">{t(lang,'score.word')}</p><p class="score-count">{t(lang,'score.based')}</p></div></div>
+
 <a class="textlink" href="{S['booking_url']}#tab-reviews" target="_blank" rel="noopener">{t(lang,'score.link')} {icon('ext')}</a></div>
 <ul class="score-bars">{bars}</ul><p class="score-note">{t(lang,'score.note')}</p></div>"""
 
@@ -318,13 +325,15 @@ def trip_card(lang, trip, full=False):
 
 def map_block(lang):
     lat, lon = S["latitude"], S["longitude"]
-    gm = f"https://www.google.com/maps/search/?api=1&query={lat},{lon}"
+    gm = f"https://www.google.com/maps/search/?api=1&query={lat}%2C{lon}"
+    gd = f"https://www.google.com/maps/dir/?api=1&destination={lat}%2C{lon}"
+    emb = f"https://maps.google.com/maps?q={lat},{lon}&amp;z=16&amp;hl={'ru' if lang == 'ru' else 'en'}&amp;output=embed"
     return f"""<div class="mapbox" data-map>
 <div class="map-ph"><div class="map-pin" aria-hidden="true">{icon('pin')}</div>
 <button type="button" class="btn btn-primary" data-map-load>{icon('map')}{t(lang,'map.show')}</button>
 <p class="map-note">{t(lang,'map.note')}</p></div>
-<template data-map-tpl><iframe title="{a(lang,'map.title')}" src="https://www.openstreetmap.org/export/embed.html?bbox={lon-0.006}%2C{lat-0.004}%2C{lon+0.006}%2C{lat+0.004}&amp;layer=mapnik&amp;marker={lat}%2C{lon}" loading="lazy" referrerpolicy="no-referrer"></iframe></template>
-</div><p class="map-links"><a class="textlink" href="{gm}" target="_blank" rel="noopener">{icon('pin')}{t(lang,'map.open')} {icon('ext')}</a></p>"""
+<template data-map-tpl><iframe title="{a(lang,'map.title')}" src="{emb}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></template>
+</div><p class="map-links"><a class="textlink" href="{gm}" target="_blank" rel="noopener">{icon('pin')}{t(lang,'map.open')} {icon('ext')}</a><a class="textlink" href="{gd}" target="_blank" rel="noopener">{icon('walk')}{t(lang,'map.dir')} {icon('ext')}</a></p>"""
 
 def cta_band(lang, photo='garden-veranda'):
     return f"""<section class="cta-band"><div class="cta-bg">{picture(photo, lang, '100vw', alt='')}</div>

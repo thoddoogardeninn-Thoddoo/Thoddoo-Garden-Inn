@@ -293,9 +293,9 @@ async function scrollAll(p) {
   }
   for (const u of ['/contact/', '/ru/island/']) {
     const c = await ctx(browser, 'iphone-13'); const p = await open(c, u);
-    ok(await p.locator('[data-map] iframe').count() === 0 && !(c._external || []).some(x => /openstreetmap/.test(x)), `${u}: map not loaded before tap`);
+    ok(await p.locator('[data-map] iframe').count() === 0 && !(c._external || []).some(x => /google\.com\/maps|maps\.google/.test(x)), `${u}: map not loaded before tap`);
     await p.click('[data-map-load] >> nth=0'); await p.waitForTimeout(500);
-    ok(await p.locator('[data-map] iframe').count() === 1 && (c._external || []).some(x => /openstreetmap/.test(x)), `${u}: map loads after tap`);
+    ok(await p.locator('[data-map] iframe[src*="google.com/maps"]').count() === 1, `${u}: map loads after tap`);
     await c.close();
   }
 

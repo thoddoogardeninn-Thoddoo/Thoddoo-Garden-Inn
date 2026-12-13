@@ -52,6 +52,9 @@ def home(lang, crumbs):
 <a class="btn btn-outline" href="{url(lang,'island')}">{t(lang,'isl.more')}{icon('arrow')}</a></div>
 <div class="split-media reveal"><div class="frame frame-arch">{picture('beach-aerial-curve', lang, '(min-width:960px) 45vw, 100vw')}</div>
 <div class="frame frame-small">{picture('beach-two-palms-reef', lang, '(min-width:960px) 18vw, 40vw')}</div></div></div></section>
+<section class="sec sec-sand" id="find-us"><div class="wrap split">
+<div class="split-text reveal">{section_head(lang,'home.find.kicker','home.find.h2')}<p>{t(lang,'home.find.p')}</p><p class="addr">{icon('pin')}<span>{t(lang,'footer.address')}</span></p></div>
+<div class="reveal">{map_block(lang)}</div></div></section>
 <section class="sec"><div class="wrap narrow">{section_head(lang,'faq.kicker','faq.h2',None,True)}{faq(lang)}</div></section>
 {cta_band(lang)}"""
 
