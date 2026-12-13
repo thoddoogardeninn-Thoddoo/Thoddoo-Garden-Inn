@@ -9,13 +9,37 @@ OTHER = {"en": "ru", "ru": "en"}
 LOCALE = {"en": "en_US", "ru": "ru_RU"}
 
 # ---------------------------------------------------------------- head
+KEYWORDS = {
+ "en": {
+  "home": "Thoddoo Garden Inn, Thoddoo guesthouse, Thoddoo island hotel, guesthouse Maldives, local island Maldives, Alif Alif Atoll, budget Maldives, Thoddoo bikini beach, family guesthouse Maldives, book direct Thoddoo",
+  "rooms": "Thoddoo rooms, Deluxe Triple Room Thoddoo, garden view room Maldives, air-conditioned room Thoddoo, Thoddoo Garden Inn rooms",
+  "dining": "Thoddoo restaurant, Maldivian breakfast, home-cooked food Maldives, Thoddoo guesthouse meals, local food Thoddoo",
+  "experiences": "Thoddoo excursions, Thoddoo snorkelling, sandbank trip Maldives, dolphin trip Thoddoo, sunset fishing Maldives, beach dinner Thoddoo, Thoddoo farm visit",
+  "island": "Thoddoo island guide, how to get to Thoddoo, Male to Thoddoo speedboat, Thoddoo ferry, Thoddoo bikini beach rules, Thoddoo weather, Thoddoo farms",
+  "gallery": "Thoddoo photos, Thoddoo Garden Inn photos, Thoddoo island pictures, Maldives guesthouse gallery",
+  "contact": "book Thoddoo Garden Inn, Thoddoo guesthouse WhatsApp, Thoddoo booking enquiry, contact Thoddoo Garden Inn",
+  "privacy": "Thoddoo Garden Inn privacy policy"},
+ "ru": {
+  "home": "Thoddoo Garden Inn, Тоддоо, гостевой дом Тоддоо, отель на Тоддоо, Мальдивы гестхаус, местный остров Мальдивы, атолл Ари, бикини-пляж Тоддоо, недорогие Мальдивы, бронирование напрямую",
+  "rooms": "номера Тоддоо, Делюкс трехместный номер, номер с видом на сад Мальдивы, Thoddoo Garden Inn номера",
+  "dining": "питание Тоддоо, мальдивский завтрак, домашняя кухня Мальдивы, ресторан Тоддоо",
+  "experiences": "экскурсии Тоддоо, снорклинг Тоддоо, сэндбэнк Мальдивы, дельфины Тоддоо, рыбалка на закате, ужин на пляже Мальдивы",
+  "island": "остров Тоддоо путеводитель, как добраться до Тоддоо, скоростной катер Мале Тоддоо, паром Тоддоо, бикини-пляж правила, погода Тоддоо, фермы Тоддоо",
+  "gallery": "фото Тоддоо, фото Thoddoo Garden Inn, остров Тоддоо фотографии",
+  "contact": "забронировать Thoddoo Garden Inn, WhatsApp Тоддоо, гостевой дом Тоддоо контакты",
+  "privacy": "Thoddoo Garden Inn политика конфиденциальности"}}
+
 def head(lang, page, title, desc, crumbs):
     canon = url(lang, page, True) if page in PAGES else None
     alt = ""
     if canon:
         alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{url(l, page, True)}">' for l in LANGS)
         alt += f'<link rel="alternate" hreflang="x-default" href="{url("en", page, True)}">'
-    og_img = BASE + "/assets/img/og-default.jpg"
+    og_img, og_w, og_h = BASE + "/assets/img/og-default.jpg", 1200, 630
+    ban = BANNER.get(page)
+    if ban and IMG_BIG(ban):   # each page shares its own banner photo
+        og_img, og_w, og_h = BASE + IMG_BIG(ban)[0], IMG_BIG(ban)[1], IMG_BIG(ban)[2]
+    kw = KEYWORDS[lang].get(page, "")
     verif = ""
     for key, meta in (("google_site_verification", "google-site-verification"),
                       ("bing_site_verification", "msvalidate.01"), ("yandex_verification", "yandex-verification")):
@@ -24,16 +48,19 @@ def head(lang, page, title, desc, crumbs):
     cfg = {"lang": lang, "wa": re.sub(r"\D", "", S["whatsapp"]), "ga": S["ga4_id"].strip(), "offer": S["direct_offer"].strip(),
            "lat": S["latitude"], "lon": S["longitude"],
            "t": {k: v for k, v in TR[lang].items() if k.startswith(("bb.", "form.", "lb.", "rev."))}}
-    robots = '<meta name="robots" content="noindex">' if page == "404" else ""
+    robots = '<meta name="robots" content="noindex">' if page == "404" else '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">\n'
+    geo = (f'<meta name="geo.region" content="MV-02"><meta name="geo.placename" content="Thoddoo, Alif Alif Atoll, Maldives">'
+           f'<meta name="geo.position" content="{S["latitude"]};{S["longitude"]}"><meta name="ICBM" content="{S["latitude"]}, {S["longitude"]}">')
     return f"""<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc, quote=True)}">
-{robots}{f'<link rel="canonical" href="{canon}">' if canon else ''}{alt}
+{f'<meta name="keywords" content="{escape(kw, quote=True)}">' if kw else ''}
+{robots}{geo}{f'<link rel="canonical" href="{canon}">' if canon else ''}{alt}
 <meta name="theme-color" content="#1f3129">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Thoddoo Garden Inn">
 <meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(desc, quote=True)}">
-{f'<meta property="og:url" content="{canon}">' if canon else ''}<meta property="og:image" content="{og_img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Thoddoo Garden Inn, Thoddoo, Maldives">
+{f'<meta property="og:url" content="{canon}">' if canon else ''}<meta property="og:image" content="{og_img}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="{og_w}"><meta property="og:image:height" content="{og_h}"><meta property="og:image:alt" content="Thoddoo Garden Inn, Thoddoo, Maldives">
 <meta property="og:locale" content="{LOCALE[lang]}"><meta property="og:locale:alternate" content="{LOCALE[OTHER[lang]]}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{escape(title, quote=True)}"><meta name="twitter:description" content="{escape(desc, quote=True)}"><meta name="twitter:image" content="{og_img}">
 {verif}
@@ -48,6 +75,15 @@ def head(lang, page, title, desc, crumbs):
 {jsonld(lang, page, crumbs)}"""
 
 # ---------------------------------------------------------------- structured data
+HOTEL_PHOTOS = ["garden-terrace-umbrella", "garden-veranda", "room-garden-view", "room-deluxe-wide", "room-bathroom", "food-local-feast", "garden-entrance", "beach-aerial"]
+def IMG_BIG(name):
+    """(path, width, height) of the largest JPG made for a photo."""
+    import os
+    from lib import IMG, ROOT
+    for w in (1280, 960, 480):
+        if os.path.exists(f"{ROOT}/assets/img/{name}-{w}.jpg"):
+            m = IMG[name]; return (f"/assets/img/{name}-{w}.jpg", min(w, m["w"]), round(min(w, m["w"]) * m["h"] / m["w"]))
+    return None
 def hotel_ld(lang):
     am = ["Free WiFi", "Free private parking", "Air conditioning", "Restaurant", "Breakfast", "Garden", "Terrace",
           "24-hour front desk", "Airport shuttle", "Room service", "Family rooms", "Non-smoking rooms", "Shared kitchen",
@@ -55,7 +91,8 @@ def hotel_ld(lang):
     same = [S[k] for k in ("instagram", "facebook", "tiktok", "youtube", "tripadvisor", "booking_url") if S.get(k, "").strip()]
     d = {"@context": "https://schema.org", "@type": "Hotel", "@id": BASE + "/#hotel", "name": S["name"],
          "description": t(lang, "site.tagline"), "url": url(lang, "home", True), "inLanguage": lang,
-         "logo": BASE + "/assets/icons/icon-512.png", "image": [BASE + "/assets/img/og-default.jpg"],
+         "logo": BASE + "/assets/icons/icon-512.png", "image": [BASE + "/assets/img/og-default.jpg"] + [BASE + IMG_BIG(n)[0] for n in HOTEL_PHOTOS if IMG_BIG(n)],
+         "alternateName": ["Тоддоо Гарден Инн", "Thoddoo Garden Inn Maldives"], "priceRange": None,
          "address": {"@type": "PostalAddress", "streetAddress": "Bageechaage, AA. Thoddoo", "addressLocality": "Thoddoo",
                      "addressRegion": "Alif Alif Atoll", "postalCode": "09010", "addressCountry": "MV"},
          "geo": {"@type": "GeoCoordinates", "latitude": S["latitude"], "longitude": S["longitude"]},
@@ -68,12 +105,22 @@ def hotel_ld(lang):
     if S["phone"].strip() or S["whatsapp"].strip(): d["telephone"] = (S["phone"] or S["whatsapp"]).strip()
     if S["email"].strip(): d["email"] = S["email"].strip()
     if same: d["sameAs"] = same
+    d.pop("priceRange", None)
     # priceRange intentionally omitted until the owner confirms prices (see TODO.md)
     return d
 
 def jsonld(lang, page, crumbs):
     blocks = []
     if page in ("home", "contact"): blocks.append(hotel_ld(lang))
+    if page == "home":
+        blocks.append({"@context": "https://schema.org", "@type": "WebSite", "@id": BASE + "/#website", "name": S["name"],
+                       "alternateName": "Тоддоо Гарден Инн", "url": url(lang, "home", True), "inLanguage": ["en", "ru"],
+                       "publisher": {"@id": BASE + "/#hotel"}})
+    if page != "404" and page in PAGES:
+        blocks.append({"@context": "https://schema.org", "@type": "WebPage", "@id": url(lang, page, True) + "#webpage",
+                       "url": url(lang, page, True), "inLanguage": lang, "isPartOf": {"@id": BASE + "/#website"},
+                       "about": {"@id": BASE + "/#hotel"},
+                       **({"primaryImageOfPage": BASE + IMG_BIG(BANNER[page])[0]} if page in BANNER and IMG_BIG(BANNER[page]) else {})})
     if page == "home":
         blocks.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": t(lang, f"faq.{i}.q"),
@@ -164,7 +211,7 @@ def footer(lang):
 </div>
 <div class="ft-bottom">
 <p class="ft-copy">© <span data-year>2026</span> Thoddoo Garden Inn. {t(lang,'footer.rights')}</p>
-<p class="ft-legal"><a href="{url(lang,'privacy')}">{t(lang,'footer.privacy')}</a><button type="button" class="linklike" data-cookie-settings>{t(lang,'footer.cookies')}</button></p>
+<p class="ft-legal"><a href="{url(lang,'privacy')}">{t(lang,'footer.privacy')}</a><a href="{url(lang,'gallery')}#credits">{t(lang,'footer.credits')}</a><button type="button" class="linklike" data-cookie-settings>{t(lang,'footer.cookies')}</button></p>
 <p class="credit">{t(lang,'footer.credit')} <a href="mailto:rashidmohmednk@gmail.com">{icon('mail')}Vista Design</a></p>
 </div></div></footer>"""
 
@@ -191,8 +238,8 @@ def overlays(lang):
 <button class="lb-btn lb-close" type="button" data-lb-close>{icon('x')}<span class="sr-only">{t(lang,'lb.close')}</span></button></div>"""
 
 # ---------------------------------------------------------------- reusable blocks
-BANNER = {"rooms": "garden-veranda", "dining": "garden-terrace-umbrella", "experiences": "island-manta", "island": "beach-aerial",
-          "gallery": "garden-sand-path", "contact": "garden-entrance"}
+BANNER = {"rooms": "garden-veranda", "dining": "garden-terrace-umbrella", "experiences": "island-manta", "island": "isl-old-boat",
+          "gallery": "isl-blue-boat", "contact": "garden-entrance"}
 
 def page_head(lang, page, lead_key, crumbs):
     trail = "".join(f'<li><a href="{u.replace(BASE, "")}">{n}</a></li>' for n, u in crumbs[:-1])

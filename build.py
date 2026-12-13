@@ -57,8 +57,11 @@ for page in PAGES:
     alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{url("en", page, True)}"/>'
     for lang in LANGS:
         pr = "1.0" if page == "home" else ("0.3" if page == "privacy" else "0.8")
-        urls.append(f"<url><loc>{url(lang, page, True)}</loc>{alts}<changefreq>monthly</changefreq><priority>{pr}</priority></url>")
-write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
+        page_html = open(os.path.join(lib.ROOT, ("ru/" if lang == "ru" else "") + PAGES[page][0] + "index.html")).read()
+        imgs = sorted(set(re.findall(r'<img[^>]+src="' + re.escape(lib.BASE_PATH) + r'(/assets/img/[a-z0-9-]+)-\d+\.jpg"', page_html)))
+        imgx = "".join(f"<image:image><image:loc>{BASE}{big}</image:loc></image:image>" for big in (lib.big(i.rsplit('/',1)[1]) for i in imgs) if big)
+        urls.append(f"<url><loc>{url(lang, page, True)}</loc>{alts}{imgx}<changefreq>monthly</changefreq><priority>{pr}</priority></url>")
+write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(urls) + "\n</urlset>\n")
 bp = lib.BASE_PATH
 write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: {bp}/tools/\nDisallow: {bp}/tests/\nDisallow: {bp}/src/\n\nSitemap: {BASE}/sitemap.xml\n")
 write("site.webmanifest", json.dumps({

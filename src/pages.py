@@ -48,8 +48,8 @@ def home(lang, crumbs):
 <section class="sec sec-sand"><div class="wrap split split-rev">
 <div class="split-text reveal">{section_head(lang,'isl.kicker','isl.h2')}<p>{t(lang,'isl.teaser')}</p>
 <a class="btn btn-outline" href="{url(lang,'island')}">{t(lang,'isl.more')}{icon('arrow')}</a></div>
-<div class="split-media reveal"><div class="frame frame-arch">{picture('beach-footprints', lang, '(min-width:960px) 45vw, 100vw')}</div>
-<div class="frame frame-small">{picture('island-palm-path', lang, '(min-width:960px) 18vw, 40vw')}</div></div></div></section>
+<div class="split-media reveal"><div class="frame frame-arch">{picture('isl-old-boat', lang, '(min-width:960px) 45vw, 100vw')}</div>
+<div class="frame frame-small">{picture('isl-farm-road', lang, '(min-width:960px) 18vw, 40vw')}</div></div></div></section>
 <section class="sec"><div class="wrap narrow">{section_head(lang,'faq.kicker','faq.h2',None,True)}{faq(lang)}</div></section>
 {cta_band(lang)}"""
 
@@ -105,13 +105,13 @@ def dining(lang, crumbs):
 
 def experiences(lang, crumbs):
     cards = "".join(trip_card(lang, tr, True) for tr in DATA["trips"])
-    sea = "".join(f'<div class="frame">{picture(p, lang, "(min-width:960px) 25vw, 50vw")}</div>' for p in ("island-fish-school", "island-reef-sharks", "island-heron", "beach-hermit-crab"))
+    sea = "".join(f'<div class="frame">{picture(p, lang, "(min-width:960px) 25vw, 50vw")}</div>' for p in ("island-fish-school", "isl-reef-pufferfish", "island-heron", "isl-hermit-crab"))
     return f"""{page_head(lang,'experiences','exps.lead',crumbs)}
 <section class="sec sec-tight"><div class="wrap"><div class="trips trips-full">{cards}</div>
 <p class="note">{icon('sun')}<span>{t(lang,'exp.note')}</span></p></div></section>
 <section class="sec sec-dark"><div class="wrap">{section_head(lang,'sea.kicker','sea.h','sea.p',True)}<div class="quad reveal">{sea}</div></div></section>
 <section class="sec sec-sand"><div class="wrap split">
-<div class="split-media solo reveal"><div class="frame frame-arch">{picture('beach-swing', lang, '(min-width:960px) 45vw, 100vw')}</div></div>
+<div class="split-media solo reveal"><div class="frame frame-arch">{picture('isl-farm-path-sunset', lang, '(min-width:960px) 45vw, 100vw')}</div></div>
 <div class="split-text reveal"><h2>{t(lang,'exps.bike.h')}</h2><p>{t(lang,'exps.bike.p')}</p>
 <a class="btn btn-primary" href="{wa_link(t(lang,'form.hello'))}" target="_blank" rel="noopener">{icon('whatsapp')}{t(lang,'cta.wa')}</a></div></div></section>
 {cta_band(lang)}"""
@@ -123,16 +123,17 @@ def island(lang, crumbs):
     lvl = {1: "isl.w.low", 2: "isl.w.low", 3: "isl.w.mid", 4: "isl.w.high"}
     bars = "".join(f'<li class="w{v}"><span class="wbar" aria-hidden="true"></span><span class="wm">{t(lang,f"month.{m}")}</span><span class="sr-only">: {t(lang,lvl[v])}</span></li>' for m, v in enumerate(DATA["weather"], 1))
     see = "".join(f"""<article class="card card-photo reveal"><div class="frame">{picture(ph, lang, '(min-width:960px) 33vw, 100vw')}</div><div class="card-body"><h3>{t(lang,f'isl.see.{k}.t')}</h3><p>{t(lang,f'isl.see.{k}.p')}</p></div></article>"""
-                  for k, ph in (("farm", "island-palm-path"), ("snorkel", "island-manta"), ("bike", "beach-swing")))
+                  for k, ph in (("farm", "isl-farm-road"), ("snorkel", "isl-reef-pufferfish"), ("bike", "isl-village-street")))
     return f"""{page_head(lang,'island','isl.lead',crumbs)}
 <nav class="toc wrap" aria-label="{a(lang,'isl.toc')}"><a href="#getting-here">{t(lang,'isl.get.h')}</a><a href="#customs">{t(lang,'isl.rules.h')}</a><a href="#see">{t(lang,'isl.see.h')}</a><a href="#pack">{t(lang,'isl.pack.h')}</a><a href="#weather">{t(lang,'isl.w.h')}</a><a href="#map">{t(lang,'isl.map.h')}</a></nav>
 <section class="sec sec-tight" id="getting-here"><div class="wrap"><div class="sec-head"><h2>{t(lang,'isl.get.h')}</h2><p class="intro">{t(lang,'isl.get.p')}</p></div>
 <div class="two-col"><div class="card reveal"><span class="why-ic">{icon('boat')}</span><h3>{t(lang,'isl.get.speed.t')}</h3><p>{t(lang,'isl.get.speed.p')}</p></div>
 <div class="card reveal"><span class="why-ic">{icon('wave')}</span><h3>{t(lang,'isl.get.ferry.t')}</h3><p>{t(lang,'isl.get.ferry.p')}</p></div></div>
+<figure class="frame wide-photo reveal">{picture('isl-harbour', lang, '(min-width:1200px) 1140px, 100vw')}<figcaption>{t(lang,'isl.harbour.cap')}</figcaption></figure>
 <p class="note">{icon('clock')}<span>{t(lang,'isl.get.note')} <a class="textlink" href="{wa_link(t(lang,'form.hello'))}" target="_blank" rel="noopener">WhatsApp</a></span></p></div></section>
 <section class="sec sec-sand" id="customs"><div class="wrap split">
 <div class="split-text reveal"><h2>{t(lang,'isl.rules.h')}</h2><ul class="ticks">{rules}</ul></div>
-<div class="split-media solo reveal"><div class="frame frame-arch">{picture('beach-footprints', lang, '(min-width:960px) 45vw, 100vw')}</div></div></div></section>
+<div class="split-media solo reveal"><div class="frame frame-arch">{picture('isl-mosque', lang, '(min-width:960px) 45vw, 100vw')}</div></div></div></section>
 <section class="sec" id="see"><div class="wrap"><div class="sec-head"><h2>{t(lang,'isl.see.h')}</h2></div><div class="cards3">{see}</div></div></section>
 <section class="sec sec-sand"><div class="wrap two-col">
 <div id="pack" class="reveal"><h2>{t(lang,'isl.pack.h')}</h2><ul class="ticks">{pack}</ul></div>
@@ -144,6 +145,17 @@ def island(lang, crumbs):
 {cta_band(lang)}"""
 
 
+def credits(lang):
+    """Attribution for photos used under a Creative Commons licence (required by the licence)."""
+    lic_url = {"CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/", "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/"}
+    rows = "".join(f'<li><b>{escape(PHOTOS[p]["alt"][lang])}</b> · {t(lang,"credits.by")} {escape(PHOTOS[p]["author"])} · '
+                   f'<a href="{PHOTOS[p]["source_url"]}" target="_blank" rel="noopener">Wikimedia Commons</a> · '
+                   f'<a href="{lic_url.get(PHOTOS[p]["license"], "https://creativecommons.org/licenses/")}" target="_blank" rel="noopener">{PHOTOS[p]["license"]}</a></li>'
+                   for p in DATA["gallery_order"] if PHOTOS[p].get("license"))
+    return f"""<section class="sec sec-tight credits" id="credits"><div class="wrap"><h2 class="credits-h">{t(lang,'credits.h')}</h2>
+<p class="small">{t(lang,'credits.p')}</p><ul class="credits-list small">{rows}</ul></div></section>"""
+
+
 def gallery(lang, crumbs):
     cats = [c for c in ["rooms", "garden", "food", "beach", "island", "guests"] if any(PHOTOS[p]["category"] == c for p in DATA["gallery_order"])]
     btns = f'<button type="button" class="chip-btn" aria-pressed="true" data-filter="all">{t(lang,"gal.all")}</button>' + "".join(
@@ -151,7 +163,8 @@ def gallery(lang, crumbs):
     items = "".join(f"""<li class="g-item" data-cat="{PHOTOS[p]['category']}"><a href="{big(p)}" data-lb="gallery" data-caption="{escape(PHOTOS[p]['alt'][lang], quote=True)}">{picture(p, lang, '(min-width:1100px) 25vw, (min-width:640px) 33vw, 50vw')}<span class="sr-only">{t(lang,'gal.open')}</span></a></li>""" for p in DATA["gallery_order"])
     return f"""{page_head(lang,'gallery','gal.lead',crumbs)}
 <section class="sec sec-tight"><div class="wrap"><div class="filters" role="group" aria-label="{a(lang,'gal.filter')}">{btns}</div>
-<ul class="gallery" data-gallery>{items}</ul></div></section>"""
+<ul class="gallery" data-gallery>{items}</ul></div></section>
+{credits(lang)}"""
 
 
 def contact(lang, crumbs):
@@ -189,7 +202,7 @@ def privacy(lang, crumbs):
 
 def notfound(lang, crumbs):
     return f"""<section class="nf"><div class="wrap narrow center">
-<div class="nf-art frame frame-arch">{picture('island-palm-path', lang, '240px', alt='')}</div>
+<div class="nf-art frame frame-arch">{picture('isl-farm-road', lang, '240px', alt='')}</div>
 <p class="kicker">404</p><h1>{t(lang,'404.h1')}</h1><p class="lead">{t(lang,'404.p')}</p>
 <div class="btn-row center"><a class="btn btn-primary" href="{url(lang,'home')}">{t(lang,'404.home')}</a>
 <a class="btn btn-outline" href="{url(lang,'rooms')}">{t(lang,'404.rooms')}</a><a class="btn btn-outline" href="{url(lang,'contact')}">{t(lang,'404.contact')}</a></div>

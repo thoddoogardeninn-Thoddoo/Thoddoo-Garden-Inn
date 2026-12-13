@@ -91,6 +91,70 @@
   "w": 1200,
   "h": 900
  },
+ "isl-blue-boat": {
+  "w": 1920,
+  "h": 1080
+ },
+ "isl-boat-beach": {
+  "w": 1920,
+  "h": 1080
+ },
+ "isl-farm-field": {
+  "w": 1920,
+  "h": 1080
+ },
+ "isl-farm-palms": {
+  "w": 1920,
+  "h": 1658
+ },
+ "isl-farm-path-sunset": {
+  "w": 1920,
+  "h": 1080
+ },
+ "isl-farm-road": {
+  "w": 1920,
+  "h": 1080
+ },
+ "isl-harbour": {
+  "w": 1920,
+  "h": 1272
+ },
+ "isl-hermit-crab": {
+  "w": 1920,
+  "h": 1080
+ },
+ "isl-mosque": {
+  "w": 1920,
+  "h": 1080
+ },
+ "isl-old-boat": {
+  "w": 1920,
+  "h": 1278
+ },
+ "isl-reef-pufferfish": {
+  "w": 1920,
+  "h": 1440
+ },
+ "isl-sunset-clouds": {
+  "w": 1920,
+  "h": 1272
+ },
+ "isl-sunset-sea": {
+  "w": 1920,
+  "h": 1080
+ },
+ "isl-village-street": {
+  "w": 1920,
+  "h": 1080
+ },
+ "isl-wild-beach": {
+  "w": 1920,
+  "h": 1080
+ },
+ "isl-wooden-dhoni": {
+  "w": 1920,
+  "h": 1080
+ },
  "island-fish-school": {
   "w": 1280,
   "h": 719

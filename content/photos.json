@@ -368,6 +368,198 @@
     "en": "Aerial view of a white beach and turquoise lagoon on Thoddoo",
     "ru": "Вид сверху на белый пляж и бирюзовую лагуну Тоддоо"
    }
+  },
+  {
+   "id": "isl-old-boat",
+   "category": "island",
+   "alt": {
+    "en": "A traditional wooden boat resting in turquoise water off Thoddoo",
+    "ru": "Традиционная деревянная лодка в бирюзовой воде у Тоддоо"
+   },
+   "source": "Wikimedia Commons: Lonely old boat at Thoddoo island, Maldives.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Lonely_old_boat_at_Thoddoo_island,_Maldives.jpg",
+   "author": "Alessandro Caproni",
+   "license": "CC BY 2.0"
+  },
+  {
+   "id": "isl-farm-path-sunset",
+   "category": "island",
+   "alt": {
+    "en": "A sandy path between farm fields and palm trees on Thoddoo",
+    "ru": "Песчаная тропа между фермерскими полями и пальмами на Тоддоо"
+   },
+   "source": "Wikimedia Commons: Maldives, Thoddoo - panoramio (11).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Maldives,_Thoddoo_-_panoramio_(11).jpg",
+   "author": "Alx R",
+   "license": "CC BY 3.0"
+  },
+  {
+   "id": "isl-farm-road",
+   "category": "island",
+   "alt": {
+    "en": "A straight farm road lined with palms across Thoddoo island",
+    "ru": "Прямая дорога через фермы, обрамлённая пальмами, на острове Тоддоо"
+   },
+   "source": "Wikimedia Commons: Maldives, Thoddoo - panoramio (17).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Maldives,_Thoddoo_-_panoramio_(17).jpg",
+   "author": "Alx R",
+   "license": "CC BY 3.0"
+  },
+  {
+   "id": "isl-sunset-clouds",
+   "category": "island",
+   "alt": {
+    "en": "Sunset clouds over the ocean seen from Thoddoo",
+    "ru": "Закатные облака над океаном у Тоддоо"
+   },
+   "source": "Wikimedia Commons: Maldives, Thoddoo - panoramio (19).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Maldives,_Thoddoo_-_panoramio_(19).jpg",
+   "author": "Alx R",
+   "license": "CC BY 3.0"
+  },
+  {
+   "id": "isl-sunset-sea",
+   "category": "island",
+   "alt": {
+    "en": "A calm evening sea at sunset on Thoddoo",
+    "ru": "Спокойное вечернее море на закате у Тоддоо"
+   },
+   "source": "Wikimedia Commons: Maldives, Thoddoo - panoramio (30).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Maldives,_Thoddoo_-_panoramio_(30).jpg",
+   "author": "Alx R",
+   "license": "CC BY 3.0"
+  },
+  {
+   "id": "isl-farm-palms",
+   "category": "island",
+   "alt": {
+    "en": "Young crops growing among coconut palms on a Thoddoo farm",
+    "ru": "Молодые посадки среди кокосовых пальм на ферме Тоддоо"
+   },
+   "source": "Wikimedia Commons: Maldives, Thoddoo - panoramio (32).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Maldives,_Thoddoo_-_panoramio_(32).jpg",
+   "author": "Alx R",
+   "license": "CC BY 3.0"
+  },
+  {
+   "id": "isl-farm-field",
+   "category": "island",
+   "alt": {
+    "en": "Rows of crops on one of Thoddoo's farms",
+    "ru": "Ряды посадок на одной из ферм Тоддоо"
+   },
+   "source": "Wikimedia Commons: Maldives, Thoddoo - panoramio (35).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Maldives,_Thoddoo_-_panoramio_(35).jpg",
+   "author": "Alx R",
+   "license": "CC BY 3.0"
+  },
+  {
+   "id": "isl-blue-boat",
+   "category": "beach",
+   "alt": {
+    "en": "A small blue boat moored in clear turquoise water at Thoddoo",
+    "ru": "Маленькая синяя лодка в прозрачной бирюзовой воде у Тоддоо"
+   },
+   "source": "Wikimedia Commons: Maldives, Thoddoo - panoramio (40).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Maldives,_Thoddoo_-_panoramio_(40).jpg",
+   "author": "Alx R",
+   "license": "CC BY 3.0"
+  },
+  {
+   "id": "isl-boat-beach",
+   "category": "beach",
+   "alt": {
+    "en": "A local boat at the edge of a white-sand beach on Thoddoo",
+    "ru": "Местная лодка у белого песчаного пляжа на Тоддоо"
+   },
+   "source": "Wikimedia Commons: Maldives, Thoddoo - panoramio (42).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Maldives,_Thoddoo_-_panoramio_(42).jpg",
+   "author": "Alx R",
+   "license": "CC BY 3.0"
+  },
+  {
+   "id": "isl-village-street",
+   "category": "island",
+   "alt": {
+    "en": "A quiet sandy street in Thoddoo village with parked scooters",
+    "ru": "Тихая песчаная улица деревни Тоддоо с мотороллерами"
+   },
+   "source": "Wikimedia Commons: Maldives, Thoddoo - panoramio (46).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Maldives,_Thoddoo_-_panoramio_(46).jpg",
+   "author": "Alx R",
+   "license": "CC BY 3.0"
+  },
+  {
+   "id": "isl-wooden-dhoni",
+   "category": "beach",
+   "alt": {
+    "en": "An old wooden boat floating in the lagoon at Thoddoo",
+    "ru": "Старая деревянная лодка в лагуне Тоддоо"
+   },
+   "source": "Wikimedia Commons: Maldives, Thoddoo - panoramio (58).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Maldives,_Thoddoo_-_panoramio_(58).jpg",
+   "author": "Alx R",
+   "license": "CC BY 3.0"
+  },
+  {
+   "id": "isl-reef-pufferfish",
+   "category": "island",
+   "alt": {
+    "en": "A pufferfish on the coral reef while snorkelling at Thoddoo",
+    "ru": "Рыба-фугу на коралловом рифе во время снорклинга у Тоддоо"
+   },
+   "source": "Wikimedia Commons: Maldives, Thoddoo - panoramio (62).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Maldives,_Thoddoo_-_panoramio_(62).jpg",
+   "author": "Alx R",
+   "license": "CC BY 3.0"
+  },
+  {
+   "id": "isl-harbour",
+   "category": "island",
+   "alt": {
+    "en": "Thoddoo harbour with speedboats tied up along the jetty",
+    "ru": "Гавань Тоддоо со скоростными катерами у причала"
+   },
+   "source": "Wikimedia Commons: Maldives, Thoddoo - panoramio (68).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Maldives,_Thoddoo_-_panoramio_(68).jpg",
+   "author": "Alx R",
+   "license": "CC BY 3.0"
+  },
+  {
+   "id": "isl-mosque",
+   "category": "island",
+   "alt": {
+    "en": "A mosque with golden domes in Thoddoo village",
+    "ru": "Мечеть с золотыми куполами в деревне Тоддоо"
+   },
+   "source": "Wikimedia Commons: Maldives, Thoddoo - panoramio (83).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Maldives,_Thoddoo_-_panoramio_(83).jpg",
+   "author": "Alx R",
+   "license": "CC BY 3.0"
+  },
+  {
+   "id": "isl-wild-beach",
+   "category": "beach",
+   "alt": {
+    "en": "A quiet natural beach with green bushes on Thoddoo",
+    "ru": "Тихий дикий пляж с зелёными кустами на Тоддоо"
+   },
+   "source": "Wikimedia Commons: Thoddoo, Maldives - panoramio (13).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Thoddoo,_Maldives_-_panoramio_(13).jpg",
+   "author": "Alx R",
+   "license": "CC BY 3.0"
+  },
+  {
+   "id": "isl-hermit-crab",
+   "category": "beach",
+   "alt": {
+    "en": "A hermit crab on the white sand of Thoddoo",
+    "ru": "Рак-отшельник на белом песке Тоддоо"
+   },
+   "source": "Wikimedia Commons: Thoddoo, Maldives - panoramio (14).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Thoddoo,_Maldives_-_panoramio_(14).jpg",
+   "author": "Alx R",
+   "license": "CC BY 3.0"
   }
  ]
 }
