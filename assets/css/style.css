@@ -937,11 +937,6 @@ img[src*="beach-sandbank-walk"]{object-position:50% 55%}
 /* whole photo visible in its frame: sharp photo on top of a soft blurred copy */
 .rs-item a,.g-item a{position:relative;overflow:hidden;background:var(--sand2)}
 .rs-item picture,.g-item picture{display:block}
-.rs-item a>picture:first-child,.g-item a>picture:first-child{position:absolute;inset:0}
-img.fit-bg{position:absolute;inset:-8%;width:116%!important;height:116%!important;object-fit:cover;filter:blur(22px) saturate(1.1) brightness(.92);transform:none!important}
-img.fit-img{position:relative;z-index:1;object-fit:contain!important;background:transparent}
-.rs-item img.fit-img{aspect-ratio:4/3;width:100%}
-.g-item a:hover img.fit-img{transform:scale(1.02)}
 /* home rooms teaser: fact tiles + two clear actions */
 .facts-tiles{gap:12px;border-top:0;margin:26px 0 30px}
 .facts-tiles li{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.55);padding:14px 14px;gap:12px;line-height:1.35}
@@ -974,11 +969,6 @@ img.fit-img{position:relative;z-index:1;object-fit:contain!important;background:
 .popup-perks svg{flex:none;width:20px;height:20px;margin-top:1px;padding:3px;border-radius:50%;background:#e3efe6;color:#1f6b45}
 @media (max-width:380px){.popup-card{padding:36px 20px 22px}.popup h2{font-size:1.7rem}}
 /* framed photos everywhere: whole photo, soft blurred backdrop */
-.fitbox{position:relative;overflow:hidden;background:var(--sand2)}
-.fitbox>picture{display:block}
-.fitbox>picture:first-child{position:absolute;inset:0;z-index:0}
-.fitbox img.fit-img{position:relative;z-index:1;object-fit:contain!important;object-position:50% 50%!important}
-.fitbox img.fit-bg{object-position:50% 50%!important}
 /* home photo strip: even 4:3 frames, whole photo visible */
 .strip li{flex:0 0 78vw;max-width:420px;margin-top:0!important;align-self:stretch}
 .strip li .frame{border-radius:14px;margin:0}

@@ -63,7 +63,7 @@ def rooms(lang, crumbs):
     cards = []
     for r in DATA["rooms"]:
         n = len(r["photos"])
-        slides = "".join(f"""<li class="rs-item"><a href="{big(p)}" data-lb="room-{r['id']}" data-caption="{escape(PHOTOS[p]['alt'][lang], quote=True)}" aria-label="{a(lang,'room.photo.open',n=i+1,total=n)}">{picture(p, lang, '120px', cls='fit-bg', alt='')}{picture(p, lang, '(min-width:960px) 55vw, 92vw', cls='fit-img')}</a></li>""" for i, p in enumerate(r["photos"]))
+        slides = "".join(f"""<li class="rs-item"><a href="{big(p)}" data-lb="room-{r['id']}" data-caption="{escape(PHOTOS[p]['alt'][lang], quote=True)}" aria-label="{a(lang,'room.photo.open',n=i+1,total=n)}">{picture(p, lang, '(min-width:960px) 55vw, 92vw')}</a></li>""" for i, p in enumerate(r["photos"]))
         am = "".join(f'<li>{icon(ic)}<span>{t(lang,k)}</span></li>' for ic, k in r["amenities"])
         size = t(lang, "room.size.v")
         if not size: MISSING.add("Room size in m2 (i18n: room.size.v)")
@@ -170,7 +170,7 @@ def gallery(lang, crumbs):
     cats = [c for c in ["rooms", "garden", "food", "beach", "island", "guests"] if any(PHOTOS[p]["category"] == c for p in DATA["gallery_order"])]
     btns = f'<button type="button" class="chip-btn" aria-pressed="true" data-filter="all">{t(lang,"gal.all")}</button>' + "".join(
         f'<button type="button" class="chip-btn" aria-pressed="false" data-filter="{c}">{t(lang,"gal."+c)}</button>' for c in cats)
-    items = "".join(f"""<li class="g-item" data-cat="{PHOTOS[p]['category']}"><a href="{big(p)}" data-lb="gallery" data-caption="{escape(PHOTOS[p]['alt'][lang], quote=True)}">{picture(p, lang, '120px', cls='fit-bg', alt='')}{picture(p, lang, '(min-width:1100px) 25vw, (min-width:640px) 33vw, 50vw', cls='fit-img')}<span class="sr-only">{t(lang,'gal.open')}</span></a></li>""" for p in DATA["gallery_order"])
+    items = "".join(f"""<li class="g-item" data-cat="{PHOTOS[p]['category']}"><a href="{big(p)}" data-lb="gallery" data-caption="{escape(PHOTOS[p]['alt'][lang], quote=True)}">{picture(p, lang, '(min-width:1100px) 25vw, (min-width:640px) 33vw, 50vw')}<span class="sr-only">{t(lang,'gal.open')}</span></a></li>""" for p in DATA["gallery_order"])
     return f"""{page_head(lang,'gallery','gal.lead',crumbs)}
 <section class="sec sec-tight"><div class="wrap"><div class="filters" role="group" aria-label="{a(lang,'gal.filter')}">{btns}</div>
 <ul class="gallery" data-gallery>{items}</ul></div></section>"""

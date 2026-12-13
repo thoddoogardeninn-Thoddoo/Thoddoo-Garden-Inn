@@ -39,7 +39,7 @@ def fitframes(html):
 
 def write(rel, text):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
-    open(p, "w", encoding="utf-8").write(fitframes(text) if rel.endswith(".html") else text)
+    open(p, "w", encoding="utf-8").write(text)
 
 # check translations are complete
 en, ru = TR["en"], TR["ru"]
