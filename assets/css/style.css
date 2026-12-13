@@ -475,7 +475,7 @@ body.no-scroll{overflow:hidden}
 .ft-contact .i{color:var(--brass-d)}
 .ft-contact a{text-decoration:none;color:var(--ink)}
 .ft-contact a:hover{color:var(--brass-d)}
-.social{display:flex;gap:10px;margin:20px 0 14px}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 14px;max-width:100%}
 .social a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);color:var(--on-dark);transition:background .25s,color .25s,border-color .25s}
 .social a:hover{background:var(--on-dark);color:var(--forest)}
 .social-dark a{border-color:var(--line);color:var(--ink)}
@@ -595,3 +595,62 @@ body.no-scroll{overflow:hidden}
 .hdr-book{white-space:nowrap}
 .hdr-book{min-height:44px;padding-block:0}
 .cta-bg img{object-position:40% 50%}
+
+/* ===== Brand colours for messaging & social ===== */
+:root{--wa:#25D366;--wa-d:#128C4A}
+.i-whatsapp{color:var(--wa)}
+.btn-light .i-whatsapp,.btn-outline .i-whatsapp,.contact-list .i-whatsapp{color:var(--wa-d)}
+.i-viber{color:#7360F2}
+.social a{border:0;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);transition:transform .25s var(--ease),filter .25s}
+.social a:hover{transform:translateY(-2px);filter:brightness(1.08);background:var(--bgc);color:#fff}
+.social a .i{color:inherit;width:20px;height:20px}
+.social .s-instagram{--bgc:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);background:var(--bgc)}
+.social .s-facebook{--bgc:#1877F2;background:#1877F2}
+.social .s-tiktok{--bgc:#010101;background:#010101;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.social .s-youtube{--bgc:#FF0000;background:#FF0000}
+.social .s-tripadvisor{--bgc:#34E0A1;background:#34E0A1;color:#00271a}
+.social .s-tripadvisor:hover{color:#00271a}
+.social .s-whatsapp{--bgc:#25D366;background:#25D366}
+.social .s-viber{--bgc:#7360F2;background:#7360F2}
+.social-dark a{border:0}
+/* phone bottom bar: real WhatsApp green */
+.mbar-wa{background:var(--wa);border:0;color:#06301a}
+.mbar-wa .i-whatsapp{color:#06301a}
+.mbar-wa:hover{background:#20bd5a;color:#06301a}
+.menu-foot .btn-wa .i-whatsapp{color:var(--wa)}
+
+/* ===== Photo frames: soft rounded corners, shapes that suit each photo ===== */
+:root{--rp:18px}
+.frame,.frame-arch,.trio .frame:first-child,.ph-banner,.ph-banner img{border-radius:var(--rp)}
+@media (min-width:1080px){.trips>.trip:nth-child(3n+2) .frame{border-radius:var(--rp)}}
+@media (min-width:860px){.trio .frame:first-child{border-radius:var(--rp)}}
+@media (min-width:960px){.hero-media{border-radius:var(--rp)}}
+/* big feature photos show the whole picture (no cropping) */
+.split-media .frame-arch img{aspect-ratio:auto;height:auto}
+.split-media .frame-small{border-radius:14px}
+.split-media .frame-small img{aspect-ratio:4/3}
+/* cards and grids: calm, consistent shapes */
+.trip .frame img,.card-photo .frame img{aspect-ratio:4/3}
+.quad img{aspect-ratio:1/1}
+@media (min-width:860px){.quad img{aspect-ratio:1/1}.trio img{aspect-ratio:4/3}}
+.trio img{aspect-ratio:4/3}
+/* focal points so the subject stays in view */
+img[src*="beach-dinner-setup"]{object-position:50% 62%}
+img[src*="island-palm-path"]{object-position:50% 70%}
+img[src*="island-heron"]{object-position:50% 55%}
+img[src*="beach-swing"]{object-position:50% 60%}
+img[src*="island-turtle"]{object-position:50% 40%}
+img[src*="garden-terrace-umbrella"]{object-position:50% 62%}
+img[src*="island-fishing-catch"]{object-position:45% 55%}
+img[src*="beach-aerial"]{object-position:40% 50%}
+img[src*="garden-hibiscus"]{object-position:35% 50%}
+img[src*="beach-hermit-crab"]{object-position:50% 70%}
+img[src*="island-manta"]{object-position:45% 45%}
+.social .s-instagram{--bgc:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);background:var(--bgc)}
+.site-footer .i-whatsapp{color:var(--wa)}
+.site-footer .i-viber{color:#a397ff}
+.social{gap:8px}
+.social a{width:42px;height:42px}
+.social a .i{width:19px;height:19px}
+.strip li{border-radius:14px}
+@media (min-width:960px){.hero-inset{border-radius:14px}}

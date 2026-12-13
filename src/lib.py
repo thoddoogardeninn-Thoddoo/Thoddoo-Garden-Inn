@@ -36,7 +36,7 @@ def url(lang, page, absolute=False):
     path = ("/ru/" if lang == "ru" else "/") + PAGES[page][0]
     return BASE + path if absolute else path
 def icon(name, cls=""):
-    return f'<svg class="i {cls}" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-{name}"/></svg>'
+    return f'<svg class="i i-{name} {cls}" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-{name}"/></svg>'
 def wa_link(text=""):
     num = re.sub(r"\D", "", S["whatsapp"])
     if not num: MISSING.add("WhatsApp number (site.json: whatsapp)")

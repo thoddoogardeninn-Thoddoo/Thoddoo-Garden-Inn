@@ -52,7 +52,7 @@ def hotel_ld(lang):
     am = ["Free WiFi", "Free private parking", "Air conditioning", "Restaurant", "Breakfast", "Garden", "Terrace",
           "24-hour front desk", "Airport shuttle", "Room service", "Family rooms", "Non-smoking rooms", "Shared kitchen",
           "Bicycle rental", "Snorkelling", "Daily housekeeping", "Laundry"]
-    same = [S[k] for k in ("instagram", "facebook", "booking_url") if S[k].strip()]
+    same = [S[k] for k in ("instagram", "facebook", "tiktok", "youtube", "tripadvisor", "booking_url") if S.get(k, "").strip()]
     d = {"@context": "https://schema.org", "@type": "Hotel", "@id": BASE + "/#hotel", "name": S["name"],
          "description": t(lang, "site.tagline"), "url": url(lang, "home", True), "inLanguage": lang,
          "logo": BASE + "/assets/icons/icon-512.png", "image": [BASE + "/assets/img/og-default.jpg"],
@@ -122,15 +122,22 @@ def header(lang, page):
 </div>"""
 
 # ---------------------------------------------------------------- footer & overlays
+NEWTAB = ' target="_blank" rel="noopener"'
+
+def viber_link():
+    num = re.sub(r"\D", "", S.get("viber", ""))
+    return f"viber://chat?number=%2B{num}" if num else ""
+
 def social_links(lang, cls="social"):
     items = []
-    if S["instagram"].strip(): items.append((S["instagram"].strip(), "instagram", "Instagram"))
-    else: MISSING.add("Instagram link (site.json: instagram)")
-    if S["facebook"].strip(): items.append((S["facebook"].strip(), "facebook", "Facebook"))
-    else: MISSING.add("Facebook link (site.json: facebook)")
-    items.append((wa_link(t(lang, "form.hello")), "whatsapp", "WhatsApp"))
+    for key, name in (("instagram", "Instagram"), ("facebook", "Facebook"), ("tiktok", "TikTok"), ("youtube", "YouTube"), ("tripadvisor", "Tripadvisor")):
+        if S.get(key, "").strip(): items.append((S[key].strip(), key, name, True))
+        else: MISSING.add(f"{name} link (site.json: {key})")
+    items.append((wa_link(t(lang, "form.hello")), "whatsapp", "WhatsApp", True))
+    if viber_link(): items.append((viber_link(), "viber", "Viber", False))
+    else: MISSING.add("Viber number (site.json: viber)")
     return f'<ul class="{cls}">' + "".join(
-        f'<li><a href="{escape(h, quote=True)}" target="_blank" rel="noopener" aria-label="{n}">{icon(i)}</a></li>' for h, i, n in items) + "</ul>"
+        f'<li><a class="s-{i}" href="{escape(h, quote=True)}"{NEWTAB if ext else ""} aria-label="{n}">{icon(i)}</a></li>' for h, i, n, ext in items) + "</ul>"
 
 def contact_lines(lang):
     out = []
@@ -141,6 +148,7 @@ def contact_lines(lang):
         out.append(f'<li>{icon("mail")}<a href="mailto:{escape(S["email"].strip())}">{escape(S["email"].strip())}</a></li>')
     else: MISSING.add("Email address (site.json: email)")
     out.append(f'<li>{icon("whatsapp")}<a href="{wa_link(t(lang,"form.hello"))}" target="_blank" rel="noopener">{t(lang,"contact.wa")}</a></li>')
+    if viber_link(): out.append(f'<li>{icon("viber")}<a href="{viber_link()}">{t(lang,"contact.viber")}</a></li>')
     out.append(f'<li>{icon("pin")}<span>{t(lang,"footer.address")}</span></li>')
     return "".join(out)
 
