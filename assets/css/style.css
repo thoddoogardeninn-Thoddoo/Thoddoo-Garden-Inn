@@ -983,3 +983,7 @@ img[src*="beach-sandbank-walk"]{object-position:50% 55%}
 .score-hi{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px}
 .hi-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(214,190,140,.45);color:#f3ead8;font-size:.82rem;letter-spacing:.02em}
 .hi-chip svg{width:16px;height:16px;color:#d8bd85}
+/* book-direct band: let the photo breathe; a soft centred shade keeps the text readable */
+.cta-bg::after{background:radial-gradient(ellipse 70% 62% at 50% 50%,rgba(16,30,24,.58),rgba(16,30,24,.22) 100%)}
+.cta-band h2,.cta-band p,.cta-band .kicker{text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.cta-bg img{object-position:50% 50%}

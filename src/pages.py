@@ -56,7 +56,7 @@ def home(lang, crumbs):
 <div class="split-text reveal">{section_head(lang,'home.find.kicker','home.find.h2')}<p>{t(lang,'home.find.p')}</p><p class="addr">{icon('pin')}<span>{t(lang,'footer.address')}</span></p></div>
 <div class="reveal">{map_block(lang)}</div></div></section>
 <section class="sec"><div class="wrap narrow">{section_head(lang,'faq.kicker','faq.h2',None,True)}{faq(lang)}</div></section>
-{cta_band(lang)}"""
+{cta_band(lang, 'beach-aerial-palms')}"""
 
 
 def rooms(lang, crumbs):
@@ -105,7 +105,7 @@ def dining(lang, crumbs):
 <div class="card reveal"><span class="why-ic">{icon('heart')}</span><h2>{t(lang,'dining.diet.h')}</h2><p>{t(lang,'dining.diet.p')}</p>
 <a class="btn btn-outline btn-sm" href="{wa_link(t(lang,'dining.wa'))}" target="_blank" rel="noopener">{icon('whatsapp')}{t(lang,'dining.cta')}</a></div>
 <div class="card reveal"><span class="why-ic">{icon('coffee')}</span><h2>{t(lang,'dining.kitchen.h')}</h2><p>{t(lang,'dining.kitchen.p')}</p></div></div></section>
-{cta_band(lang)}"""
+{cta_band(lang, 'beach-two-palms-reef')}"""
 
 
 def experiences(lang, crumbs):
@@ -119,7 +119,7 @@ def experiences(lang, crumbs):
 <div class="split-media solo reveal"><div class="frame frame-arch">{picture('beach-palm-walk', lang, '(min-width:960px) 45vw, 100vw')}</div></div>
 <div class="split-text reveal"><h2>{t(lang,'exps.bike.h')}</h2><p>{t(lang,'exps.bike.p')}</p>
 <a class="btn btn-primary" href="{wa_link(t(lang,'form.hello'))}" target="_blank" rel="noopener">{icon('whatsapp')}{t(lang,'cta.wa')}</a></div></div></section>
-{cta_band(lang)}"""
+{cta_band(lang, 'beach-two-palms-reef')}"""
 
 
 def island(lang, crumbs):
@@ -152,7 +152,7 @@ def island(lang, crumbs):
 <p class="wlegend"><span class="lg w1"></span>{t(lang,'isl.w.low')} <span class="lg w3"></span>{t(lang,'isl.w.mid')} <span class="lg w4"></span>{t(lang,'isl.w.high')}</p>
 <p class="small">{t(lang,'isl.w.src')}</p></figure></div></div></section>
 <section class="sec" id="map"><div class="wrap"><div class="sec-head"><h2>{t(lang,'isl.map.h')}</h2></div>{map_block(lang)}</div></section>
-{cta_band(lang)}"""
+{cta_band(lang, 'beach-two-palms-reef')}"""
 
 
 def credits(lang):
