@@ -55,7 +55,7 @@ def head(lang, page, title, desc, crumbs):
     robots = '<meta name="robots" content="noindex">' if page == "404" else '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">\n'
     geo = (f'<meta name="geo.region" content="MV-02"><meta name="geo.placename" content="Thoddoo, Alif Alif Atoll, Maldives">'
            f'<meta name="geo.position" content="{S["latitude"]};{S["longitude"]}"><meta name="ICBM" content="{S["latitude"]}, {S["longitude"]}">')
-    return f"""<meta charset="utf-8">
+    return f"""<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc, quote=True)}">
