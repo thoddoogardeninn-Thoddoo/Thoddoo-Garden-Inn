@@ -176,7 +176,8 @@
   function buildMessage() {
     var f = form.elements, lines = [T('form.hello'), T('form.wa.intro'), ''];
     var n = nightsBetween(f['in'].value, f.out.value);
-    if (f.name.value.trim()) lines.push(T('form.wa.name') + ': ' + f.name.value.trim());
+    var who = ((f.title ? f.title.value : '') + ' ' + f.name.value.trim()).trim();
+    if (f.name.value.trim()) lines.push(T('form.wa.name') + ': ' + who);
     if (f.country && f.country.value.trim()) lines.push(T('form.wa.country') + ': ' + f.country.value.trim());
     if (n >= 1) lines.push(T('form.wa.dates') + ': ' + pretty(f['in'].value) + ' → ' + pretty(f.out.value) + ' (' + (n === 1 ? T('form.wa.nights.one') : T('form.wa.nights.n', n)) + ')');
     var ad = +f.adults.value, ch = +f.children.value;

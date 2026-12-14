@@ -188,7 +188,7 @@ def contact(lang, crumbs):
 <section class="sec sec-tight"><div class="wrap contact-grid">
 <form class="enquiry card" id="enquiry" novalidate data-enquiry>
 <h2>{t(lang,'form.h')}</h2>
-<div class="field"><label for="f-name">{t(lang,'form.name')}</label><input id="f-name" name="name" autocomplete="name"></div>
+<div class="field"><label for="f-name">{t(lang,'form.name')}</label><div class="name-row"><select id="f-title" name="title" autocomplete="honorific-prefix" aria-label="{a(lang,'form.title')}"><option value="">{t(lang,'form.title.ph')}</option>{''.join(f'<option>{x}</option>' for x in t(lang,'form.titles').split('|'))}</select><input id="f-name" name="name" autocomplete="name"></div></div>
 <div class="field"><label for="f-country">{t(lang,'form.country')}</label><select id="f-country" name="country" autocomplete="country" data-country><option value="">{t(lang,'form.country.ph')}</option>{COUNTRY_OPTS[lang]}</select></div>
 {date_fields(lang, 'f', 'form.checkin', 'form.checkout')}
 <div class="row2">{stepper(lang,'f-adults', 'adults', t(lang,'form.adults'), 1, 15, 1)}{stepper(lang,'f-children', 'children', t(lang,'form.children'), 0, 8, 0)}</div>

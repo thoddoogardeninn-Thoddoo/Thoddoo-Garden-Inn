@@ -162,7 +162,7 @@
  "cookie.more": "Privacy policy",
  "cookie.label": "Cookie notice",
  "popup.title": "Book direct, pay less",
- "popup.text": "Booking with us directly costs less than on booking sites: no middleman commission, just our best rate.",
+ "popup.text": "Booking with us directly costs less than on booking sites.",
  "popup.offer": "Direct booking offer: {offer}",
  "popup.cta": "Get my direct rate",
  "popup.close": "No thanks",
@@ -449,5 +449,8 @@
  "home.find.p": "In the village, a short walk from the harbour, shops and cafés, and about {walk} minutes on foot from the bikini beach.",
  "score.loc": "Location rated {x} by guests",
  "score.wifi.l": "Free WiFi",
- "map.rating": "Rated {x} on Google Maps · {n} reviews"
+ "map.rating": "Rated {x} on Google Maps · {n} reviews",
+ "form.title": "Title",
+ "form.title.ph": "Title",
+ "form.titles": "Mr|Mrs|Ms|Miss|Dr"
 }

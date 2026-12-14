@@ -1106,3 +1106,17 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .brand:hover .bt-name{color:var(--forest)}
 @media (max-width:379px){.brand{gap:8px}.brand-text{padding-left:8px}}
 .brand .brand-mark img{filter:none}
+/* "Book direct" band: text and both buttons always clearly readable */
+.cta-bg img{filter:none}
+.cta-bg::after{background:radial-gradient(ellipse 72% 78% at 50% 50%,rgba(var(--veil),.78) 0%,rgba(var(--veil),.6) 55%,rgba(var(--veil),.42) 100%)}
+.cta-band h2{font-weight:500;text-shadow:0 2px 6px rgba(0,0,0,.3),0 4px 26px rgba(0,0,0,.4)}
+.cta-band p{color:#fff;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.5),0 2px 14px rgba(0,0,0,.4)}
+.cta-band .kicker{color:var(--brass-l);font-weight:700}
+.cta-band .btn-line-light{--bg:var(--forest);--fg:#fff;--bd:rgba(255,255,255,.85);font-weight:700;box-shadow:0 8px 24px -10px rgba(0,0,0,.5)}
+.cta-band .btn-line-light:hover{--bg:#fff;--bd:#fff;color:var(--forest)}
+.cta-band .btn-light{font-weight:700;box-shadow:0 8px 24px -10px rgba(0,0,0,.5)}
+/* page banners: original photo files, gentle brightness only, taller on desktop so less of each photo is cropped */
+.ph-bg img{filter:brightness(1.05)}
+@media (min-width:960px){.page-head.has-banner{min-height:clamp(480px,72vh,760px)}}
+.name-row{display:grid;grid-template-columns:minmax(92px,auto) 1fr;gap:10px}
+.name-row select{min-width:0}

@@ -6,8 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, OUT = os.path.join(ROOT, "assets", "photos"), os.path.join(ROOT, "assets", "img")
 WIDTHS = (480, 960, 1280)
 # full-width photos (page banners, "Book direct" bands, desktop hero): also made 1920 wide, upscaled carefully
-WIDE = {"garden-veranda", "garden-terrace-umbrella", "island-jetski-aerial", "island-palm-avenue", "beach-two-palms-reef",
-        "garden-entrance", "beach-aerial-palms", "room-enjoy", "room-hearts", "beach-aerial", "garden-entrance-night", "room-welcome"}
+WIDE = set()   # no enlarged copies: upscaled banners looked harsh on big screens
 def sharpen(img, scale):
     """Restore crispness lost in resizing: stronger after an upscale, gentle after a downscale."""
     if scale > 1.02: return img.filter(ImageFilter.UnsharpMask(radius=1.6, percent=85, threshold=2))
