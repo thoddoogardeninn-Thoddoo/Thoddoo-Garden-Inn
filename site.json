@@ -1,7 +1,7 @@
 {
   "_help": "Owner settings. Leave a value empty and it is hidden on the site. whatsapp/viber/phone: full international number, e.g. +960 7xx xxxx. Social: full https:// profile links. Then run: python3 build.py",
   "name": "Thoddoo Garden Inn",
-  "domain": "",
+  "domain": "thoddoogardeninn.com",
   "github_pages_url": "https://thoddoogardeninn-thoddoo.github.io",
   "base_path": "/Thoddoo-Garden-Inn",
   "whatsapp": "+960 722 4888",
