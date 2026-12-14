@@ -1048,3 +1048,61 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .sec-sand .card,.card,.transfer,.why-item,.wchart{background:var(--paper)}
 .card,.transfer,.why-item{box-shadow:0 1px 2px rgba(21,32,27,.04),0 12px 32px -24px rgba(21,32,27,.28)}
 .site-header{background:rgba(252,251,248,.96)}
+/* bright, crisp banner photos: light veil, no zoom (scaling softens the photo) */
+.ph-bg img,.hero-poster{animation:none!important;transform:none}
+.ph-bg img,.cta-bg img{filter:brightness(1.07) contrast(1.05) saturate(1.06)}
+.ph-veil{background:
+  radial-gradient(ellipse 62% 58% at 50% 58%,rgba(var(--veil),.42),rgba(var(--veil),0) 72%),
+  linear-gradient(180deg,rgba(var(--veil),.18) 0%,rgba(var(--veil),.08) 40%,rgba(var(--veil),.42) 100%)}
+.page-head.has-banner h1{text-shadow:0 2px 20px rgba(0,0,0,.38)}
+.page-head.has-banner .lead{text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.cta-bg::after{background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(var(--veil),.45),rgba(var(--veil),.12) 100%)}
+.hero-shade{background:linear-gradient(180deg,rgba(var(--veil),.12) 0%,rgba(var(--veil),.04) 35%,rgba(var(--veil),.6) 100%)}
+.ph-veil{background:
+  radial-gradient(ellipse 52% 50% at 50% 60%,rgba(var(--veil),.58),rgba(var(--veil),.25) 60%,rgba(var(--veil),0) 85%),
+  linear-gradient(180deg,rgba(var(--veil),.2) 0%,rgba(var(--veil),.05) 40%,rgba(var(--veil),.35) 100%)}
+.page-head.has-banner .crumbs ol{background:rgba(var(--veil),.55);border-color:rgba(255,255,255,.35)}
+.page-head.has-banner .lead{font-weight:500;color:#fff}
+/* banner text: bolder and clearer over the photo */
+.page-head.has-banner h1{font-weight:500;letter-spacing:-.005em;text-shadow:0 2px 6px rgba(0,0,0,.28),0 4px 28px rgba(0,0,0,.42)}
+.page-head.has-banner .lead{font-weight:600;font-size:clamp(1rem,1.3vw,1.14rem);line-height:1.6;letter-spacing:.005em;text-shadow:0 1px 3px rgba(0,0,0,.45),0 2px 14px rgba(0,0,0,.45)}
+.page-head.has-banner .crumbs ol{font-weight:700;font-size:.72rem;padding:9px 20px;background:rgba(var(--veil),.72);border-color:rgba(255,255,255,.4)}
+.page-head.has-banner .crumbs a{color:var(--brass-l)}
+.page-head.has-banner .ph-rule{height:2px}
+/* brand name set like the client's logo: bold capitals, right-aligned stack, spaced MALDIVES */
+.brand-text{align-items:flex-end;text-align:right;border-left:0;padding-left:2px;color:#1d1d1d}
+.bt-top{font:800 .84rem/1 var(--sans);letter-spacing:.015em;padding-left:0;margin:0;color:inherit}
+.bt-name{font:800 1.3rem/1 var(--sans);letter-spacing:-.005em;text-transform:uppercase;margin:3px 0 5px;color:inherit}
+.bt-name em{font-style:normal;font-weight:800;color:inherit}
+.bt-sub{display:block;font:700 .56rem/1 var(--sans);letter-spacing:.46em;margin-right:-.46em;padding-left:0;color:inherit}
+.bt-sub::before,.bt-sub::after{display:none}
+.menu .brand-text,.site-footer .brand-text,.menu .bt-top,.site-footer .bt-top,.menu .bt-name em,.site-footer .bt-name em,.menu .bt-sub,.site-footer .bt-sub{color:#fff}
+@media (max-width:379px){.bt-top{font-size:.72rem}.bt-name{font-size:1.08rem}.bt-sub{font-size:.48rem;letter-spacing:.4em;margin-right:-.4em}}
+/* lighter, more compact brand block */
+.brand{gap:9px}
+.brand .brand-mark img,.brand img{height:44px}
+.brand-text{color:#262626}
+.bt-top{font-weight:700;font-size:.7rem;letter-spacing:.03em}
+.bt-name{font-weight:700;font-size:1.08rem;letter-spacing:0;margin:2px 0 4px}
+.bt-name em{font-weight:700}
+.bt-sub{font-weight:600;font-size:.47rem;letter-spacing:.42em;margin-right:-.42em}
+.menu .brand img,.site-footer .brand img{height:40px}
+@media (max-width:379px){.brand .brand-mark img,.brand img{height:36px}.bt-top{font-size:.62rem}.bt-name{font-size:.95rem}.bt-sub{font-size:.42rem;letter-spacing:.36em;margin-right:-.36em}}
+/* the logo's own swoosh "G" in GARDEN */
+.bt-gw{display:inline-flex;align-items:baseline;white-space:nowrap}
+.brand .bt-g,.brand img.bt-g{height:.8em;width:auto;margin:0 .02em 0 -.08em;border-radius:0;background:none;flex:none;transform:translateY(.04em)}
+.bt-g-w{display:none}
+.menu .bt-g-d,.site-footer .bt-g-d{display:none}
+.menu .bt-g-w,.site-footer .bt-g-w{display:inline}
+/* logo bar polish */
+.site-header{background:rgba(255,255,255,.97);border-bottom:1px solid var(--line-soft);box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
+.site-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(168,132,76,.45) 20%,rgba(168,132,76,.45) 80%,transparent);pointer-events:none}
+.brand{gap:12px}
+.brand-text{position:relative;padding-left:13px;border-left:1px solid rgba(168,132,76,.55)}
+.bt-sub{color:var(--brass-d)}
+.menu .brand-text,.site-footer .brand-text{border-left-color:rgba(216,191,143,.45)}
+.menu .bt-sub,.site-footer .bt-sub{color:var(--brass-l)}
+.brand .brand-mark img{filter:drop-shadow(0 2px 3px rgba(21,32,27,.12))}
+.brand:hover .bt-name{color:var(--forest)}
+@media (max-width:379px){.brand{gap:8px}.brand-text{padding-left:8px}}
+.brand .brand-mark img{filter:none}

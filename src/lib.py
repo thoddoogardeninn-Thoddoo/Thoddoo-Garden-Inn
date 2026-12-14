@@ -44,7 +44,7 @@ def wa_link(text=""):
     return (f"https://wa.me/{num}" if num else "https://wa.me/") + (("?text=" + quote(text)) if text else "")
 def picture(name, lang, sizes="(min-width:900px) 33vw, 100vw", cls="", eager=False, alt=None, media_tall=None, mobile=None, mobile_sizes="100vw", bp=959):
     """Responsive <picture>: AVIF + WebP + JPG, lazy unless eager."""
-    m = IMG[name]; widths = [w for w in (480, 960, 1280) if os.path.exists(f"{ROOT}/assets/img/{name}-{w}.jpg")]
+    m = IMG[name]; widths = [w for w in (480, 960, 1280, 1920) if os.path.exists(f"{ROOT}/assets/img/{name}-{w}.jpg")]
     def ss(ext, n=name, ws=None): return ", ".join(f"/assets/img/{n}-{w}.{ext} {w}w" for w in (ws or widths))
     alt_t = escape(alt if alt is not None else PHOTOS[name]["alt"][lang], quote=True)
     mid = widths[min(1, len(widths) - 1)]
@@ -52,14 +52,14 @@ def picture(name, lang, sizes="(min-width:900px) 33vw, 100vw", cls="", eager=Fal
     c = f' class="{cls}"' if cls else ""
     art = ""
     if mobile:   # art direction: a different photo that suits a phone screen better
-        mw = [w for w in (480, 960, 1280) if os.path.exists(f"{ROOT}/assets/img/{mobile}-{w}.jpg")]
+        mw = [w for w in (480, 960, 1280, 1920) if os.path.exists(f"{ROOT}/assets/img/{mobile}-{w}.jpg")]
         art = "".join(f'<source media="(max-width:{bp}px)" type="image/{e}" srcset="{ss(x, mobile, mw)}" sizes="{mobile_sizes}">' for e, x in (("avif", "avif"), ("webp", "webp"), ("jpeg", "jpg")))
     return (f'<picture>{art}<source type="image/avif" srcset="{ss("avif")}" sizes="{sizes}">'
             f'<source type="image/webp" srcset="{ss("webp")}" sizes="{sizes}">'
             f'<img{c} src="/assets/img/{name}-{mid}.jpg" srcset="{ss("jpg")}" sizes="{sizes}" alt="{alt_t}" width="{m["w"]}" height="{m["h"]}" {load}></picture>')
 def big(name):
     """Largest JPG made for a photo (for lightbox links)."""
-    for w in (1280, 960, 480):
+    for w in (1920, 1280, 960, 480):
         if os.path.exists(f"{ROOT}/assets/img/{name}-{w}.jpg"): return f"/assets/img/{name}-{w}.jpg"
 def sub(s, lang):
     """{{key}} -> translation (raw), {{a:key}} -> attribute-safe translation."""
