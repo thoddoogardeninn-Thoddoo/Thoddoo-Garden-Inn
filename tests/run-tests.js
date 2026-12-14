@@ -22,7 +22,7 @@ function ok(cond, msg) { if (cond) pass++; else { fail++; failures.push(msg); co
 
 async function ctx(browser, view, opts = {}) {
   const c = await browser.newContext({ ...VIEWS[view], ...opts });
-  await c.route(/openstreetmap\.org|googletagmanager\.com|google-analytics\.com/, r => {
+  await c.route(/openstreetmap\.org|maps\.google\.com|googletagmanager\.com|google-analytics\.com/, r => {
     c._external = (c._external || []).concat(r.request().url());
     r.fulfill({ status: 200, contentType: 'text/html', body: '<html><body>stub</body></html>' });
   });
