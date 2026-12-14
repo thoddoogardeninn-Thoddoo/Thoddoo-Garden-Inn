@@ -76,3 +76,6 @@ The Wikimedia Commons photos were removed at the owner's request (watermarks). A
 - Public ferry card removed from the site at the owner's request.
 - WhatsApp: +960 722 4888 (from owner, Dec 2026). Instagram https://www.instagram.com/thoddoo.gardeninn/ and Facebook https://www.facebook.com/share/1AT1u4rjz4/ (from owner).
 - Direct-booking pop-up says booking direct costs less than booking sites (owner's statement).
+
+## Google Maps listing (added 14 Dec 2026)
+- Listing name: "Thoddoo Garden inn Maldives", category Hotel, rating 4.9 from 18 Google reviews. Source: owner's screenshot of the Google Maps listing, 14 Dec 2026. Update `google_rating` / `google_reviews` in site.json when they change.

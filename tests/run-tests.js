@@ -33,7 +33,7 @@ async function open(c, url) {
   const p = await c.newPage(); p._errors = [];
   p.on('console', m => { if (m.type() === 'error') p._errors.push(m.text()); });
   p.on('pageerror', e => p._errors.push(e.message));
-  p.on('requestfailed', r => { if (!/openstreetmap|googletagmanager/.test(r.url())) p._errors.push('failed: ' + r.url()); });
+  p.on('requestfailed', r => { if (!/openstreetmap|googletagmanager|maps\.google\.com/.test(r.url())) p._errors.push('failed: ' + r.url()); });
   p.on('response', r => { if (r.status() >= 400 && !r.url().endsWith('/404.html')) p._errors.push(r.status() + ' ' + r.url()); });
   await p.goto(BASE + url, { waitUntil: 'networkidle' });
   return p;
@@ -291,11 +291,10 @@ async function scrollAll(p) {
     ok(await p.evaluate(() => document.documentElement.lang) === lang, `language switch ${from} -> ${to}`);
     await c.close();
   }
-  for (const u of ['/contact/', '/ru/island/']) {
+  for (const u of ['/', '/contact/', '/ru/island/']) {
     const c = await ctx(browser, 'iphone-13'); const p = await open(c, u);
-    ok(await p.locator('[data-map] iframe').count() === 0 && !(c._external || []).some(x => /google\.com\/maps|maps\.google/.test(x)), `${u}: map not loaded before tap`);
-    await p.click('[data-map-load] >> nth=0'); await p.waitForTimeout(500);
-    ok(await p.locator('[data-map] iframe[src*="google.com/maps"]').count() === 1, `${u}: map loads after tap`);
+    const src = await p.locator('[data-map] iframe').first().getAttribute('src');
+    ok(src && /Thoddoo\+Garden\+inn\+Maldives/.test(src) && (await p.locator('[data-map] iframe').first().getAttribute('loading')) === 'lazy', `${u}: Google map shows the property listing`);
     await c.close();
   }
 

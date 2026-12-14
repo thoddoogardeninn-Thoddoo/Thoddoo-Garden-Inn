@@ -1002,3 +1002,7 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 @media (max-width:419px){.wchart{padding:20px 14px}.wm{font-size:.54rem;letter-spacing:0}}
 /* in-page links: swipe row on phones, neat wrapped rows from tablet up */
 @media (min-width:720px){.toc{flex-wrap:wrap;justify-content:center;overflow:visible}}
+/* Google rating under the map */
+.map-rating{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-size:.92rem;color:var(--ink)}
+.g-stars{color:#f4b400;letter-spacing:2px;font-size:1rem}
+.mapbox{min-height:360px}

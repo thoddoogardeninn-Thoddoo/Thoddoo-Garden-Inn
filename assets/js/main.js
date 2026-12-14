@@ -330,16 +330,6 @@
     st.addEventListener('scroll', upd, { passive: true }); upd();
   });
 
-  /* ---------- map loads only after a tap (privacy) */
-  $$('[data-map]').forEach(function (m) {
-    var b = $('[data-map-load]', m);
-    b.addEventListener('click', function () {
-      var tpl = $('[data-map-tpl]', m);
-      m.innerHTML = ''; m.appendChild(tpl.content.cloneNode(true));
-      var f = $('iframe', m); if (f) f.focus && f.setAttribute('tabindex', '0');
-    });
-  });
-
   /* ---------- consent: analytics only after Accept; popup only after the choice */
   var cookie = $('[data-cookie]'), popup = $('[data-popup]');
   var KEY = 'tgi-consent', SEEN = 'tgi-offer-seen';

@@ -322,15 +322,15 @@ def trip_card(lang, trip, full=False):
 
 def map_block(lang):
     lat, lon = S["latitude"], S["longitude"]
-    gm = f"https://www.google.com/maps/search/?api=1&query={lat}%2C{lon}"
-    gd = f"https://www.google.com/maps/dir/?api=1&destination={lat}%2C{lon}"
-    emb = f"https://maps.google.com/maps?q={lat},{lon}&amp;z=16&amp;hl={'ru' if lang == 'ru' else 'en'}&amp;output=embed"
-    return f"""<div class="mapbox" data-map>
-<div class="map-ph"><div class="map-pin" aria-hidden="true">{icon('pin')}</div>
-<button type="button" class="btn btn-primary" data-map-load>{icon('map')}{t(lang,'map.show')}</button>
-<p class="map-note">{t(lang,'map.note')}</p></div>
-<template data-map-tpl><iframe title="{a(lang,'map.title')}" src="{emb}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></template>
-</div><p class="map-links"><a class="textlink" href="{gm}" target="_blank" rel="noopener">{icon('pin')}{t(lang,'map.open')} {icon('ext')}</a><a class="textlink" href="{gd}" target="_blank" rel="noopener">{icon('walk')}{t(lang,'map.dir')} {icon('ext')}</a></p>"""
+    place = "Thoddoo Garden inn Maldives, Thoddoo"          # the property's own Google Maps listing
+    pq = place.replace(" ", "+").replace(",", "%2C")
+    emb = f"https://maps.google.com/maps?q={pq}&amp;ll={lat},{lon}&amp;z=17&amp;hl={'ru' if lang == 'ru' else 'en'}&amp;output=embed"
+    rating = ""
+    if S.get("google_rating"):
+        rating = (f'<p class="map-rating"><span class="g-stars" aria-hidden="true">★★★★★</span>'
+                  f'<span>{t(lang,"map.rating", x=S["google_rating"], n=S["google_reviews"])}</span></p>')
+    return f"""<div class="mapbox" data-map><iframe title="{a(lang,'map.title')}" src="{emb}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+{rating}"""
 
 def cta_band(lang, photo='garden-veranda'):
     return f"""<section class="cta-band"><div class="cta-bg">{picture(photo, lang, '100vw', alt='')}</div>

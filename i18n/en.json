@@ -375,7 +375,7 @@
  "priv.4.h": "Analytics",
  "priv.4.p": "If you accept, we load Google Analytics 4, which sets cookies and sends usage data such as the pages you visit, your approximate location and device type to Google. We use it only to understand which pages help guests. If you decline, nothing is loaded. If no analytics ID is set on this site, nothing is loaded at all.",
  "priv.5.h": "The map",
- "priv.5.p": "The maps on this website come from Google Maps. They are only requested after you tap Show the map. When a map loads, your IP address and browser details go to Google, which has its own privacy policy. The Open in Google Maps and Get directions links are normal links that you choose to follow.",
+ "priv.5.p": "The maps on this website come from Google Maps and load when you scroll to them. When a map loads, your IP address and browser details go to Google, which has its own privacy policy.",
  "priv.6.h": "Enquiries and WhatsApp",
  "priv.6.p": "The enquiry form runs in your browser. We do not receive what you type. When you press the button, WhatsApp opens with your message, and WhatsApp (Meta) handles it under its own policy once you send it. Whatever you send us, we use only to reply to you and to prepare your stay.",
  "priv.7.h": "Fonts, hosting and other sites",
@@ -448,5 +448,6 @@
  "home.find.h2": "Find us on Thoddoo",
  "home.find.p": "In the village, a short walk from the harbour, shops and cafés, and about {walk} minutes on foot from the bikini beach.",
  "score.loc": "Location rated {x} by guests",
- "score.wifi.l": "Free WiFi"
+ "score.wifi.l": "Free WiFi",
+ "map.rating": "Rated {x} on Google Maps · {n} reviews"
 }

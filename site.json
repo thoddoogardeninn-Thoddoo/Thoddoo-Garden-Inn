@@ -26,5 +26,7 @@
   "latitude": 4.438233,
   "longitude": 72.959344,
   "review_score": 8.9,
-  "review_count": 76
+  "review_count": 76,
+  "google_rating": "4.9",
+  "google_reviews": 18
 }
