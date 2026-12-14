@@ -1016,3 +1016,18 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 @media (min-width:860px){.trips:not(.trips-full){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:960px){.hero-inset{display:none}}
 .specs{grid-template-columns:1fr 1fr}.specs>div:first-child{grid-column:1/-1}
+/* desktop hero: entrance first, then rooms and island, one photo at a time */
+.hero-slides-d{display:none}
+@media (min-width:960px){
+  .hero-slides-d{display:block;position:absolute;inset:0;z-index:1}
+  .hero-slide-d{position:absolute;inset:0;opacity:0;animation:heroFadeD 25s linear infinite both}
+  .hero-slide-d:nth-child(1){animation-delay:5s}
+  .hero-slide-d:nth-child(2){animation-delay:10s}
+  .hero-slide-d:nth-child(3){animation-delay:15s}
+  .hero-slide-d:nth-child(4){animation-delay:20s}
+  .hero-slide-d picture,.hero-slide-d img{width:100%;height:100%;object-fit:cover}
+  .hero-slide-d img[src*="island-palm-avenue"]{object-position:50% 60%}
+}
+@keyframes heroFadeD{0%{opacity:0}4%{opacity:1}20%{opacity:1}24%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero-slide-d{animation:none;opacity:0}}
+@media (min-width:960px){.hero-in .kicker{letter-spacing:.14em;font-size:.66rem}}@media (min-width:1200px){.hero-in .kicker{white-space:nowrap}}

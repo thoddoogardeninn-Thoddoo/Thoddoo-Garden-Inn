@@ -15,7 +15,7 @@ def hero(lang):
                  f'data-src-wide="/assets/video/hero-wide.mp4" data-src-tall="/assets/video/hero-tall.mp4" '
                  f'data-poster-wide="{big("garden-entrance")}" data-poster-tall="{big("garden-entrance")}"></video>')
     return f"""<section class="hero" aria-labelledby="hero-h">
-<div class="hero-media" data-hero>{picture('garden-entrance', lang, '(min-width:960px) 55vw, 100vw', cls='hero-poster', eager=True)}{video}<div class="hero-slides" aria-hidden="true">{''.join(f'<div class="hero-slide">{picture(n, lang, "100vw", alt="")}</div>' for n in ('garden-entrance-night','room-welcome'))}</div><div class="hero-shade"></div></div>
+<div class="hero-media" data-hero>{picture('garden-entrance', lang, '(min-width:960px) 55vw, 100vw', cls='hero-poster', eager=True)}{video}<div class="hero-slides" aria-hidden="true">{''.join(f'<div class="hero-slide">{picture(n, lang, "100vw", alt="")}</div>' for n in ('garden-entrance-night','room-welcome'))}</div><div class="hero-slides-d" aria-hidden="true">{''.join(f'<div class="hero-slide-d">{picture(n, lang, "(min-width:960px) 55vw, 1px", alt="")}</div>' for n in ('room-deluxe-wide','room-twin-window','beach-aerial','island-palm-avenue'))}</div><div class="hero-shade"></div></div>
 <div class="hero-inset" aria-hidden="true">{picture('beach-footprints', lang, '(min-width:960px) 18vw, 40vw', alt='')}</div>
 <div class="hero-in"><p class="kicker">{t(lang,'hero.kicker')}</p>
 <h1 id="hero-h">{t(lang,'home.h1')}</h1><p class="hero-sub">{t(lang,'home.sub')}</p>
