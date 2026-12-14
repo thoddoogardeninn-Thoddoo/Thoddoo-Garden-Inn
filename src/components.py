@@ -145,9 +145,9 @@ def lang_switch(lang, page, cls="lang"):
             f'{icon("globe")}<span aria-hidden="true">{t(lang,"lang.other")}</span><span class="sr-only">{t(lang,"lang.other.label")}</span></a>')
 
 def brand(lang):
-    return (f'<a class="brand" href="{url(lang,"home")}" aria-label="{a(lang,"nav.home.aria")}">'
+    return (f'<a class="brand" href="{url(lang,"home")}">'
             f'<picture class="brand-mark"><source srcset="/assets/icons/logo-emblem.webp" type="image/webp"><img src="/assets/icons/logo-emblem.png" width="180" height="152" alt=""></picture>'
-            f'<span class="brand-text"><span class="bt-top">Thoddoo</span><span class="bt-name"><em>Garden</em> Inn</span><span class="bt-sub">{t(lang,"site.country")}</span></span></a>')
+            f'<span class="brand-text"><span class="bt-top">Thoddoo </span><span class="bt-name"><em>Garden</em> Inn </span><span class="bt-sub">{t(lang,"site.country")}</span></span></a>')
 
 def nav_links(lang, page):
     return "".join(f'<li><a href="{url(lang,p)}"{" aria-current=\"page\"" if p == page else ""}>{t(lang,NAVKEY[p])}</a></li>' for p in NAV)
