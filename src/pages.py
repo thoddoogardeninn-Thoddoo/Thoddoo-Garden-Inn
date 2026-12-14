@@ -15,7 +15,7 @@ def hero(lang):
                  f'data-src-wide="/assets/video/hero-wide.mp4" data-src-tall="/assets/video/hero-tall.mp4" '
                  f'data-poster-wide="{big("garden-entrance")}" data-poster-tall="{big("garden-entrance")}"></video>')
     return f"""<section class="hero" aria-labelledby="hero-h">
-<div class="hero-media" data-hero>{picture('garden-entrance', lang, '(min-width:960px) 55vw, 100vw', cls='hero-poster', eager=True)}{video}<div class="hero-slides" aria-hidden="true">{''.join(f'<div class="hero-slide">{picture(n, lang, "100vw", alt="")}</div>' for n in ('garden-entrance-night','room-welcome'))}</div><div class="hero-slides-d" aria-hidden="true">{''.join(f'<div class="hero-slide-d">{picture(n, lang, "(min-width:960px) 55vw, 1px", alt="")}</div>' for n in ('room-deluxe-wide','room-twin-window','beach-aerial','island-palm-avenue'))}</div><div class="hero-shade"></div></div>
+<div class="hero-media" data-hero>{picture('garden-entrance', lang, '(min-width:960px) 55vw, 100vw', cls='hero-poster', eager=True)}{video}<div class="hero-slides" aria-hidden="true">{''.join(f'<div class="hero-slide">{picture(n, lang, "100vw", alt="")}</div>' for n in ('garden-entrance-night','room-welcome'))}</div><div class="hero-slides-d" aria-hidden="true">{''.join(f'<div class="hero-slide-d">{picture(n, lang, "(min-width:960px) 55vw, 1px", alt="")}</div>' for n in ('room-enjoy','room-hearts','beach-aerial','island-palm-avenue'))}</div><div class="hero-shade"></div></div>
 <div class="hero-inset" aria-hidden="true">{picture('beach-footprints', lang, '(min-width:960px) 18vw, 40vw', alt='')}</div>
 <div class="hero-in"><p class="kicker">{t(lang,'hero.kicker')}</p>
 <h1 id="hero-h">{t(lang,'home.h1')}</h1><p class="hero-sub">{t(lang,'home.sub')}</p>
@@ -41,11 +41,11 @@ def home(lang, crumbs):
 <section class="sec sec-intro"><div class="wrap">{section_head(lang,'why.kicker','why.h','why.intro',True)}<ul class="why">{why}</ul></div></section>
 <section class="sec sec-sand"><div class="wrap split">
 <div class="split-media reveal"><div class="frame frame-arch">{picture('room-garden-view', lang, '(min-width:960px) 45vw, 100vw')}</div>
-<div class="frame frame-small">{picture('room-hearts', lang, '(min-width:960px) 18vw, 40vw')}</div></div>
+<div class="frame frame-small">{picture('room-twin-welcome-2', lang, '(min-width:960px) 18vw, 40vw')}</div></div>
 <div class="split-text reveal">{section_head(lang,'rooms.kicker','rooms.h2')}<p>{t(lang,'rooms.teaser')}</p>
 <ul class="facts facts-tiles"><li><span class="ft-ic">{icon('users')}</span><span>{t(lang,'room.guests.v')}</span></li><li><span class="ft-ic">{icon('bed')}</span><span>{t(lang,'room.beds.v')}</span></li><li><span class="ft-ic">{icon('leaf')}</span><span>{t(lang,'am.garden')}</span></li><li><span class="ft-ic">{icon('snow')}</span><span>{t(lang,'am.ac')}</span></li></ul>
 <div class="btn-row"><a class="btn btn-primary" href="{url(lang,'contact')}?room=deluxe">{t(lang,'room.book')}{icon('arrow')}</a><a class="btn btn-outline" href="{url(lang,'rooms')}">{t(lang,'rooms.all')}</a></div></div></div></section>
-{strip(lang, ['garden-terrace-umbrella','room-enjoy','island-fish-school','beach-palm-shadows','room-twin-swans','island-jetski-aerial','guests-juice-terrace','beach-dinner-sunset'])}
+{strip(lang, ['garden-terrace-umbrella','room-petals','island-fish-school','beach-palm-shadows','room-twin-swans','island-jetski-aerial','guests-juice-terrace','beach-dinner-sunset'])}
 <section class="sec sec-dark sec-reviews"><div class="wrap rev-grid"><div class="reveal">{score_badge(lang)}</div>
 <div class="reveal">{section_head(lang,'rev.kicker','rev.h2','rev.sub')}{reviews(lang)}</div></div></section>
 <section class="sec"><div class="wrap">{section_head(lang,'exp.kicker','exp.h2','exp.teaser',True)}

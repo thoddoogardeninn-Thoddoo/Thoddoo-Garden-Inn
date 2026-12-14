@@ -1031,3 +1031,4 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 @keyframes heroFadeD{0%{opacity:0}4%{opacity:1}20%{opacity:1}24%{opacity:0}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.hero-slide-d{animation:none;opacity:0}}
 @media (min-width:960px){.hero-in .kicker{letter-spacing:.14em;font-size:.66rem}}@media (min-width:1200px){.hero-in .kicker{white-space:nowrap}}
+.split-media .frame-small img[src*="room-twin-welcome-2"]{object-position:50% 70%}.strip img[src*="room-petals"]{object-position:55% 50%}
