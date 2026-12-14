@@ -79,3 +79,4 @@ The Wikimedia Commons photos were removed at the owner's request (watermarks). A
 
 ## Google Maps listing (added 14 Dec 2026)
 - Listing name: "Thoddoo Garden inn Maldives", category Hotel, rating 4.9 from 18 Google reviews. Source: owner's screenshot of the Google Maps listing, 14 Dec 2026. Update `google_rating` / `google_reviews` in site.json when they change.
+- Map position switched to the Google Maps listing's pin: 4.435874, 72.960374 (place ID ChIJHbXooXRFQDsRpu2mvD7oCxQ, address "AA. thoddoo bageechaage, hiyalee magu, Thoddoo 09010", phone +960 722 4888). Checked 14 Dec 2026 via Google Maps search. The earlier Booking.com position (4.438233, 72.959344) was about 300 m away.
