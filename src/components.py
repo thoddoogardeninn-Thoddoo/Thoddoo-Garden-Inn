@@ -239,7 +239,7 @@ def overlays(lang):
 
 # ---------------------------------------------------------------- reusable blocks
 BANNER = {"rooms": "garden-veranda", "dining": "garden-terrace-umbrella", "experiences": "island-jetski-aerial", "island": "island-palm-avenue",
-          "gallery": "beach-two-palms-reef", "contact": "garden-entrance-night"}
+          "gallery": "beach-two-palms-reef", "contact": "garden-entrance"}
 
 def page_head(lang, page, lead_key, crumbs):
     trail = "".join(f'<li><a href="{u.replace(BASE, "")}">{n}</a></li>' for n, u in crumbs[:-1])
@@ -274,7 +274,7 @@ def booking_bar(lang):
 {date_fields(lang, 'bb', 'bb.checkin', 'bb.checkout')}
 {stepper(lang,'bb-adults', 'adults', t(lang,'bb.adults'), 1, 15, 1)}
 {stepper(lang,'bb-children', 'children', t(lang,'bb.children'), 0, 8, 0)}
-<div class="bb-submit"><button class="btn btn-primary" type="submit">{icon('calendar')}{t(lang,'bb.submit')}</button><p class="bb-note">{t(lang,'bb.note')}</p></div>
+<div class="bb-submit"><button class="btn btn-primary" type="submit">{icon('calendar')}{t(lang,'bb.submit')}</button></div>
 </form>"""
 
 def reviews(lang):

@@ -187,7 +187,7 @@ def contact(lang, crumbs):
     return f"""{page_head(lang,'contact','contact.lead',crumbs)}
 <section class="sec sec-tight"><div class="wrap contact-grid">
 <form class="enquiry card" id="enquiry" novalidate data-enquiry>
-<p class="kicker">{t(lang,'form.k')}</p><h2>{t(lang,'form.h')}</h2>
+<h2>{t(lang,'form.h')}</h2>
 <div class="field"><label for="f-name">{t(lang,'form.name')}</label><input id="f-name" name="name" autocomplete="name"></div>
 <div class="field"><label for="f-country">{t(lang,'form.country')}</label><select id="f-country" name="country" autocomplete="country" data-country><option value="">{t(lang,'form.country.ph')}</option>{COUNTRY_OPTS[lang]}</select></div>
 {date_fields(lang, 'f', 'form.checkin', 'form.checkout')}

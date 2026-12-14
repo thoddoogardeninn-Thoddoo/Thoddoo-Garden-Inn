@@ -1006,3 +1006,13 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .map-rating{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-size:.92rem;color:var(--ink)}
 .g-stars{color:#f4b400;letter-spacing:2px;font-size:1rem}
 .mapbox{min-height:360px}
+/* desktop hero: the frame takes the photo's own 4:3 shape, so the whole entrance and sign show */
+@media (min-width:960px){
+  .hero-media{min-height:0;aspect-ratio:4/3;align-self:center;margin-block:40px}
+  .hero-poster{animation:none;object-position:50% 50%}
+}
+/* home trip preview: never a half-empty row */
+@media (min-width:720px) and (max-width:859px){.trips:not(.trips-full)>.trip:nth-child(3){grid-column:1/-1}}
+@media (min-width:860px){.trips:not(.trips-full){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:960px){.hero-inset{display:none}}
+.specs{grid-template-columns:1fr 1fr}.specs>div:first-child{grid-column:1/-1}
